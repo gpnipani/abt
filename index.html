@@ -123,6 +123,24 @@
     html.dark input[type="range"] {
       accent-color: #ffffff;
     }
+    /* Scroll Reveal (Fade-Up) Animation */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-up {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body class="text-zinc-900 dark:text-zinc-100 antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-900 overflow-x-hidden">
@@ -1189,6 +1207,28 @@
       applyLanguage(savedLang === 'en' ? 'en' : 'mr');
       updateClock();
       setInterval(updateClock, 1000);
+
+      // Scroll Reveal (Fade-Up on Scroll) via IntersectionObserver
+      const revealEls = Array.from(document.querySelectorAll('main .bento-tile, main section > div:first-child'));
+      revealEls.forEach((el, idx) => {
+        el.classList.add('reveal-up');
+        el.style.transitionDelay = `${(idx % 3) * 70}ms`;
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
     })();
   </script>
 </body>
