@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="mr" class="scroll-smooth">
+<html lang="mr" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,24 +26,79 @@
   <style>
     :root {
       color-scheme: light;
-      --canvas-bg: #f4f4f1;
+      --canvas-bg: #f6f5f2;
       --card-bg: #ffffff;
-      --card-subtle: #f8f8f6;
-      --card-border: #e6e6e1;
-      --card-border-hover: #cfcfc8;
+      --card-subtle: #f7f4f3;
+      --card-border: #e6e2df;
+      --card-border-hover: #d8a39e;
+      --accent-coral: #dc3a32;
+      --accent-coral-hover: #c52e27;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
     }
     html.dark {
       color-scheme: dark;
-      --canvas-bg: #0a0a0b;
-      --card-bg: #141416;
-      --card-subtle: #1b1b1f;
-      --card-border: #242429;
-      --card-border-hover: #383842;
+      --canvas-bg: #0b0b0e;
+      --card-bg: #141418;
+      --card-subtle: #1b1b21;
+      --card-border: #26262e;
+      --card-border-hover: #52292d;
+      --accent-coral: #e8453c;
+      --accent-coral-hover: #f2554c;
+      --accent-blue: #2f6bff;
+      --accent-blue-hover: #477dff;
     }
     body {
       background-color: var(--canvas-bg);
+      background-image:
+        radial-gradient(ellipse 68% 36% at 50% 0%, rgba(185, 28, 28, 0.08), transparent 68%),
+        radial-gradient(ellipse 55% 30% at 50% 100%, rgba(153, 27, 27, 0.06), transparent 70%);
+      background-attachment: fixed;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    html.dark body {
+      background-image:
+        radial-gradient(ellipse 68% 38% at 50% 0%, rgba(190, 32, 32, 0.22), transparent 68%),
+        radial-gradient(ellipse 55% 32% at 50% 100%, rgba(153, 27, 27, 0.16), transparent 70%);
+    }
+    .maroon-card {
+      background: linear-gradient(135deg, #3c0d13 0%, #1d090d 100%) !important;
+      border-color: #6b2129 !important;
+      color: #ffffff !important;
+    }
+    .maroon-card:hover {
+      border-color: #9e2d38 !important;
+      box-shadow: 0 14px 36px -12px rgba(232, 69, 60, 0.28) !important;
+    }
+    .btn-coral {
+      background-color: var(--accent-coral);
+      color: #ffffff;
+      box-shadow: 0 6px 22px -6px rgba(232, 69, 60, 0.55);
+    }
+    .btn-coral:hover {
+      background-color: var(--accent-coral-hover);
+    }
+    .btn-blue {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 6px 22px -6px rgba(47, 107, 255, 0.5);
+    }
+    .btn-blue:hover {
+      background-color: var(--accent-blue-hover);
+    }
+    .coral-pill {
+      background-color: rgba(232, 69, 60, 0.12);
+      border: 1px solid rgba(232, 69, 60, 0.34);
+      color: #c82d25;
+    }
+    html.dark .coral-pill {
+      background-color: rgba(232, 69, 60, 0.14);
+      border-color: rgba(232, 69, 60, 0.38);
+      color: #fca5a5;
+    }
+    .accent-text {
+      color: var(--accent-coral);
     }
     /* Apply Kalam font cleanly across Marathi mode */
     html[lang="mr"] body {
@@ -118,10 +173,10 @@
       animation: pulseDot 2s ease-in-out infinite;
     }
     input[type="range"] {
-      accent-color: #18181b;
+      accent-color: #dc3a32;
     }
     html.dark input[type="range"] {
-      accent-color: #ffffff;
+      accent-color: #e8453c;
     }
     /* Scroll Reveal (Fade-Up) Animation */
     .reveal-up {
@@ -147,10 +202,10 @@
 
   <!-- Minimal Floating Top Bar (kartiksabale.com inspired) -->
   <header class="sticky top-0 z-40 pt-3 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto rounded-full backdrop-blur-xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800/90 px-3 sm:px-5 h-14 flex items-center justify-between gap-2 shadow-sm">
+    <div class="max-w-5xl mx-auto rounded-full backdrop-blur-xl bg-white/85 dark:bg-[#111115]/85 border border-zinc-200/80 dark:border-[#26262e] px-3 sm:px-5 h-14 flex items-center justify-between gap-2 shadow-sm">
       <!-- Brand + Live Status -->
       <a href="#home" class="flex items-center gap-2.5 min-w-0">
-        <span class="w-8 h-8 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-mono-keep font-bold text-xs flex items-center justify-center shrink-0">AT</span>
+        <span class="w-8 h-8 rounded-full bg-[#e8453c] text-white font-mono-keep font-bold text-xs shadow-[0_0_16px_rgba(232,69,60,0.45)] flex items-center justify-center shrink-0">AT</span>
         <span class="font-bold text-sm sm:text-base truncate" data-i18n="navBrand">अनिल तोरमल</span>
       </a>
 
@@ -220,7 +275,7 @@
             <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white leading-tight" data-i18n="heroTitle">
               अनिल भाऊराव तोरमल
             </h1>
-            <p class="text-base sm:text-lg font-bold text-zinc-700 dark:text-zinc-300" data-i18n="heroSubtitle">
+            <p class="text-base sm:text-lg font-bold accent-text" data-i18n="heroSubtitle">
               हायपरलोकल वेब अ‍ॅप आणि डिजिटल ग्रामपंचायत सोल्युशन्स डेव्हलपर
             </p>
             <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1" data-i18n="heroTagline">
@@ -230,11 +285,11 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
-          <a id="heroWhatsappBtn" href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:opacity-90 text-sm font-bold transition">
+          <a id="heroWhatsappBtn" href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" class="btn-coral inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition">
             <span data-i18n="ctaWhatsapp">WhatsApp वर संपर्क साधा</span>
             <span>↗</span>
           </a>
-          <a href="#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-sm font-bold transition">
+          <a href="#projects" class="btn-blue inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition">
             <span data-i18n="ctaProjects">माझे प्रोजेक्ट्स पहा</span>
           </a>
           <button id="saveVcardBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
@@ -246,15 +301,15 @@
       <!-- Right Bento Column (4 cols): Say Hello Ticker Card + Status/Location Card -->
       <div class="md:col-span-4 grid grid-cols-1 gap-4">
         <!-- Say Hello Card (kartiksabale.com signature card) -->
-        <a id="sayHelloCard" href="#contact" class="bento-tile p-5 flex flex-col justify-between gap-4 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 !border-zinc-900 dark:!border-zinc-200 overflow-hidden">
+        <a id="sayHelloCard" href="#contact" class="bento-tile maroon-card p-5 flex flex-col justify-between gap-4 overflow-hidden">
           <div class="flex items-start justify-between gap-2">
             <div>
               <p class="text-xs font-bold opacity-70" data-i18n="sayHelloSub">चला एकत्र काम करूया</p>
               <h2 class="text-2xl font-bold mt-0.5" data-i18n="sayHelloTitle">संपर्क साधा</h2>
             </div>
-            <span class="w-9 h-9 rounded-full bg-white/15 dark:bg-zinc-900/10 flex items-center justify-center text-base">↗</span>
+            <span class="w-9 h-9 rounded-full bg-[#e8453c] text-white flex items-center justify-center text-base shadow-[0_0_14px_rgba(232,69,60,0.5)]">↗</span>
           </div>
-          <div class="overflow-hidden -mx-5 px-2 py-2 border-y border-white/15 dark:border-zinc-900/15">
+          <div class="overflow-hidden -mx-5 px-2 py-2 border-y border-red-300/20">
             <div id="helloMarquee" class="marquee-track text-xs font-bold opacity-90"></div>
           </div>
           <div class="flex items-center justify-between text-xs font-mono-keep opacity-80">
@@ -286,7 +341,7 @@
       <div class="bento-tile md:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-5 overflow-hidden">
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400" data-i18n="aboutLabel">माझ्याबद्दल</span>
+            <span class="text-xs font-bold uppercase tracking-wider accent-text" data-i18n="aboutLabel">माझ्याबद्दल</span>
             <span class="font-mono-keep text-xs text-zinc-400">2+ Live Portals</span>
           </div>
           <h2 class="text-2xl font-bold leading-snug" data-i18n="aboutHeading">ग्रामीण गरजांसाठी आधुनिक डिजिटल तंत्रज्ञान</h2>
@@ -302,7 +357,7 @@
       <!-- Tools I Use Card (5 cols) -->
       <div class="bento-tile md:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-5">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400" data-i18n="stackLabel">टूल्स आणि तंत्रज्ञान</span>
+          <span class="text-xs font-bold uppercase tracking-wider accent-text" data-i18n="stackLabel">टूल्स आणि तंत्रज्ञान</span>
           <h2 class="text-2xl font-bold mt-1" data-i18n="stackHeading">माझा रोजचा टेक स्टॅक</h2>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -322,7 +377,7 @@
     <section id="projects" class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-1">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400" data-i18n="projEyebrow">निवडक कामे</span>
+          <span class="text-xs font-bold uppercase tracking-wider accent-text" data-i18n="projEyebrow">निवडक कामे</span>
           <h2 class="text-2xl sm:text-3xl font-bold mt-0.5" data-i18n="projHeading">माझे प्रमुख प्रोजेक्ट्स</h2>
         </div>
         <p class="text-sm text-zinc-500 dark:text-zinc-400" data-i18n="projSub">प्रत्यक्ष वापरात असलेली वेब पोर्टल्स आणि मोबाईल-फर्स्ट अ‍ॅप्स</p>
@@ -334,7 +389,7 @@
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="space-y-2">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono-keep px-3 py-1 rounded-full bento-subtile text-[11px] font-semibold">Civic-Tech</span>
+                <span class="font-mono-keep px-3 py-1 rounded-full coral-pill text-[11px] font-semibold">Civic-Tech</span>
                 <span class="font-mono-keep px-3 py-1 rounded-full bento-subtile text-[11px] font-semibold">Digital Gram Panchayat</span>
                 <span class="font-mono-keep px-3 py-1 rounded-full bento-subtile text-[11px] font-semibold">PWA · Firebase</span>
               </div>
@@ -371,7 +426,7 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="https://gpnipani.online" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-bold hover:opacity-90 transition">
+            <a href="https://gpnipani.online" target="_blank" rel="noopener noreferrer" class="btn-coral inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition">
               <span data-i18n="p1BtnLive">लाईव्ह पोर्टल पहा</span>
               <span>↗</span>
             </a>
@@ -394,7 +449,7 @@
             </p>
           </div>
           <div>
-            <a href="https://darshansetu.live/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-bold hover:opacity-90 transition">
+            <a href="https://darshansetu.live/" target="_blank" rel="noopener noreferrer" class="btn-blue inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold transition">
               <span data-i18n="p2Btn">दर्शन सेतू पहा</span>
               <span>↗</span>
             </a>
@@ -441,7 +496,7 @@
     <section id="estimator" class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-1">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400" data-i18n="estEyebrow">इंटरअ‍ॅक्टिव्ह कॅल्क्युलेटर</span>
+          <span class="text-xs font-bold uppercase tracking-wider accent-text" data-i18n="estEyebrow">इंटरअ‍ॅक्टिव्ह कॅल्क्युलेटर</span>
           <h2 class="text-2xl sm:text-3xl font-bold mt-0.5" data-i18n="estHeading">प्रोजेक्ट खर्च अंदाजपत्रक</h2>
         </div>
         <p class="text-sm text-zinc-500 dark:text-zinc-400" data-i18n="estSub">तुमच्या गरजेनुसार सुविधा निवडा आणि अंदाज थेट WhatsApp वर पाठवा</p>
@@ -452,7 +507,7 @@
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3" data-i18n="estTypeLabel">१. प्रोजेक्टचा प्रकार निवडा</label>
           <div id="estTypeGroup" class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="group">
-            <button type="button" data-type="gp" class="est-type-btn text-left p-4 rounded-2xl border-2 border-zinc-900 dark:border-white bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 transition cursor-pointer">
+            <button type="button" data-type="gp" class="est-type-btn text-left p-4 rounded-2xl border-2 border-[#e8453c] bg-[#e8453c] text-white shadow-[0_6px_20px_-6px_rgba(232,69,60,0.5)] transition cursor-pointer">
               <div class="font-bold text-base" data-i18n="typeGp">ग्रामपंचायत वेब पोर्टल</div>
               <div class="font-mono-keep text-xs opacity-75 mt-1" data-i18n="typeGpSub">मूळ दर: ₹15,000 • 7 दिवस</div>
             </button>
@@ -471,7 +526,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="bento-subtile p-4">
             <div class="text-xs font-bold text-zinc-500 dark:text-zinc-400" data-i18n="kpiTotal">अंदाजे एकूण खर्च</div>
-            <div id="outTotal" class="font-mono-keep text-2xl sm:text-3xl font-bold mt-1 tabular-nums">₹24,500</div>
+            <div id="outTotal" class="font-mono-keep text-2xl sm:text-3xl font-bold mt-1 tabular-nums accent-text">₹24,500</div>
           </div>
           <div class="bento-subtile p-4">
             <div class="text-xs font-bold text-zinc-500 dark:text-zinc-400" data-i18n="kpiDays">तयार होण्याचा कालावधी</div>
@@ -486,13 +541,13 @@
         <!-- Proportional Cost Bar -->
         <div class="space-y-2.5">
           <div class="h-7 rounded-full overflow-hidden flex gap-0.5 bg-zinc-200/70 dark:bg-zinc-800" role="img" aria-label="Cost breakdown">
-            <div id="barBase" class="bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 61%;">61%</div>
-            <div id="barAddons" class="bg-emerald-600 text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 27%;">27%</div>
+            <div id="barBase" class="bg-[#e8453c] text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 61%;">61%</div>
+            <div id="barAddons" class="bg-[#2f6bff] text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 27%;">27%</div>
             <div id="barAmc" class="bg-zinc-500 text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 12%;">12%</div>
           </div>
           <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-bold text-zinc-600 dark:text-zinc-400">
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-zinc-900 dark:bg-zinc-100"></span><span id="legBase">मूळ काम: ₹15,000</span></span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span><span id="legAddons">अतिरिक्त सुविधा: ₹6,500</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#e8453c]"></span><span id="legBase">मूळ काम: ₹15,000</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#2f6bff]"></span><span id="legAddons">अतिरिक्त सुविधा: ₹6,500</span></span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span><span id="legAmc">देखभाल (AMC): ₹3,000</span></span>
           </div>
         </div>
@@ -501,10 +556,10 @@
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3" data-i18n="estAddonsLabel">२. आवश्यक अतिरिक्त सुविधा निवडा</label>
           <div id="estAddonsGroup" class="flex flex-wrap gap-2.5">
-            <button type="button" data-addon="bilingual" data-cost="2000" data-days="1" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-zinc-900 dark:border-white bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 transition cursor-pointer" data-i18n="addonBilingual">मराठी + इंग्लिश भाषा (+₹2,000)</button>
-            <button type="button" data-addon="banner" data-cost="2500" data-days="2" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-zinc-900 dark:border-white bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 transition cursor-pointer" data-i18n="addonBanner">डिजिटल बॅनर स्टुडिओ (+₹2,500)</button>
+            <button type="button" data-addon="bilingual" data-cost="2000" data-days="1" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-[#e8453c] bg-[#e8453c] text-white transition cursor-pointer" data-i18n="addonBilingual">मराठी + इंग्लिश भाषा (+₹2,000)</button>
+            <button type="button" data-addon="banner" data-cost="2500" data-days="2" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-[#e8453c] bg-[#e8453c] text-white transition cursor-pointer" data-i18n="addonBanner">डिजिटल बॅनर स्टुडिओ (+₹2,500)</button>
             <button type="button" data-addon="admin" data-cost="3000" data-days="3" aria-pressed="false" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-zinc-300 dark:border-zinc-700 bg-transparent text-zinc-700 dark:text-zinc-300 transition cursor-pointer" data-i18n="addonAdmin">प्रगत अ‍ॅडमिन डॅशबोर्ड (+₹3,000)</button>
-            <button type="button" data-addon="domain" data-cost="2000" data-days="0" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-zinc-900 dark:border-white bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 transition cursor-pointer" data-i18n="addonDomain">डोमेन व SSL सेटअप (+₹2,000)</button>
+            <button type="button" data-addon="domain" data-cost="2000" data-days="0" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-[#e8453c] bg-[#e8453c] text-white transition cursor-pointer" data-i18n="addonDomain">डोमेन व SSL सेटअप (+₹2,000)</button>
           </div>
         </div>
 
@@ -533,7 +588,7 @@
             <input id="clientNameInput" type="text" placeholder="उदा. ग्रामपंचायत अकोले / राजेश पाटील" class="w-full px-4 py-3 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/80 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white" />
           </div>
           <div class="lg:col-span-7 flex flex-wrap gap-2.5">
-            <a id="sendEstimateWa" href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+            <a id="sendEstimateWa" href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" class="btn-coral flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition">
               <span data-i18n="estWaBtn">हा अंदाज WhatsApp वर पाठवा</span>
               <span>↗</span>
             </a>
@@ -552,7 +607,7 @@
     <!-- SECTION 4: MY STORY (kartiksabale.com/story inspired 5 Chapters) -->
     <section id="story" class="space-y-4">
       <div class="px-1 space-y-1">
-        <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400" data-i18n="storyEyebrow">माझा प्रवास</span>
+        <span class="text-xs font-bold uppercase tracking-wider accent-text" data-i18n="storyEyebrow">माझा प्रवास</span>
         <h2 class="text-2xl sm:text-3xl font-bold" data-i18n="storyHeading">गावातून डिजिटल निर्मितीकडे — एका एका प्रोजेक्टने घडलेला प्रवास</h2>
       </div>
 
@@ -594,7 +649,7 @@
           </p>
         </div>
 
-        <div class="bento-tile md:col-span-7 p-6 sm:p-7 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 !border-zinc-900 dark:!border-zinc-200 flex flex-col justify-between gap-4">
+        <div class="bento-tile maroon-card md:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-4">
           <div class="space-y-2">
             <span class="font-mono-keep inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-white/15 dark:bg-zinc-900/10">05</span>
             <h3 class="text-2xl font-bold" data-i18n="ch5Title">पुढचा टप्पा — तुमचा प्रोजेक्ट</h3>
@@ -603,7 +658,7 @@
             </p>
           </div>
           <div>
-            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white text-sm font-bold hover:opacity-90 transition">
+            <a href="#contact" class="btn-coral inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold transition">
               <span data-i18n="ch5Btn">चला एकत्र काम करूया</span>
               <span>→</span>
             </a>
@@ -614,7 +669,7 @@
 
     <!-- SECTION 5: CONTACT BENTO TILE -->
     <section id="contact" class="bento-tile p-7 sm:p-10 text-center space-y-5">
-      <span class="inline-block px-3.5 py-1 rounded-full bento-subtile text-xs font-bold" data-i18n="contactEyebrow">संपर्क साधा</span>
+      <span class="inline-block px-3.5 py-1 rounded-full coral-pill text-xs font-bold" data-i18n="contactEyebrow">संपर्क साधा</span>
       <h2 class="text-2xl sm:text-4xl font-bold max-w-2xl mx-auto leading-snug" data-i18n="contactHeading">
         तुमच्या गावासाठी, संस्थेसाठी किंवा व्यवसायासाठी वेबसाईट बनवायची आहे का?
       </h2>
@@ -623,10 +678,10 @@
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-        <a id="footerWhatsappBtn" href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
+        <a id="footerWhatsappBtn" href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" class="btn-coral inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold transition">
           <span data-i18n="contactWaBtn">WhatsApp: +91 99755 71585</span>
         </a>
-        <a href="tel:+919975571585" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:opacity-90 text-sm font-bold transition">
+        <a href="tel:+919975571585" class="btn-blue inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition">
           <span data-i18n="contactCallBtn">थेट कॉल करा</span>
         </a>
         <button id="copyPhoneBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
@@ -1081,12 +1136,9 @@
       document.querySelectorAll('.est-type-btn').forEach(btn => {
         const active = btn.dataset.type === typeKey;
         btn.classList.toggle('border-2', active);
-        btn.classList.toggle('border-zinc-900', active);
-        btn.classList.toggle('dark:border-white', active);
-        btn.classList.toggle('bg-zinc-900', active);
-        btn.classList.toggle('dark:bg-white', active);
+        btn.classList.toggle('border-[#e8453c]', active);
+        btn.classList.toggle('bg-[#e8453c]', active);
         btn.classList.toggle('text-white', active);
-        btn.classList.toggle('dark:text-zinc-900', active);
         btn.classList.toggle('border', !active);
         btn.classList.toggle('border-zinc-200', !active);
         btn.classList.toggle('dark:border-zinc-700', !active);
@@ -1122,12 +1174,9 @@
         const isPressed = btn.getAttribute('aria-pressed') === 'true';
         const next = !isPressed;
         btn.setAttribute('aria-pressed', String(next));
-        btn.classList.toggle('border-zinc-900', next);
-        btn.classList.toggle('dark:border-white', next);
-        btn.classList.toggle('bg-zinc-900', next);
-        btn.classList.toggle('dark:bg-white', next);
+        btn.classList.toggle('border-[#e8453c]', next);
+        btn.classList.toggle('bg-[#e8453c]', next);
         btn.classList.toggle('text-white', next);
-        btn.classList.toggle('dark:text-zinc-900', next);
         btn.classList.toggle('border-zinc-300', !next);
         btn.classList.toggle('dark:border-zinc-700', !next);
         btn.classList.toggle('bg-transparent', !next);
@@ -1198,10 +1247,10 @@
     // Init
     (function init() {
       let savedLang = 'mr';
-      let savedTheme = 'light';
+      let savedTheme = 'dark';
       try {
         savedLang = localStorage.getItem('at_portfolio_lang') || 'mr';
-        savedTheme = localStorage.getItem('at_portfolio_theme') || 'light';
+        savedTheme = localStorage.getItem('at_portfolio_theme') || 'dark';
       } catch (e) {}
       applyTheme(savedTheme === 'dark');
       applyLanguage(savedLang === 'en' ? 'en' : 'mr');
