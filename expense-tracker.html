@@ -44,9 +44,91 @@
     .toast-bar {
       animation: toastProgress 2.8s linear forwards;
     }
+  
+    @keyframes expSkelShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .exp-skel-box {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: expSkelShimmer 1.35s ease-in-out infinite;
+    }
+    html.dark .exp-skel-box {
+      background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+      background-size: 200% 100%;
+    }
+    #expPageSkeleton {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #f8fafc;
+      overflow: hidden;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+    html.dark #expPageSkeleton {
+      background: #0f172a;
+    }
+    #expPageSkeleton.exp-skel-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen p-0 sm:py-6 sm:px-4 transition-colors duration-200">
+  <!-- Skeleton Shimmer Overlay -->
+  <div id="expPageSkeleton" aria-hidden="true">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+      <div class="flex items-center justify-between py-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl exp-skel-box"></div>
+          <div class="space-y-2">
+            <div class="w-40 h-5 rounded-md exp-skel-box"></div>
+            <div class="w-24 h-3 rounded-md exp-skel-box"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 rounded-xl exp-skel-box"></div>
+          <div class="w-10 h-10 rounded-xl exp-skel-box"></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="h-28 rounded-2xl p-5 border border-slate-200/70 dark:border-slate-800 space-y-3">
+          <div class="w-24 h-4 rounded-md exp-skel-box"></div>
+          <div class="w-36 h-8 rounded-lg exp-skel-box"></div>
+        </div>
+        <div class="h-28 rounded-2xl p-5 border border-slate-200/70 dark:border-slate-800 space-y-3">
+          <div class="w-24 h-4 rounded-md exp-skel-box"></div>
+          <div class="w-36 h-8 rounded-lg exp-skel-box"></div>
+        </div>
+        <div class="h-28 rounded-2xl p-5 border border-slate-200/70 dark:border-slate-800 space-y-3">
+          <div class="w-24 h-4 rounded-md exp-skel-box"></div>
+          <div class="w-36 h-8 rounded-lg exp-skel-box"></div>
+        </div>
+      </div>
+      <div class="rounded-2xl p-5 border border-slate-200/70 dark:border-slate-800 space-y-3">
+        <div class="w-44 h-5 rounded-md exp-skel-box"></div>
+        <div class="w-full h-14 rounded-xl exp-skel-box"></div>
+        <div class="w-full h-14 rounded-xl exp-skel-box"></div>
+        <div class="w-full h-14 rounded-xl exp-skel-box"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      function hideExpSkel() {
+        var el = document.getElementById('expPageSkeleton');
+        if (!el || el.classList.contains('exp-skel-hidden')) return;
+        el.classList.add('exp-skel-hidden');
+        setTimeout(function () { if (el && el.parentNode) el.remove(); }, 380);
+      }
+      document.addEventListener('DOMContentLoaded', function () { setTimeout(hideExpSkel, 260); });
+      window.addEventListener('load', function () { setTimeout(hideExpSkel, 120); });
+      setTimeout(hideExpSkel, 1400);
+    })();
+  </script>
+
   <main class="w-full sm:max-w-md mx-auto bg-white dark:bg-slate-900 rounded-none sm:rounded-2xl shadow-md border-y sm:border border-slate-200 dark:border-slate-800 overflow-hidden transition-colors duration-200">
     <!-- 1. Option 2 Slate-Teal Header with Profile Avatar & 3-Line Menu Button -->
     <header class="bg-[#4b6b78] dark:bg-slate-800 px-6 py-4 text-white flex items-center justify-between gap-3">

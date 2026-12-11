@@ -31,6 +31,18 @@
       }
     };
   </script>
+  <!-- Zero Language-Flash Pre-Check -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('at_portfolio_lang');
+        if (saved === 'en') {
+          document.documentElement.lang = 'en';
+          document.documentElement.classList.add('lang-pending');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       color-scheme: dark;
@@ -318,9 +330,118 @@
         animation: none !important;
       }
     }
+
+    /* Zero Language-Flash Guard */
+    html.lang-pending [data-i18n],
+    html.lang-pending #langToggle {
+      visibility: hidden;
+    }
+
+    /* Skeleton Shimmer Loader */
+    @keyframes skelShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skel-box {
+      background: linear-gradient(90deg, #17171d 25%, #24242f 50%, #17171d 75%);
+      background-size: 200% 100%;
+      animation: skelShimmer 1.35s ease-in-out infinite;
+    }
+    #pageSkeleton {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #0c0c0e;
+      overflow: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #pageSkeleton.skel-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body class="text-zinc-100 antialiased selection:accent-bg selection:text-white overflow-x-hidden">
+  <!-- Full-Page Skeleton Shimmer Overlay -->
+  <div id="pageSkeleton" aria-hidden="true">
+    <div class="border-b border-[#222229] bg-[#0d0d10]/95">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full skel-box shrink-0"></div>
+          <div class="w-36 sm:w-44 h-6 rounded-lg skel-box"></div>
+        </div>
+        <div class="hidden lg:flex items-center gap-4">
+          <div class="w-12 h-4 rounded-md skel-box"></div>
+          <div class="w-16 h-4 rounded-md skel-box"></div>
+          <div class="w-16 h-4 rounded-md skel-box"></div>
+          <div class="w-14 h-4 rounded-md skel-box"></div>
+          <div class="w-14 h-4 rounded-md skel-box"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-14 h-10 rounded-xl skel-box"></div>
+          <div class="w-10 h-10 rounded-xl skel-box"></div>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 rounded-[24px] border border-[#222229] bg-[#131317] p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between gap-3">
+            <div class="w-40 h-7 rounded-full skel-box"></div>
+            <div class="w-28 h-7 rounded-full skel-box"></div>
+          </div>
+          <div class="space-y-3 pt-2">
+            <div class="w-24 h-4 rounded-md skel-box"></div>
+            <div class="w-4/5 h-10 rounded-xl skel-box"></div>
+            <div class="w-11/12 h-6 rounded-lg skel-box"></div>
+            <div class="w-3/4 h-4 rounded-md skel-box"></div>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-3">
+            <div class="w-44 h-12 rounded-full skel-box"></div>
+            <div class="w-36 h-12 rounded-full skel-box"></div>
+            <div class="w-32 h-12 rounded-full skel-box"></div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 rounded-[24px] border border-[#222229] bg-[#131317] p-6 flex items-center justify-center">
+          <div class="w-full max-w-[290px] aspect-square rounded-[24px] skel-box"></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="h-24 rounded-[20px] border border-[#222229] bg-[#131317] p-4 space-y-2.5">
+          <div class="w-14 h-7 rounded-lg skel-box"></div>
+          <div class="w-24 h-3.5 rounded-md skel-box"></div>
+        </div>
+        <div class="h-24 rounded-[20px] border border-[#222229] bg-[#131317] p-4 space-y-2.5">
+          <div class="w-14 h-7 rounded-lg skel-box"></div>
+          <div class="w-24 h-3.5 rounded-md skel-box"></div>
+        </div>
+        <div class="h-24 rounded-[20px] border border-[#222229] bg-[#131317] p-4 space-y-2.5">
+          <div class="w-14 h-7 rounded-lg skel-box"></div>
+          <div class="w-24 h-3.5 rounded-md skel-box"></div>
+        </div>
+        <div class="h-24 rounded-[20px] border border-[#222229] bg-[#131317] p-4 space-y-2.5">
+          <div class="w-14 h-7 rounded-lg skel-box"></div>
+          <div class="w-24 h-3.5 rounded-md skel-box"></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="h-44 rounded-[24px] border border-[#222229] bg-[#131317] p-6 space-y-3">
+          <div class="w-28 h-5 rounded-full skel-box"></div>
+          <div class="w-3/4 h-7 rounded-lg skel-box"></div>
+          <div class="w-full h-4 rounded-md skel-box"></div>
+          <div class="w-2/3 h-4 rounded-md skel-box"></div>
+        </div>
+        <div class="h-44 rounded-[24px] border border-[#222229] bg-[#131317] p-6 space-y-3">
+          <div class="w-28 h-5 rounded-full skel-box"></div>
+          <div class="w-3/4 h-7 rounded-lg skel-box"></div>
+          <div class="w-full h-4 rounded-md skel-box"></div>
+          <div class="w-2/3 h-4 rounded-md skel-box"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Top Reading / Scroll Progress Line -->
   <div id="scrollProgressBar" aria-hidden="true"></div>
@@ -1672,6 +1793,7 @@
       document.getElementById('drawerWhatsappBtn').href = waUrl;
 
       renderBlogs();
+      document.documentElement.classList.remove('lang-pending');
       try { localStorage.setItem('at_portfolio_lang', lang); } catch (e) {}
       updateEstimator();
     }
@@ -1950,6 +2072,20 @@
       applyLanguage(savedLang === 'en' ? 'en' : 'mr');
       updateClock();
       updateScrollProgress();
+      function dismissPageSkeleton() {
+        const sk = document.getElementById('pageSkeleton');
+        if (!sk || sk.classList.contains('skel-hidden')) return;
+        sk.classList.add('skel-hidden');
+        setTimeout(() => { if (sk && sk.parentNode) sk.remove(); }, 420);
+      }
+      setTimeout(dismissPageSkeleton, 280);
+      window.addEventListener('load', () => setTimeout(dismissPageSkeleton, 120));
+      setTimeout(dismissPageSkeleton, 1500);
+
+      if (window.location.hash === '#estimator') {
+        setTimeout(() => openEstimatorModal(), 340);
+      }
+
       setInterval(updateClock, 1000);
 
       // Scroll Reveal (Fade-Up on Scroll)

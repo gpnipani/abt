@@ -3,131 +3,328 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ब्लॉग्स — अनिल भाऊराव तोरमल | Blogs — Anil Tormal</title>
-  <meta name="theme-color" content="#0b0b0e" />
-  <meta name="mobile-web-app-capable" content="yes" />
+  <title>ब्लॉग्स व लेख | अनिल भाऊराव तोरमल</title>
+  <meta name="description" content="गावातील डिजिटल प्रवास, ग्रामपंचायत वेब पोर्टल, मोबाईल अ‍ॅप्स आणि ग्रामीण तंत्रज्ञानावरील अनिल भाऊराव तोरमल यांचे सविस्तर मराठी व इंग्रजी लेख." />
+  <meta name="theme-color" content="#0c0c0e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Anil Tormal" />
+  <meta name="apple-mobile-web-app-title" content="अनिल तोरमल" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/jpeg" href="./profile.jpg" />
   <link rel="apple-touch-icon" href="./profile.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            display: ['Space Grotesk', 'Plus Jakarta Sans', 'sans-serif'],
-            marathi: ['Kalam', 'Noto Sans Devanagari', 'cursive', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-          }
-        }
-      }
-    };
+    tailwind.config = { darkMode: 'class' };
   </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kalam:wght@300;400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Zero Language-Flash Pre-Check -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('at_portfolio_lang');
+        if (saved === 'en') {
+          document.documentElement.lang = 'en';
+          document.documentElement.classList.add('lang-pending');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <style>
     :root {
-      color-scheme: dark;
-      --canvas-bg: #0b0b0e;
-      --card-bg: #141418;
-      --card-subtle: #1b1b21;
-      --card-border: #26262e;
-      --card-border-hover: #52292d;
-      --glow-top: rgba(190, 32, 32, 0.22);
-      --glow-bottom: rgba(153, 27, 27, 0.16);
-      --accent-coral: #e8453c;
-      --accent-coral-hover: #f2554c;
-      --accent-coral-rgb: 232, 69, 60;
-      --accent-pill-text: #fca5a5;
+      --bg-base: #0c0c0e;
+      --bg-card: #141418;
+      --border-subtle: #23232a;
+      --accent: #e8453c;
+      --accent-hover: #f2554c;
+      --accent-glow: rgba(232, 69, 60, 0.28);
+      --accent-soft: rgba(232, 69, 60, 0.14);
+      --accent-border: rgba(232, 69, 60, 0.35);
+      --accent-text: #ff7b74;
+      --blue: #2f6bff;
+      --blue-hover: #3e77ff;
     }
-    html { font-size: 16px; }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: #f4f4f5;
+    }
     @media (min-width: 1024px) {
       html { font-size: 18px; }
     }
+
     body {
-      background-color: var(--canvas-bg);
+      background-color: var(--bg-base);
       background-image:
-        radial-gradient(ellipse 68% 38% at 50% 0%, var(--glow-top), transparent 68%),
-        radial-gradient(ellipse 55% 32% at 50% 100%, var(--glow-bottom), transparent 70%);
-      background-attachment: fixed;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        radial-gradient(ellipse 80% 42% at 50% -10%, rgba(165, 28, 36, 0.24), transparent 72%),
+        radial-gradient(circle at 88% 22%, rgba(232, 69, 60, 0.09), transparent 40%);
+      color: #f4f4f5;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
       -webkit-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
     }
-    input, textarea {
-      -webkit-user-select: text;
-      user-select: text;
-      -webkit-touch-callout: default;
-    }
-    img {
-      -webkit-user-drag: none;
-      pointer-events: none;
-      -webkit-touch-callout: none;
-    }
+
     html[lang="mr"] body {
-      font-family: 'Kalam', 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Kalam', 'Plus Jakarta Sans', system-ui, sans-serif;
       line-height: 1.72;
     }
     html[lang="mr"] h1, html[lang="mr"] h2, html[lang="mr"] h3, html[lang="mr"] h4 {
-      font-family: 'Kalam', sans-serif;
-      letter-spacing: 0;
+      font-family: 'Kalam', 'Space Grotesk', sans-serif;
+      letter-spacing: 0.005em;
     }
     html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] h4 {
       font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
     }
+
     .font-mono-keep {
-      font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+      font-family: 'JetBrains Mono', monospace !important;
     }
-    #scrollProgressBar {
+
+    input, textarea, select {
+      -webkit-user-select: text !important;
+      user-select: text !important;
+    }
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Zero Language-Flash Guard */
+    html.lang-pending [data-i18n],
+    html.lang-pending #langToggle {
+      visibility: hidden;
+    }
+
+    /* Skeleton Shimmer Loader */
+    @keyframes skelShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skel-box {
+      background: linear-gradient(90deg, #17171d 25%, #24242f 50%, #17171d 75%);
+      background-size: 200% 100%;
+      animation: skelShimmer 1.35s ease-in-out infinite;
+    }
+    #pageSkeleton {
       position: fixed;
-      top: 0; left: 0; height: 3px; width: 0%; z-index: 60;
-      background: linear-gradient(90deg, #dc3a32 0%, #ff6b57 100%);
-      box-shadow: 0 0 10px rgba(232, 69, 60, 0.8);
-      transition: width 0.08s linear;
+      inset: 0;
+      z-index: 100;
+      background: #0c0c0e;
+      overflow: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #pageSkeleton.skel-hidden {
+      opacity: 0;
+      visibility: hidden;
       pointer-events: none;
     }
+
     .bento-tile {
-      background-color: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(24, 24, 30, 0.94) 0%, rgba(17, 17, 21, 0.96) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .bento-tile:hover {
-      transform: translateY(-2px);
-      border-color: var(--card-border-hover);
-      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65);
+      border-color: var(--accent-border);
+      box-shadow: 0 14px 36px -14px var(--accent-glow);
     }
-    .btn-coral {
-      background-color: var(--accent-coral);
-      color: #ffffff;
-      box-shadow: 0 6px 22px -6px rgba(232, 69, 60, 0.55);
-    }
-    .btn-coral:hover { background-color: var(--accent-coral-hover); }
+
+    .accent-bg { background-color: var(--accent); }
+    .accent-text { color: var(--accent-text); }
+    .hover-accent-border:hover { border-color: var(--accent-border) !important; }
+    .hover-accent-text:hover { color: var(--accent-text) !important; }
+
     .coral-pill {
-      background-color: rgba(232, 69, 60, 0.14);
-      border: 1px solid rgba(232, 69, 60, 0.38);
-      color: var(--accent-pill-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
     }
-    .accent-text { color: var(--accent-coral); }
-    .accent-bg { background-color: var(--accent-coral) !important; }
-    .hover-accent-border:hover { border-color: var(--accent-coral); }
+
+    .btn-coral {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 24px -6px var(--accent-glow);
+    }
+    .btn-coral:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Scroll Progress Bar */
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #ff7b74);
+      z-index: 60;
+      box-shadow: 0 0 10px var(--accent-glow);
+      transition: width 0.08s linear;
+    }
+
+    /* Rounded-Full Pill Pagination (Zero Emojis) */
+    .pager-shell {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 9999px;
+      background: rgba(20, 20, 26, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.75);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .pager-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #d4d4d8;
+      background: transparent;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+      cursor: pointer;
+    }
+    .pager-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+    }
+    .pager-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .pager-num {
+      min-width: 38px;
+      padding: 0 10px;
+    }
+    .pager-num.is-active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: rgba(255, 160, 155, 0.35);
+      box-shadow: 0 6px 18px -4px var(--accent-glow);
+    }
+    .pager-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 90;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0c0c0e; }
+    ::-webkit-scrollbar-thumb { background: #272730; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f4e; }
   </style>
 </head>
-<body class="text-zinc-100 antialiased overflow-x-hidden min-h-screen flex flex-col">
+<body class="antialiased selection:bg-[#e8453c]/30 selection:text-white">
+  <!-- Full-Page Skeleton Shimmer Overlay -->
+  <div id="pageSkeleton" aria-hidden="true">
+    <div class="border-b border-[#222229] bg-[#0d0d10]/95">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full skel-box shrink-0"></div>
+          <div class="w-36 sm:w-44 h-6 rounded-lg skel-box"></div>
+        </div>
+        <div class="hidden lg:flex items-center gap-4">
+          <div class="w-12 h-4 rounded-md skel-box"></div>
+          <div class="w-16 h-4 rounded-md skel-box"></div>
+          <div class="w-16 h-4 rounded-md skel-box"></div>
+          <div class="w-14 h-4 rounded-md skel-box"></div>
+          <div class="w-14 h-4 rounded-md skel-box"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-14 h-10 rounded-xl skel-box"></div>
+          <div class="w-10 h-10 rounded-xl skel-box"></div>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 space-y-6">
+      <div class="rounded-[26px] border border-[#222229] bg-[#131317] p-6 sm:p-8 space-y-4">
+        <div class="w-36 h-6 rounded-full skel-box"></div>
+        <div class="w-3/4 sm:w-1/2 h-9 rounded-xl skel-box"></div>
+        <div class="w-full max-w-xl h-4 rounded-md skel-box"></div>
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <div class="flex-1 h-12 rounded-2xl skel-box"></div>
+          <div class="w-36 h-12 rounded-2xl skel-box"></div>
+        </div>
+      </div>
+      <div class="space-y-4">
+        <div class="rounded-[22px] border border-[#222229] bg-[#131317] p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-28 h-5 rounded-full skel-box"></div>
+            <div class="w-24 h-4 rounded-md skel-box"></div>
+          </div>
+          <div class="w-4/5 h-7 rounded-lg skel-box"></div>
+          <div class="w-full h-4 rounded-md skel-box"></div>
+          <div class="w-5/6 h-4 rounded-md skel-box"></div>
+        </div>
+        <div class="rounded-[22px] border border-[#222229] bg-[#131317] p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-28 h-5 rounded-full skel-box"></div>
+            <div class="w-24 h-4 rounded-md skel-box"></div>
+          </div>
+          <div class="w-3/4 h-7 rounded-lg skel-box"></div>
+          <div class="w-full h-4 rounded-md skel-box"></div>
+          <div class="w-2/3 h-4 rounded-md skel-box"></div>
+        </div>
+        <div class="rounded-[22px] border border-[#222229] bg-[#131317] p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="w-28 h-5 rounded-full skel-box"></div>
+            <div class="w-24 h-4 rounded-md skel-box"></div>
+          </div>
+          <div class="w-4/5 h-7 rounded-lg skel-box"></div>
+          <div class="w-full h-4 rounded-md skel-box"></div>
+          <div class="w-3/4 h-4 rounded-md skel-box"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <div id="scrollProgressBar" aria-hidden="true"></div>
+  <!-- Top Scroll Progress Bar -->
+  <div id="scrollProgress"></div>
 
-  <!-- Sticky Dark Header -->
+  <!-- Sticky Header (Identical to index.html) -->
   <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#0d0d10]/90 border-b border-[#222229]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-3">
-      <a href="./index.html" class="flex items-center gap-3 min-w-0">
+      <!-- Left: Circular Avatar + Larger Two-Tone Brand Name -->
+      <a href="./index.html#home" class="flex items-center gap-3 min-w-0">
         <span class="w-10 h-10 rounded-full accent-bg text-white font-mono-keep font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-zinc-700/80">
           <img src="profile.jpg" alt="Anil Tormal" draggable="false" class="profile-img-sync w-full h-full object-cover" />
           <span class="profile-fallback-sync hidden">AT</span>
@@ -138,90 +335,240 @@
         </span>
       </a>
 
+      <!-- Center: Desktop Nav Links (Identical to index.html) -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-zinc-400">
+        <a href="./index.html#home" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navHome">होम</a>
+        <a href="./index.html#about" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navAbout">माझ्याबद्दल</a>
+        <a href="./index.html#projects" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navProjects">प्रोजेक्ट्स</a>
+        <a href="./index.html#estimator" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navEstimator">खर्च अंदाजक</a>
+        <a href="./index.html#story" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navStory">माझा प्रवास</a>
+        <a href="./blogs.html" class="px-2.5 py-1.5 rounded-lg text-white bg-[#e8453c]/15 border border-[#e8453c]/35 transition" aria-current="page" data-i18n="navBlogs">ब्लॉग्स</a>
+        <a href="./index.html#contact" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navContact">संपर्क</a>
+      </nav>
+
+      <!-- Right: Equal-Height (h-10) Soft-Square EN/मराठी & Menu Buttons -->
       <div class="flex items-center gap-2 shrink-0">
-        <a href="./index.html" class="h-10 px-3.5 rounded-xl border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-xs sm:text-sm font-bold text-zinc-200 inline-flex items-center gap-1.5 transition whitespace-nowrap">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-          <span data-i18n="backHome">मुख्यपृष्ठ</span>
-        </a>
         <button id="langToggle" type="button" class="font-mono-keep h-10 min-w-[58px] px-3.5 rounded-xl text-xs sm:text-sm font-bold border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-zinc-100 inline-flex items-center justify-center transition cursor-pointer" aria-label="Switch Language">
           EN
+        </button>
+        <button id="mobileMenuBtn" type="button" class="w-10 h-10 rounded-xl border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 inline-flex items-center justify-center transition cursor-pointer" aria-label="Open menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-7">
-    <!-- Page Hero -->
-    <section class="relative overflow-hidden rounded-[30px] border border-[#442128] bg-gradient-to-b from-[#1c0e13]/95 via-[#131217] to-[#111116] p-6 sm:p-8 space-y-3">
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#e8453c] to-transparent opacity-85" aria-hidden="true"></div>
-      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full coral-pill text-[11px] font-bold uppercase tracking-wider">
-        <span class="w-1.5 h-1.5 rounded-full accent-bg"></span>
-        <span data-i18n="pageBadge">लेख संग्रह • ALL BLOGS</span>
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-bold text-white leading-snug" data-i18n="pageHeading">सर्व ब्लॉग्स व अनुभव</h1>
-      <p class="text-[15px] sm:text-base text-zinc-400 max-w-2xl" data-i18n="pageSub">
-        प्रत्येक नवीन लेख सर्वात वर दिसेल — डिजिटल ग्रामपंचायत, मोबाईल अ‍ॅप्स आणि ग्रामीण तंत्रज्ञानावरील सविस्तर विचार.
-      </p>
+  <!-- Slide-Out Right Drawer (Identical to index.html) -->
+  <div id="drawerBackdrop" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200"></div>
+  <aside id="sideDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-[86vw] max-w-sm bg-[#0f0f13] border-l border-[#24242c] translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto" aria-label="Navigation Drawer">
+    <div>
+      <!-- Drawer Header -->
+      <div class="px-5 h-16 flex items-center justify-between border-b border-[#22222a]">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full accent-bg text-white font-mono-keep font-bold text-xs flex items-center justify-center overflow-hidden border border-zinc-700">
+            <img src="profile.jpg" alt="Anil Tormal" class="profile-img-sync w-full h-full object-cover" />
+            <span class="profile-fallback-sync hidden">AT</span>
+          </span>
+          <span class="text-base font-bold leading-[1.4] py-0.5">
+            <span class="text-white" data-i18n="brandFirst">अनिल</span>
+            <span class="text-zinc-400 font-semibold ml-1" data-i18n="brandLast">तोरमल</span>
+          </span>
+        </div>
+        <button id="closeDrawerBtn" type="button" class="w-9 h-9 rounded-xl border border-zinc-700 bg-[#17171c] flex items-center justify-center hover:bg-zinc-800 transition cursor-pointer" aria-label="Close menu">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
 
-      <!-- Search & Count Bar -->
-      <div class="pt-3 flex flex-col sm:flex-row gap-3">
-        <input id="blogSearchInput" type="search" placeholder="ब्लॉग शोधा..." class="flex-1 px-4 py-2.5 rounded-2xl border border-zinc-700 bg-[#141418] text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#e8453c]" />
-        <div id="blogCountPill" class="font-mono-keep inline-flex items-center justify-center px-4 py-2.5 rounded-2xl border border-zinc-800 bg-[#141418] text-xs font-semibold text-zinc-400 whitespace-nowrap"></div>
+      <!-- Primary Pages List -->
+      <nav class="px-5 py-5 space-y-1 border-b border-[#22222a]">
+        <a href="./index.html#home" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navHome">होम</a>
+        <a href="./index.html#about" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navAbout">माझ्याबद्दल</a>
+        <a href="./index.html#projects" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navProjects">प्रोजेक्ट्स</a>
+        <a href="./index.html#estimator" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navEstimator">खर्च अंदाजक</a>
+        <a href="./index.html#story" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navStory">माझा प्रवास</a>
+        <a href="./blogs.html" class="drawer-link block py-2.5 text-base font-bold accent-text transition" aria-current="page" data-i18n="navBlogs">ब्लॉग्स</a>
+        <a href="./index.html#contact" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navContact">संपर्क</a>
+      </nav>
+
+      <!-- ELSEWHERE Section -->
+      <div class="px-5 py-5 space-y-2.5 border-b border-[#22222a]">
+        <div class="font-mono-keep text-[11px] font-semibold uppercase tracking-widest text-zinc-500" data-i18n="drawerElsewhere">इतरत्र • ELSEWHERE</div>
+        <a href="https://gpnipani.online" target="_blank" rel="noopener noreferrer" class="block py-1.5 text-sm font-semibold text-zinc-300 hover-accent-text transition">gpnipani.online ↗</a>
+        <a href="https://darshansetu.live/" target="_blank" rel="noopener noreferrer" class="block py-1.5 text-sm font-semibold text-zinc-300 hover-accent-text transition">darshansetu.live ↗</a>
+        <a href="tel:+919975571585" class="block py-1.5 font-mono-keep text-sm text-zinc-400 hover:text-white transition">+91 99755 71585</a>
+
+        <div class="pt-2">
+          <button id="drawerLangBtn" type="button" class="w-full py-2 px-3 rounded-full border border-zinc-700 bg-[#17171c] text-xs font-bold hover:bg-zinc-800 transition cursor-pointer">
+            Switch to English
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Bottom CTA + 3 Equal Social Buttons -->
+    <div class="p-5 space-y-3">
+      <a href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" class="btn-coral w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl text-sm font-bold transition">
+        <span data-i18n="ctaWhatsapp">WhatsApp वर संपर्क साधा</span>
+        <span>→</span>
+      </a>
+      <div class="grid grid-cols-3 gap-2">
+        <a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">Instagram</a>
+        <a href="https://www.facebook.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">Facebook</a>
+        <a href="https://x.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">X</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-8">
+    <!-- Hero / Spotlight Banner -->
+    <section class="relative overflow-hidden rounded-[26px] border border-[#e8453c]/25 bg-gradient-to-b from-[#1a1317]/95 via-[#131317]/95 to-[#101014]/95 p-6 sm:p-8 shadow-[0_20px_50px_-25px_rgba(232,69,60,0.28)]">
+      <div class="pointer-events-none absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-[#e8453c]/80 to-transparent"></div>
+      <div class="flex flex-col gap-4">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full coral-pill font-mono-keep text-[11px] font-semibold uppercase tracking-widest">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#e8453c]"></span>
+          <span data-i18n="pageBadge">लेखसंग्रह • BLOG ARCHIVE</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-snug" data-i18n="pageTitle">माझे विचार, अनुभव आणि ग्रामीण तंत्रज्ञान लेख</h1>
+        <p class="text-zinc-400 text-[15px] sm:text-base max-w-2xl leading-relaxed" data-i18n="pageSubtitle">प्रत्येक नवीन लेख सर्वात वर दिसेल. गावातील डिजिटल प्रयोग, वेब अ‍ॅप्स आणि जमिनीवरचे खरे अनुभव सोप्या भाषेत वाचा.</p>
+
+        <!-- Search & Meta Row -->
+        <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+            <input id="blogSearchInput" type="search" placeholder="लेख शोधा..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#111116] border border-[#2a2a33] focus:border-[#e8453c]/70 focus:outline-none text-sm text-zinc-100 placeholder-zinc-500 transition" />
+          </div>
+          <div id="blogCountBadge" class="font-mono-keep text-xs text-zinc-400 px-3.5 py-2 rounded-full bg-[#15151b] border border-[#262630] self-start sm:self-auto"></div>
+        </div>
       </div>
     </section>
 
-    <!-- Blogs List (5 per page, newest first) -->
-    <section id="blogsListContainer" class="space-y-4">
-      <!-- Populated dynamically -->
-    </section>
+    <!-- Blog Posts List (5 per page, newest first) -->
+    <section aria-label="Blog List" class="space-y-5">
+      <div id="blogListContainer" class="space-y-4"></div>
 
-    <!-- Ultra-Sleek Rounded-Full Pill Pagination Bar (No Emojis) -->
-    <nav id="paginationNav" class="pt-4 flex justify-center" aria-label="Blog pagination">
-      <div id="paginationPill" class="inline-flex items-center gap-1 p-1.5 rounded-full border border-[#2d2d38] bg-[#141418]/95 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.8)]">
-        <!-- Populated dynamically -->
+      <!-- Empty State -->
+      <div id="blogEmptyState" class="hidden bento-tile p-10 text-center space-y-2">
+        <p class="text-lg font-bold text-white" data-i18n="emptyTitle">जुळणारा लेख सापडला नाही</p>
+        <p class="text-sm text-zinc-400" data-i18n="emptySub">कृपया वेगळा शब्द वापरून पुन्हा शोधा किंवा सर्व लेख पहा.</p>
       </div>
-    </nav>
+
+      <!-- Pagination (Zero Emojis, Rounded-Full Pill) -->
+      <div id="paginationWrapper" class="pt-4 flex flex-col items-center gap-3">
+        <nav id="paginationNav" class="pager-shell" aria-label="Pagination"></nav>
+        <p id="paginationMeta" class="font-mono-keep text-xs text-zinc-500"></p>
+      </div>
+    </section>
   </main>
 
-  <!-- Matching Dark Footer -->
+  <!-- Multi-Column Dark Footer (Identical to index.html) -->
   <footer class="mt-10 border-t border-[#222229] bg-[#0b0b0e]/95">
-    <div class="max-w-5xl mx-auto px-5 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500">
-      <div class="space-y-1">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 pt-12 pb-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10">
+        <!-- Col 1: Brand, Short Mission & Rounded-Square Social Icons -->
+        <div class="space-y-4">
+          <a href="./index.html#home" class="inline-flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full accent-bg text-white font-mono-keep font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-zinc-700/80">
+              <img src="profile.jpg" alt="Anil Tormal" draggable="false" class="profile-img-sync w-full h-full object-cover" />
+              <span class="profile-fallback-sync hidden">AT</span>
+            </span>
+            <span class="text-base font-bold tracking-tight leading-[1.4] py-0.5">
+              <span class="text-white" data-i18n="brandFirst">अनिल</span>
+              <span class="text-zinc-400 font-semibold ml-1" data-i18n="brandLast">तोरमल</span>
+            </span>
+          </a>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed" data-i18n="footerBio">
+            गावापासून डिजिटल जगापर्यंत — सोप्या मराठीत, सामान्य लोकांच्या खऱ्या उपयोगाची वेब पोर्टल्स आणि अ‍ॅप्स.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-xl border border-[#2a2a33] bg-[#141418] hover-accent-border text-zinc-400 hover:text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://x.com/anilbtormal" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-9 h-9 rounded-xl border border-[#2a2a33] bg-[#141418] hover-accent-border text-zinc-400 hover:text-white flex items-center justify-center transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/anilbtormal" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-xl border border-[#2a2a33] bg-[#141418] hover-accent-border text-zinc-400 hover:text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.5V21h3.3z"/></svg>
+            </a>
+            <a href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-xl border border-[#2a2a33] bg-[#141418] hover-accent-border text-zinc-400 hover:text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 11.5a8.5 8.5 0 01-12.6 7.4L4 20l1.2-3.2A8.5 8.5 0 1120 11.5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: EXPLORE -->
+        <div class="space-y-3.5">
+          <h3 class="font-mono-keep text-[11px] font-semibold uppercase tracking-widest text-zinc-500" data-i18n="footerExplore">विभाग • EXPLORE</h3>
+          <ul class="space-y-2.5 text-sm text-zinc-300">
+            <li><a href="./index.html#about" class="hover:text-white transition" data-i18n="navAbout">माझ्याबद्दल</a></li>
+            <li><a href="./index.html#projects" class="hover:text-white transition" data-i18n="navProjects">प्रोजेक्ट्स</a></li>
+            <li><a href="./index.html#estimator" class="hover:text-white transition" data-i18n="navEstimator">खर्च अंदाजक</a></li>
+            <li><a href="./index.html#story" class="hover:text-white transition" data-i18n="navStory">माझा प्रवास</a></li>
+            <li><a href="./blogs.html" class="text-white font-semibold transition" data-i18n="navBlogs">ब्लॉग्स</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: ELSEWHERE -->
+        <div class="space-y-3.5">
+          <h3 class="font-mono-keep text-[11px] font-semibold uppercase tracking-widest text-zinc-500" data-i18n="footerElsewhere">इतरत्र • ELSEWHERE</h3>
+          <ul class="space-y-2.5 text-sm text-zinc-300">
+            <li><a href="https://gpnipani.online" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">gpnipani.online</a></li>
+            <li><a href="https://darshansetu.live/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">darshansetu.live</a></li>
+            <li><a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram — @anil_tormal</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: THE APP + CONTACT -->
+        <div class="space-y-6">
+          <div class="space-y-3">
+            <h3 class="font-mono-keep text-[11px] font-semibold uppercase tracking-widest text-zinc-500" data-i18n="footerAppTitle">वेब अ‍ॅप • THE APP</h3>
+            <ul class="space-y-2.5 text-sm text-zinc-300">
+              <li>
+                <button id="footerInstallBtn" type="button" class="text-left hover:text-white transition cursor-pointer" data-i18n="footerInstallPwa">अ‍ॅप इन्स्टॉल करा (PWA)</button>
+              </li>
+              <li><a href="./index.html#estimator" class="hover:text-white transition" data-i18n="headerCta">खर्च अंदाज</a></li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-mono-keep text-[11px] font-semibold uppercase tracking-widest text-zinc-500" data-i18n="footerContactTitle">संपर्क • CONTACT</h3>
+            <ul class="space-y-2 text-sm text-zinc-300">
+              <li><a href="tel:+919975571585" class="font-mono-keep text-xs sm:text-sm hover:text-white transition">+91 99755 71585</a></li>
+              <li><a href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" data-i18n="footerWaLink">WhatsApp वर बोला</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Motto -->
+      <div class="mt-10 pt-6 border-t border-[#222229] space-y-2 text-xs sm:text-sm text-zinc-500">
         <p data-i18n="footerCopyright">© 2026 अनिल भाऊराव तोरमल. सर्व हक्क राखीव.</p>
         <p class="text-zinc-500/85" data-i18n="footerMotto">पिंपळगाव निपाणी, ता. अकोले — गावाचा डिजिटल प्रवास.</p>
       </div>
-      <a href="./index.html" class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white font-semibold transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-        <span data-i18n="backHomeFull">पोर्टफोलिओवर परत जा</span>
-      </a>
     </div>
   </footer>
 
   <!-- Blog Reader Modal -->
-  <div id="blogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm">
-    <div id="blogModalCard" class="w-full max-w-2xl max-h-[88vh] overflow-y-auto overscroll-contain rounded-3xl bg-[#141418] border border-[#2a2a34] p-5 sm:p-8 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between gap-4">
-        <div class="space-y-1.5">
-          <span id="modalBlogMeta" class="font-mono-keep inline-block px-3 py-1 rounded-full coral-pill text-[11px] font-semibold"></span>
-          <h3 id="modalBlogTitle" class="text-2xl sm:text-3xl font-bold text-white leading-snug"></h3>
-        </div>
-        <button id="closeBlogModal" type="button" class="w-9 h-9 rounded-xl border border-zinc-700 bg-[#1b1b21] hover:bg-zinc-800 flex items-center justify-center shrink-0 cursor-pointer" aria-label="Close article">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+  <div id="blogModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
+    <div id="blogModalCard" class="bento-tile max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative">
+      <button id="closeBlogModal" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-zinc-700 bg-[#18181d] flex items-center justify-center hover:bg-zinc-800 transition cursor-pointer" aria-label="Close">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="modalBlogMeta" class="font-mono-keep text-xs accent-text font-semibold uppercase tracking-wider mb-2"></div>
+      <h3 id="modalBlogTitle" class="text-2xl sm:text-3xl font-extrabold text-white leading-snug mb-5 pr-8"></h3>
+      <div id="modalBlogBody" class="space-y-4 text-zinc-300 text-[16px] leading-relaxed"></div>
+      <div class="mt-8 pt-5 border-t border-[#262630] flex flex-wrap items-center justify-between gap-3">
+        <button id="scrollTopBlogModalBtn" type="button" class="px-4 py-2.5 rounded-full border border-zinc-700 bg-[#18181d] hover:bg-zinc-800 text-xs sm:text-sm font-semibold text-zinc-300 inline-flex items-center gap-1.5 transition cursor-pointer">
+          <span data-i18n="blogBackTop">वर जा ↑</span>
         </button>
-      </div>
-      <div id="modalBlogBody" class="text-[15px] sm:text-base text-zinc-300 leading-relaxed space-y-3.5 pt-2 border-t border-zinc-800"></div>
-      <div class="pt-5 mt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
-        <button id="blogScrollTopBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-zinc-700 bg-[#1b1b21] hover:bg-zinc-800 text-xs sm:text-sm font-bold text-zinc-200 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
-          <span data-i18n="blogTopBtn">वर जा</span>
-        </button>
-        <button id="closeBlogModalBottom" type="button" class="btn-coral inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer">
-          <span data-i18n="blogCloseBtn">ब्लॉग बंद करा</span>
-          <span>×</span>
+        <button id="closeBlogModalBottomBtn" type="button" class="btn-coral px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition cursor-pointer">
+          <span data-i18n="blogCloseExit">ब्लॉग बंद करा ×</span>
         </button>
       </div>
     </div>
   </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="px-4 py-2.5 rounded-full bg-zinc-900 border border-[#e8453c]/40 text-xs sm:text-sm font-semibold text-white shadow-2xl"></div>
 
   <script src="./blogs-data.js"></script>
   <script>
@@ -229,48 +576,92 @@
     let currentLang = 'mr';
     let currentPage = 1;
     let searchQuery = '';
+    let isBlogModalOpen = false;
+    let isDrawerOpen = false;
+    let scrollLockCount = 0;
+    let savedScrollY = 0;
+    let deferredInstallPrompt = null;
 
-    const allBlogs = (Array.isArray(window.PORTFOLIO_BLOGS) ? [...window.PORTFOLIO_BLOGS] : [])
-      .sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')));
+    const allBlogs = (window.PORTFOLIO_BLOGS || []).slice().sort((a, b) => {
+      return new Date(b.publishedAt || '2026-01-01') - new Date(a.publishedAt || '2026-01-01');
+    });
 
     const i18n = {
       mr: {
         brandFirst: 'अनिल',
         brandLast: 'तोरमल',
-        backHome: 'मुख्यपृष्ठ',
-        backHomeFull: 'पोर्टफोलिओवर परत जा',
-        pageBadge: 'लेख संग्रह • ALL BLOGS',
-        pageHeading: 'सर्व ब्लॉग्स व अनुभव',
-        pageSub: 'प्रत्येक नवीन लेख सर्वात वर दिसेल — डिजिटल ग्रामपंचायत, मोबाईल अ‍ॅप्स आणि ग्रामीण तंत्रज्ञानावरील सविस्तर विचार.',
-        searchPlaceholder: 'ब्लॉग शोधा...',
-        readMore: 'पूर्ण लेख वाचा',
-        prev: 'मागील',
-        next: 'पुढील',
-        empty: 'तुमच्या शोधाशी जुळणारा ब्लॉग सापडला नाही.',
-        blogTopBtn: 'वर जा',
-        blogCloseBtn: 'ब्लॉग बंद करा',
+        navHome: 'होम',
+        navAbout: 'माझ्याबद्दल',
+        navProjects: 'प्रोजेक्ट्स',
+        navEstimator: 'खर्च अंदाजक',
+        navStory: 'माझा प्रवास',
+        navBlogs: 'ब्लॉग्स',
+        navContact: 'संपर्क',
+        drawerElsewhere: 'इतरत्र • ELSEWHERE',
+        ctaWhatsapp: 'WhatsApp वर संपर्क साधा',
+        pageBadge: 'लेखसंग्रह • BLOG ARCHIVE',
+        pageTitle: 'माझे विचार, अनुभव आणि ग्रामीण तंत्रज्ञान लेख',
+        pageSubtitle: 'प्रत्येक नवीन लेख सर्वात वर दिसेल. गावातील डिजिटल प्रयोग, वेब अ‍ॅप्स आणि जमिनीवरचे खरे अनुभव सोप्या भाषेत वाचा.',
+        searchPlaceholder: 'लेख शोधा (उदा. ग्रामपंचायत, अ‍ॅप, गाव)...',
+        readMore: 'पूर्ण वाचा →',
+        latestTag: 'नवीनतम',
+        prevBtn: 'मागील',
+        nextBtn: 'पुढील',
+        emptyTitle: 'जुळणारा लेख सापडला नाही',
+        emptySub: 'कृपया वेगळा शब्द वापरून पुन्हा शोधा किंवा सर्व लेख पहा.',
+        blogBackTop: 'वर जा ↑',
+        blogCloseExit: 'ब्लॉग बंद करा ×',
+        footerBio: 'गावापासून डिजिटल जगापर्यंत — सोप्या मराठीत, सामान्य लोकांच्या खऱ्या उपयोगाची वेब पोर्टल्स आणि अ‍ॅप्स.',
+        footerExplore: 'विभाग • EXPLORE',
+        footerElsewhere: 'इतरत्र • ELSEWHERE',
+        footerAppTitle: 'वेब अ‍ॅप • THE APP',
+        footerInstallPwa: 'अ‍ॅप इन्स्टॉल करा (PWA)',
+        headerCta: 'खर्च अंदाज',
+        footerContactTitle: 'संपर्क • CONTACT',
+        footerWaLink: 'WhatsApp वर बोला',
         footerCopyright: '© 2026 अनिल भाऊराव तोरमल. सर्व हक्क राखीव.',
         footerMotto: 'पिंपळगाव निपाणी, ता. अकोले — गावाचा डिजिटल प्रवास.',
-        countLabel: (n) => `एकूण ${toDevanagariDigits(n)} लेख`
+        toastPwaHint: 'अ‍ॅप इन्स्टॉल करण्यासाठी ब्राउझर मेनूमधून "Add to Home Screen" निवडा.',
+        countLabel: (n) => `एकूण ${toDevanagariDigits(n)} लेख`,
+        pageMeta: (p, totalPages) => `पान ${toDevanagariDigits(p)} / ${toDevanagariDigits(totalPages)}`
       },
       en: {
         brandFirst: 'Anil',
         brandLast: 'Tormal',
-        backHome: 'Home',
-        backHomeFull: 'Back to Portfolio',
-        pageBadge: 'ALL BLOGS',
-        pageHeading: 'All Blogs & Field Notes',
-        pageSub: 'Newest posts appear first — practical stories on digital Gram Panchayats, mobile-first web apps, and rural tech.',
-        searchPlaceholder: 'Search articles...',
-        readMore: 'Read Full Article',
-        prev: 'Prev',
-        next: 'Next',
-        empty: 'No matching articles found.',
-        blogTopBtn: 'Back to Top',
-        blogCloseBtn: 'Close Article',
+        navHome: 'Home',
+        navAbout: 'About',
+        navProjects: 'Projects',
+        navEstimator: 'Estimator',
+        navStory: 'Journey',
+        navBlogs: 'Blogs',
+        navContact: 'Contact',
+        drawerElsewhere: 'ELSEWHERE',
+        ctaWhatsapp: 'Chat on WhatsApp',
+        pageBadge: 'BLOG ARCHIVE',
+        pageTitle: 'Thoughts, Experiences & Rural Tech Stories',
+        pageSubtitle: 'Every new article appears right at the top. Read practical stories on village digital portals, mobile web apps, and real grassroots building.',
+        searchPlaceholder: 'Search articles (e.g. Panchayat, PWA, village)...',
+        readMore: 'Read Full Article →',
+        latestTag: 'Latest',
+        prevBtn: 'Prev',
+        nextBtn: 'Next',
+        emptyTitle: 'No matching articles found',
+        emptySub: 'Try a different keyword or clear the search box to view all articles.',
+        blogBackTop: 'Back to Top ↑',
+        blogCloseExit: 'Close Blog ×',
+        footerBio: 'From village roots to the digital world — practical Marathi-first web portals and apps built for everyday people.',
+        footerExplore: 'EXPLORE',
+        footerElsewhere: 'ELSEWHERE',
+        footerAppTitle: 'THE APP',
+        footerInstallPwa: 'Install Web App (PWA)',
+        headerCta: 'Cost Estimator',
+        footerContactTitle: 'CONTACT',
+        footerWaLink: 'Message on WhatsApp',
         footerCopyright: '© 2026 Anil Bhaurao Tormal. All rights reserved.',
-        footerMotto: 'Pimpalgaon Nipani, Akole — Building digital tools for rural Maharashtra.',
-        countLabel: (n) => `${n} Articles`
+        footerMotto: 'Pimpalgaon Nipani, Tal. Akole — A village digital journey.',
+        toastPwaHint: 'Use your browser menu → "Add to Home Screen" to install this app.',
+        countLabel: (n) => `${n} ${n === 1 ? 'Article' : 'Articles'}`,
+        pageMeta: (p, totalPages) => `Page ${p} of ${totalPages}`
       }
     };
 
@@ -283,31 +674,101 @@
       return currentLang === 'mr' ? toDevanagariDigits(num) : String(num);
     }
 
-    let lockedScrollY = 0;
-    let isBlogModalOpen = false;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
 
     function lockPageScroll() {
-      lockedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
-      document.documentElement.classList.remove('scroll-smooth');
-      document.documentElement.style.overflow = 'hidden';
-      document.body.style.overflow = 'hidden';
-      document.body.style.position = 'fixed';
-      document.body.style.top = `-${lockedScrollY}px`;
-      document.body.style.left = '0';
-      document.body.style.right = '0';
-      document.body.style.width = '100%';
+      scrollLockCount += 1;
+      if (scrollLockCount === 1) {
+        savedScrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${savedScrollY}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+        document.body.style.overflow = 'hidden';
+      }
     }
 
     function unlockPageScroll() {
-      document.documentElement.style.overflow = '';
-      document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.left = '';
-      document.body.style.right = '';
-      document.body.style.width = '';
-      window.scrollTo(0, lockedScrollY);
-      requestAnimationFrame(() => document.documentElement.classList.add('scroll-smooth'));
+      if (scrollLockCount === 0) return;
+      scrollLockCount -= 1;
+      if (scrollLockCount === 0) {
+        document.documentElement.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        document.body.style.overflow = '';
+        window.scrollTo(0, savedScrollY);
+      }
+    }
+
+    /* Slide-Out Drawer Logic (Identical to index.html) */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    const sideDrawer = document.getElementById('sideDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+    function openDrawer() {
+      if (isDrawerOpen) return;
+      isDrawerOpen = true;
+      lockPageScroll();
+      drawerBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        drawerBackdrop.classList.remove('opacity-0');
+        sideDrawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeDrawer() {
+      if (!isDrawerOpen) return;
+      isDrawerOpen = false;
+      drawerBackdrop.classList.add('opacity-0');
+      sideDrawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        drawerBackdrop.classList.add('hidden');
+        unlockPageScroll();
+      }, 260);
+    }
+
+    mobileMenuBtn.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+    document.querySelectorAll('.drawer-link').forEach(link => {
+      link.addEventListener('click', () => closeDrawer());
+    });
+
+    /* Scroll Progress Bar */
+    function updateScrollProgress() {
+      const bar = document.getElementById('scrollProgress');
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+    function getFilteredBlogs() {
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return allBlogs;
+      return allBlogs.filter(post => {
+        const hay = [
+          post.title.mr, post.title.en,
+          post.tag.mr, post.tag.en,
+          post.excerpt.mr, post.excerpt.en,
+          post.date.mr, post.date.en
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
     }
 
     function openBlogModal(postId) {
@@ -318,9 +779,9 @@
       const bodyEl = document.getElementById('modalBlogBody');
       bodyEl.innerHTML = post.body[currentLang].map(p => {
         if (p.startsWith('## ')) {
-          return `<h4 class="text-lg sm:text-xl font-bold text-white pt-3 pb-0.5">${p.slice(3)}</h4>`;
+          return `<h4 class="text-lg sm:text-xl font-bold text-white pt-3 pb-1 border-b border-[#25252e]">${p.slice(3)}</h4>`;
         }
-        return `<p class="leading-7 sm:leading-8 text-zinc-300">${p}</p>`;
+        return `<p>${p}</p>`;
       }).join('');
       const modal = document.getElementById('blogModal');
       const modalCard = document.getElementById('blogModalCard');
@@ -333,7 +794,6 @@
       if (modalCard) {
         modalCard.scrollTop = 0;
         requestAnimationFrame(() => { modalCard.scrollTop = 0; });
-        setTimeout(() => { modalCard.scrollTop = 0; }, 30);
       }
     }
 
@@ -348,105 +808,118 @@
       unlockPageScroll();
     }
 
-    function getFilteredBlogs() {
-      const q = searchQuery.trim().toLowerCase();
-      if (!q) return allBlogs;
-      return allBlogs.filter(post => {
-        const hay = [
-          post.title.mr, post.title.en,
-          post.excerpt.mr, post.excerpt.en,
-          post.tag.mr, post.tag.en
-        ].join(' ').toLowerCase();
-        return hay.includes(q);
-      });
+    function showCardSkeletons(count = 3) {
+      const container = document.getElementById('blogListContainer');
+      const emptyEl = document.getElementById('blogEmptyState');
+      emptyEl.classList.add('hidden');
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        html += `
+          <div class="bento-tile p-6 sm:p-7 space-y-3" aria-hidden="true">
+            <div class="flex items-center justify-between">
+              <div class="w-28 h-5 rounded-full skel-box"></div>
+              <div class="w-24 h-4 rounded-md skel-box"></div>
+            </div>
+            <div class="w-4/5 h-7 rounded-lg skel-box"></div>
+            <div class="w-full h-4 rounded-md skel-box"></div>
+            <div class="w-3/4 h-4 rounded-md skel-box"></div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
     }
 
-    function renderBlogsPage() {
-      const dict = i18n[currentLang];
+    function renderBlogList() {
       const filtered = getFilteredBlogs();
-      const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
       if (currentPage > totalPages) currentPage = totalPages;
 
-      document.getElementById('blogCountPill').textContent = dict.countLabel(filtered.length);
+      const dict = i18n[currentLang];
+      document.getElementById('blogCountBadge').textContent = dict.countLabel(total);
 
-      const start = (currentPage - 1) * PER_PAGE;
-      const pageItems = filtered.slice(start, start + PER_PAGE);
-      const container = document.getElementById('blogsListContainer');
+      const container = document.getElementById('blogListContainer');
+      const emptyEl = document.getElementById('blogEmptyState');
+      const pagWrap = document.getElementById('paginationWrapper');
 
-      if (pageItems.length === 0) {
-        container.innerHTML = `<div class="bento-tile p-8 text-center text-zinc-400 text-sm">${dict.empty}</div>`;
-      } else {
-        container.innerHTML = pageItems.map((post) => `
-          <article class="bento-tile p-6 sm:p-7 flex flex-col gap-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-mono-keep px-3 py-1 rounded-full coral-pill text-[11px] font-semibold">${post.tag[currentLang]}</span>
-              <span class="font-mono-keep text-xs text-zinc-500">${post.date[currentLang]}</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug">${post.title[currentLang]}</h2>
-            <p class="text-[15px] sm:text-base text-zinc-400 leading-relaxed">${post.excerpt[currentLang]}</p>
-            <div class="pt-1">
-              <button type="button" data-blog-id="${post.id}" class="read-blog-btn inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#442128] bg-[#1a1114] hover:bg-[#e8453c] hover:border-[#e8453c] text-xs sm:text-sm font-bold text-zinc-100 transition cursor-pointer">
-                <span>${dict.readMore}</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </article>
-        `).join('');
-
-        container.querySelectorAll('.read-blog-btn').forEach(btn => {
-          btn.addEventListener('click', () => openBlogModal(btn.dataset.blogId));
-        });
+      if (total === 0) {
+        container.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        pagWrap.classList.add('hidden');
+        return;
       }
 
-      // Render sleek rounded-full pill pagination (No Emojis, crisp SVG chevrons)
-      const pill = document.getElementById('paginationPill');
-      const prevDisabled = currentPage <= 1;
-      const nextDisabled = currentPage >= totalPages;
+      emptyEl.classList.add('hidden');
+      pagWrap.classList.remove('hidden');
+
+      const startIdx = (currentPage - 1) * PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + PER_PAGE);
+
+      container.innerHTML = pageItems.map((post, idx) => {
+        const isTopLatest = !searchQuery.trim() && currentPage === 1 && idx === 0;
+        return `
+          <article class="bento-tile p-6 sm:p-7 flex flex-col gap-3.5 cursor-pointer group" data-blog-id="${post.id}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono-keep px-3 py-1 rounded-full coral-pill text-[11px] font-semibold">${post.tag[currentLang]}</span>
+                ${isTopLatest ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold">${dict.latestTag}</span>` : ''}
+              </div>
+              <span class="font-mono-keep text-xs text-zinc-500">${post.date[currentLang]}</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug group-hover:text-[#ff7b74] transition">${post.title[currentLang]}</h2>
+            <p class="text-[15px] sm:text-base text-zinc-400 leading-relaxed">${post.excerpt[currentLang]}</p>
+            <div class="pt-1 flex items-center justify-between">
+              <span class="text-sm font-bold accent-text group-hover:underline">${dict.readMore}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-blog-id]').forEach(card => {
+        card.addEventListener('click', () => openBlogModal(card.dataset.blogId));
+      });
+
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      const dict = i18n[currentLang];
+      const nav = document.getElementById('paginationNav');
+      const meta = document.getElementById('paginationMeta');
+      meta.textContent = dict.pageMeta(currentPage, totalPages);
+
+      const prevSvg = `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>`;
+      const nextSvg = `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>`;
 
       let pagesHtml = '';
       for (let p = 1; p <= totalPages; p++) {
-        const active = p === currentPage;
-        pagesHtml += `
-          <button type="button" data-page="${p}" class="min-w-[38px] h-9 px-3 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
-            active
-              ? 'accent-bg text-white shadow-[0_4px_14px_-3px_rgba(232,69,60,0.75)]'
-              : 'text-zinc-300 hover:bg-zinc-800 hover:text-white'
-          }" ${active ? 'aria-current="page"' : ''}>
-            ${formatPageNum(p)}
-          </button>
-        `;
+        const activeClass = p === currentPage ? 'is-active' : '';
+        pagesHtml += `<button type="button" class="pager-btn pager-num ${activeClass}" data-page="${p}" ${p === currentPage ? 'aria-current="page"' : ''}>${formatPageNum(p)}</button>`;
       }
 
-      pill.innerHTML = `
-        <button type="button" id="pgPrevBtn" ${prevDisabled ? 'disabled' : ''} class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs sm:text-sm font-bold transition ${
-          prevDisabled ? 'text-zinc-600 cursor-not-allowed' : 'text-zinc-200 hover:bg-zinc-800 hover:text-white cursor-pointer'
-        }">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-          <span>${dict.prev}</span>
+      nav.innerHTML = `
+        <button type="button" class="pager-btn" data-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''}>
+          ${prevSvg}
+          <span>${dict.prevBtn}</span>
         </button>
-        <span class="w-px h-5 bg-zinc-800 mx-0.5" aria-hidden="true"></span>
-        <div class="inline-flex items-center gap-1">${pagesHtml}</div>
-        <span class="w-px h-5 bg-zinc-800 mx-0.5" aria-hidden="true"></span>
-        <button type="button" id="pgNextBtn" ${nextDisabled ? 'disabled' : ''} class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs sm:text-sm font-bold transition ${
-          nextDisabled ? 'text-zinc-600 cursor-not-allowed' : 'text-zinc-200 hover:bg-zinc-800 hover:text-white cursor-pointer'
-        }">
-          <span>${dict.next}</span>
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        <span class="pager-divider" aria-hidden="true"></span>
+        ${pagesHtml}
+        <span class="pager-divider" aria-hidden="true"></span>
+        <button type="button" class="pager-btn" data-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''}>
+          <span>${dict.nextBtn}</span>
+          ${nextSvg}
         </button>
       `;
 
-      const goPage = (p) => {
-        currentPage = Math.min(totalPages, Math.max(1, p));
-        renderBlogsPage();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      };
-
-      const prevBtn = document.getElementById('pgPrevBtn');
-      const nextBtn = document.getElementById('pgNextBtn');
-      if (prevBtn && !prevDisabled) prevBtn.addEventListener('click', () => goPage(currentPage - 1));
-      if (nextBtn && !nextDisabled) nextBtn.addEventListener('click', () => goPage(currentPage + 1));
-      pill.querySelectorAll('[data-page]').forEach(btn => {
-        btn.addEventListener('click', () => goPage(Number(btn.dataset.page)));
+      nav.querySelectorAll('button[data-page]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.dataset.page);
+          if (!target || target < 1 || target > totalPages || target === currentPage) return;
+          currentPage = target;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showCardSkeletons(Math.min(PER_PAGE, 3));
+          setTimeout(() => renderBlogList(), 180);
+        });
       });
     }
 
@@ -458,53 +931,44 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key] && typeof dict[key] === 'string') el.textContent = dict[key];
       });
-      document.getElementById('blogSearchInput').placeholder = dict.searchPlaceholder;
+      const searchInput = document.getElementById('blogSearchInput');
+      if (searchInput) searchInput.placeholder = dict.searchPlaceholder;
       document.getElementById('langToggle').textContent = currentLang === 'mr' ? 'EN' : 'मराठी';
+      const drawerLangBtn = document.getElementById('drawerLangBtn');
+      if (drawerLangBtn) drawerLangBtn.textContent = currentLang === 'mr' ? 'Switch to English' : 'मराठीत पहा';
+      document.title = currentLang === 'mr' ? 'ब्लॉग्स व लेख | अनिल भाऊराव तोरमल' : 'Blogs & Articles | Anil Bhaurao Tormal';
+      document.documentElement.classList.remove('lang-pending');
       try { localStorage.setItem('at_portfolio_lang', currentLang); } catch (e) {}
-      renderBlogsPage();
+      renderBlogList();
     }
 
-    function updateScrollProgress() {
-      const doc = document.documentElement;
-      const scrollTop = window.scrollY || doc.scrollTop || 0;
-      const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight);
-      document.getElementById('scrollProgressBar').style.width = `${Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)).toFixed(2)}%`;
-    }
+    const toggleLanguage = () => applyLanguage(currentLang === 'mr' ? 'en' : 'mr');
+    document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+    document.getElementById('drawerLangBtn').addEventListener('click', toggleLanguage);
 
-    document.getElementById('langToggle').addEventListener('click', () => applyLanguage(currentLang === 'mr' ? 'en' : 'mr'));
     document.getElementById('blogSearchInput').addEventListener('input', (e) => {
-      searchQuery = e.target.value || '';
+      searchQuery = e.target.value;
       currentPage = 1;
-      renderBlogsPage();
+      renderBlogList();
     });
+
     document.getElementById('closeBlogModal').addEventListener('click', closeBlogModal);
-    document.getElementById('closeBlogModalBottom').addEventListener('click', closeBlogModal);
-    document.getElementById('blogScrollTopBtn').addEventListener('click', () => {
-      const card = document.getElementById('blogModalCard');
-      if (card) card.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('closeBlogModalBottomBtn').addEventListener('click', closeBlogModal);
+    document.getElementById('scrollTopBlogModalBtn').addEventListener('click', () => {
+      const modalCard = document.getElementById('blogModalCard');
+      if (modalCard) modalCard.scrollTo({ top: 0, behavior: 'smooth' });
     });
     document.getElementById('blogModal').addEventListener('click', (e) => {
       if (e.target.id === 'blogModal') closeBlogModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeBlogModal();
-      const key = (e.key || '').toUpperCase();
-      const ctrlOrMeta = e.ctrlKey || e.metaKey;
-      const tag = e.target && e.target.tagName;
-      const inInput = tag === 'INPUT' || tag === 'TEXTAREA';
-      if (key === 'F12' || (ctrlOrMeta && e.shiftKey && ['I','J','C'].includes(key)) || (ctrlOrMeta && ['U','S','P'].includes(key)) || (ctrlOrMeta && key === 'C' && !inInput)) {
-        e.preventDefault();
+      if (e.key === 'Escape') {
+        closeBlogModal();
+        closeDrawer();
       }
     });
-    document.addEventListener('contextmenu', (e) => e.preventDefault());
-    ['copy', 'cut', 'dragstart', 'selectstart'].forEach(evt => {
-      document.addEventListener(evt, (e) => {
-        const tag = e.target && e.target.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-        e.preventDefault();
-      });
-    });
 
+    /* Profile Image Fallback */
     document.querySelectorAll('.profile-img-sync').forEach(img => {
       img.addEventListener('error', () => {
         img.classList.add('hidden');
@@ -513,14 +977,64 @@
       });
     });
 
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
-    window.addEventListener('resize', updateScrollProgress, { passive: true });
+    /* PWA Install Handler for Footer Button */
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+    const footerInstallBtn = document.getElementById('footerInstallBtn');
+    if (footerInstallBtn) {
+      footerInstallBtn.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+        } else {
+          showToast(i18n[currentLang].toastPwaHint);
+        }
+      });
+    }
+
+    /* Content & Photo Protection */
+    document.addEventListener('contextmenu', (e) => {
+      if (!e.target.closest('input, textarea')) e.preventDefault();
+    });
+    document.addEventListener('dragstart', (e) => e.preventDefault());
+    document.addEventListener('copy', (e) => {
+      if (!e.target.closest('input, textarea')) e.preventDefault();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
+        (e.ctrlKey && ['U', 'S'].includes(e.key.toUpperCase()))
+      ) {
+        e.preventDefault();
+      }
+    });
+
+    /* Register Service Worker */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
 
     (function init() {
       let savedLang = 'mr';
       try { savedLang = localStorage.getItem('at_portfolio_lang') || 'mr'; } catch (e) {}
       applyLanguage(savedLang);
       updateScrollProgress();
+
+      function dismissPageSkeleton() {
+        const sk = document.getElementById('pageSkeleton');
+        if (!sk || sk.classList.contains('skel-hidden')) return;
+        sk.classList.add('skel-hidden');
+        setTimeout(() => { if (sk && sk.parentNode) sk.remove(); }, 420);
+      }
+      setTimeout(dismissPageSkeleton, 280);
+      window.addEventListener('load', () => setTimeout(dismissPageSkeleton, 120));
+      setTimeout(dismissPageSkeleton, 1500);
     })();
   </script>
 </body>
