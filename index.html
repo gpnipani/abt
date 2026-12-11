@@ -267,6 +267,57 @@
         transition: none;
       }
     }
+
+    /* Comfortable Typography Scaling: Mobile 16px base, Desktop 18px base */
+    html {
+      font-size: 16px;
+    }
+    @media (min-width: 1024px) {
+      html {
+        font-size: 18px;
+      }
+    }
+    html[lang="mr"] body {
+      line-height: 1.72;
+    }
+
+    /* Compact PWA Install Button Animations: Smooth Entry + Shimmer Sweep + Gentle Arrow Bounce */
+    @keyframes pwaPopIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pwaShimmer {
+      0%, 62% { transform: translateX(-140%) skewX(-20deg); opacity: 0; }
+      72% { opacity: 0.45; }
+      92%, 100% { transform: translateX(240%) skewX(-20deg); opacity: 0; }
+    }
+    @keyframes pwaArrowNudge {
+      0%, 72%, 100% { transform: translateY(0); }
+      80% { transform: translateY(2.5px); }
+      88% { transform: translateY(-1px); }
+      94% { transform: translateY(1.5px); }
+    }
+    .pwa-pop-in {
+      animation: pwaPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .pwa-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+      animation: pwaShimmer 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .pwa-arrow-bounce {
+      animation: pwaArrowNudge 3.6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pwa-pop-in, .pwa-shimmer::after, .pwa-arrow-bounce {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body class="text-zinc-100 antialiased selection:accent-bg selection:text-white overflow-x-hidden">
@@ -274,42 +325,38 @@
   <!-- Top Reading / Scroll Progress Line -->
   <div id="scrollProgressBar" aria-hidden="true"></div>
 
-  <!-- Full-Width Sticky Dark Header (dhruvrathee.com Style + EN/मराठी Pill) -->
+  <!-- Full-Width Sticky Dark Header (Clean Brand + Equal Soft-Square EN/मराठी & Menu Buttons) -->
   <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#0d0d10]/90 border-b border-[#222229]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2.5">
-      <!-- Left: Circular Avatar + Split Two-Tone Name -->
-      <a href="#home" class="flex items-center gap-2.5 min-w-0">
-        <!-- Header Avatar Slot -->
-        <span class="w-9 h-9 rounded-full accent-bg text-white font-mono-keep font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-zinc-700/80">
-          <img src="profile.jpg" alt="Anil Tormal" class="profile-img-sync w-full h-full object-cover" />
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-3">
+      <!-- Left: Circular Avatar + Larger Two-Tone Brand Name -->
+      <a href="#home" class="flex items-center gap-3 min-w-0">
+        <span class="w-10 h-10 rounded-full accent-bg text-white font-mono-keep font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-zinc-700/80">
+          <img src="profile.jpg" alt="Anil Tormal" draggable="false" class="profile-img-sync w-full h-full object-cover" />
           <span class="profile-fallback-sync hidden">AT</span>
         </span>
-        <span class="text-base sm:text-lg font-bold tracking-tight truncate">
+        <span class="text-xl sm:text-2xl font-extrabold tracking-tight truncate leading-none">
           <span class="text-white" data-i18n="brandFirst">अनिल</span>
-          <span class="text-zinc-400 font-semibold ml-1" data-i18n="brandLast">तोरमल</span>
+          <span class="text-zinc-400 font-bold ml-1" data-i18n="brandLast">तोरमल</span>
         </span>
       </a>
 
-      <!-- Center: Desktop Nav Links -->
+      <!-- Center: Desktop Nav Links (includes Cost Estimator Modal link) -->
       <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-zinc-400">
         <a href="#home" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navHome">होम</a>
         <a href="#about" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navAbout">माझ्याबद्दल</a>
         <a href="#projects" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navProjects">प्रोजेक्ट्स</a>
+        <a href="#estimator" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navEstimator">खर्च अंदाजक</a>
         <a href="#story" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navStory">माझा प्रवास</a>
         <a href="#blogs" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navBlogs">ब्लॉग्स</a>
         <a href="#contact" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navContact">संपर्क</a>
       </nav>
 
-      <!-- Right: Coral CTA + EN/मराठी Pill (Always Visible) + Square Hamburger -->
+      <!-- Right: Equal-Height (h-10) Soft-Square EN/मराठी & Menu Buttons -->
       <div class="flex items-center gap-2 shrink-0">
-        <a href="#estimator" class="btn-coral inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
-          <span data-i18n="headerCta">खर्च अंदाज</span>
-          <span>→</span>
-        </a>
-        <button id="langToggle" type="button" class="font-mono-keep px-3 py-1.5 rounded-full text-xs font-semibold border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-zinc-100 transition cursor-pointer" aria-label="Switch Language">
+        <button id="langToggle" type="button" class="font-mono-keep h-10 min-w-[58px] px-3.5 rounded-xl text-xs sm:text-sm font-bold border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-zinc-100 inline-flex items-center justify-center transition cursor-pointer" aria-label="Switch Language">
           EN
         </button>
-        <button id="mobileMenuBtn" type="button" class="w-10 h-10 rounded-xl border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 flex items-center justify-center transition cursor-pointer" aria-label="Open menu">
+        <button id="mobileMenuBtn" type="button" class="w-10 h-10 rounded-xl border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 inline-flex items-center justify-center transition cursor-pointer" aria-label="Open menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
@@ -495,7 +542,7 @@
             <span class="font-mono-keep text-xs text-zinc-400">2+ Live Portals</span>
           </div>
           <h2 class="text-2xl font-bold leading-snug" data-i18n="aboutHeading">ग्रामीण गरजांसाठी आधुनिक डिजिटल तंत्रज्ञान</h2>
-          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="aboutText">
+          <p class="text-[15px] sm:text-base text-zinc-400 leading-relaxed" data-i18n="aboutText">
             मी पिंपळगाव निपाणी (ता. अकोले, जि. अहिल्यानगर) येथील वेब अ‍ॅप डेव्हलपर आहे. ग्रामीण भागातील गरजा, स्थानिक संस्था आणि दैनंदिन कामे सोपी करण्यासाठी मी मोबाईल-फर्स्ट वेब अ‍ॅप्स आणि प्रोग्रेसिव्ह वेब पोर्टल्स (PWA) तयार करतो. ग्रामपंचायतींचे डिजिटायझेशन असो किंवा भक्तांसाठी लाईव्ह दर्शन प्लॅटफॉर्म — वापरण्यास सोपे आणि खऱ्या उपयोगाचे तंत्रज्ञान तयार करणे हेच माझे ध्येय आहे.
           </p>
         </div>
@@ -532,26 +579,26 @@
             <a href="https://gpnipani.online" target="_blank" rel="noopener noreferrer" class="corner-arrow hover:accent-bg hover:text-white hover-accent-border" aria-label="Open gpnipani.online">↗</a>
           </div>
 
-          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="p1Lead">
+          <p class="text-[15px] sm:text-base text-zinc-400 leading-relaxed" data-i18n="p1Lead">
             गावाचा कारभार अधिक पारदर्शक, वेगवान आणि नागरिकांसाठी सोपा करण्यासाठी तयार केलेले संपूर्ण डिजिटल ग्रामपंचायत वेब पोर्टल.
           </p>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             <div class="bento-subtile p-4 space-y-1.5">
               <div class="text-base font-bold" data-i18n="p1Box1Title">नागरिकांसाठी उपयुक्तता</div>
-              <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="p1Box1Text">
+              <p class="text-[15px] text-zinc-400 leading-relaxed" data-i18n="p1Box1Text">
                 शासकीय योजनांची अद्ययावत माहिती, विविध दाखल्यांचे नमुना अर्ज, ग्रामपंचायतीच्या ताज्या सूचना आणि पदाधिकारी व समित्यांची माहिती घरबसल्या मोबाईलवर उपलब्ध.
               </p>
             </div>
             <div class="bento-subtile p-4 space-y-1.5">
               <div class="text-base font-bold" data-i18n="p1Box2Title">प्रशासनासाठी उपयुक्तता</div>
-              <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="p1Box2Text">
+              <p class="text-[15px] text-zinc-400 leading-relaxed" data-i18n="p1Box2Text">
                 ग्रामसेवक, संगणक परिचालक व नागरिकांसाठी सुरक्षित ४-लेव्हल Google लॉगिन, २०+ विभागांचा अ‍ॅडमिन डॅशबोर्ड, तारीखनिहाय PDF/JPG/CSV रिपोर्ट्स आणि मराठी डिजिटल बॅनर स्टुडिओ.
               </p>
             </div>
             <div class="bento-subtile p-4 space-y-1.5">
               <div class="text-base font-bold" data-i18n="p1Box3Title">अ‍ॅपसारखा वेगवान अनुभव (PWA)</div>
-              <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="p1Box3Text">
+              <p class="text-[15px] text-zinc-400 leading-relaxed" data-i18n="p1Box3Text">
                 कोणतेही जड अ‍ॅप डाउनलोड न करता थेट मोबाईलच्या होमस्क्रीनवर सेव्ह करता येते आणि ग्रामीण भागातील नेटवर्कवरही वेगाने उघडते.
               </p>
             </div>
@@ -576,7 +623,7 @@
               <a href="https://darshansetu.live/" target="_blank" rel="noopener noreferrer" class="corner-arrow hover:accent-bg hover:text-white hover-accent-border" aria-label="Open darshansetu.live">↗</a>
             </div>
             <h3 class="text-xl sm:text-2xl font-bold" data-i18n="p2Title">दर्शन सेतू — लाईव्ह दर्शन पोर्टल</h3>
-            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="p2Desc">
+            <p class="text-[15px] sm:text-base text-zinc-400 leading-relaxed" data-i18n="p2Desc">
               भक्तांसाठी घरबसल्या मंदिरांचे लाईव्ह दर्शन, दैनिक मराठी पंचांग, मंदिरांची माहिती आणि भक्ती शॉर्ट्स एकत्र आणणारे आधुनिक, वेगवान आणि मोबाईल-फर्स्ट वेब पोर्टल.
             </p>
           </div>
@@ -596,7 +643,7 @@
               <span class="font-mono-keep text-xs font-bold text-zinc-400">₹ INR</span>
             </div>
             <h3 class="text-xl sm:text-2xl font-bold" data-i18n="p3Title">पर्सनल एक्सपेन्स ट्रॅकर</h3>
-            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="p3Desc">
+            <p class="text-[15px] sm:text-base text-zinc-400 leading-relaxed" data-i18n="p3Desc">
               रोजचा खर्च व उत्पन्न (पगार, व्यवसाय, शेती) नोंदवण्यासाठी सिंगल-फाईल ऑफलाईन वेब अ‍ॅप. मराठी/इंग्लिश स्विच, लाईव्ह बजेट मीटर, चार्ट्स आणि JPG, PDF, CSV व JSON बॅकअप एक्सपोर्टसह.
             </p>
           </div>
@@ -617,7 +664,7 @@
           <div class="space-y-1.5 max-w-3xl">
             <span class="font-mono-keep text-xs font-semibold accent-text" data-i18n="p4Tag">कम्युनिटी व डिजिटल मीडिया • Instagram</span>
             <h3 class="text-xl sm:text-2xl font-bold" data-i18n="p4Title">I Love Pimpalgaon Nipani — "माझं गाव, माझा अभिमान"</h3>
-            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="p4Desc">
+            <p class="text-[15px] sm:text-base text-zinc-400 leading-relaxed" data-i18n="p4Desc">
               पिंपळगाव निपाणीची संस्कृती, संतूआई देवी मंदिर परंपरा, निसर्ग आणि गावच्या गोष्टी आधुनिक डिजिटल पोस्ट्स व ग्राफिक्सच्या माध्यमातून जगासमोर आणणारे स्थानिक इंस्टाग्राम पेज.
             </p>
           </div>
@@ -648,7 +695,7 @@
         <div class="bento-tile md:col-span-4 p-6 space-y-2.5">
           <span class="font-mono-keep inline-block text-xs font-bold px-2.5 py-1 rounded-full bento-subtile">01</span>
           <h3 class="text-xl font-bold" data-i18n="ch1Title">पिंपळगाव निपाणी — माझी ओळख</h3>
-          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="ch1Text">
+          <p class="text-[15px] sm:text-base text-zinc-400 leading-relaxed" data-i18n="ch1Text">
             माझा प्रवास अहिल्यानगर जिल्ह्यातील अकोले तालुक्यातील पिंपळगाव निपाणी या माझ्या गावातून सुरू झाला. गावातील दैनंदिन जीवन आणि स्थानिक गरजा जवळून पाहिल्यामुळेच तंत्रज्ञान गावापर्यंत पोहोचले पाहिजे, ही जाणीव झाली.
           </p>
         </div>
@@ -656,7 +703,7 @@
         <div class="bento-tile md:col-span-4 p-6 space-y-2.5">
           <span class="font-mono-keep inline-block text-xs font-bold px-2.5 py-1 rounded-full bento-subtile">02</span>
           <h3 class="text-xl font-bold" data-i18n="ch2Title">शिकण्याची ओढ आणि पहिले वेब अ‍ॅप्स</h3>
-          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="ch2Text">
+          <p class="text-[15px] sm:text-base text-zinc-400 leading-relaxed" data-i18n="ch2Text">
             स्वतः प्रयोग करत HTML, CSS आणि JavaScript शिकायला सुरुवात केली. दैनंदिन वापरासाठी Personal Expense Tracker आणि लहान ऑफलाईन मिनी-अ‍ॅप्स तयार करत मोबाईल-फर्स्ट डिझाइनचे धडे घेतले.
           </p>
         </div>
@@ -664,7 +711,7 @@
         <div class="bento-tile md:col-span-4 p-6 space-y-2.5">
           <span class="font-mono-keep inline-block text-xs font-bold px-2.5 py-1 rounded-full bento-subtile">03</span>
           <h3 class="text-xl font-bold" data-i18n="ch3Title">गावाचे डिजिटल पाऊल — gpnipani.online</h3>
-          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="ch3Text">
+          <p class="text-[15px] sm:text-base text-zinc-400 leading-relaxed" data-i18n="ch3Text">
             "आपल्या गावाची स्वतःची आधुनिक ग्रामपंचायत वेबसाईट का नसावी?" या विचारातून gpnipani.online चा जन्म झाला. नागरिकांना योजना, नमुना अर्ज व सूचना एका क्लिकवर मिळाव्यात आणि ग्रामपंचायतीचे कामकाज सोपे व्हावे, यासाठी हे पोर्टल घडवले.
           </p>
         </div>
@@ -672,7 +719,7 @@
         <div class="bento-tile md:col-span-5 p-6 space-y-2.5">
           <span class="font-mono-keep inline-block text-xs font-bold px-2.5 py-1 rounded-full bento-subtile">04</span>
           <h3 class="text-xl font-bold" data-i18n="ch4Title">संस्कृती आणि तंत्रज्ञानाचा संगम</h3>
-          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="ch4Text">
+          <p class="text-[15px] sm:text-base text-zinc-400 leading-relaxed" data-i18n="ch4Text">
             स्थानिक संस्कृती आणि भक्ती यांना आधुनिक रूप देण्यासाठी दर्शन सेतू (darshansetu.live) आणि I Love Pimpalgaon Nipani हे उपक्रम सुरू केले. लाईव्ह दर्शन आणि पंचांग मोबाईलवर उपलब्ध करून देणे अत्यंत समाधानाचे ठरले.
           </p>
         </div>
@@ -853,7 +900,7 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <div id="modalBlogBody" class="text-sm sm:text-base text-zinc-300 leading-relaxed space-y-3.5 pt-2 border-t border-zinc-800"></div>
+      <div id="modalBlogBody" class="text-[15px] sm:text-base text-zinc-300 leading-relaxed space-y-3.5 pt-2 border-t border-zinc-800"></div>
       <div class="pt-5 mt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
         <button id="blogScrollTopBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-zinc-700 bg-[#1b1b21] hover:bg-zinc-800 text-xs sm:text-sm font-bold text-zinc-200 transition cursor-pointer">
           <span>↑</span>
@@ -993,11 +1040,16 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full accent-bg text-white text-xs sm:text-sm font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
 
-  <!-- PWA Install Floating Button (auto-visible when installable) -->
-  <button id="pwaInstallBtn" type="button" class="btn-coral hidden fixed bottom-5 right-5 z-40 items-center gap-2 rounded-full text-white text-xs sm:text-sm font-semibold px-4 py-2.5 border border-white/20 transition-all cursor-pointer">
-    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
-    <span data-i18n="installApp">अ‍ॅप इन्स्टॉल करा</span>
-  </button>
+  <!-- Compact Animated PWA Install Floating Pill with Shimmer, Arrow Bounce & Dismiss × -->
+  <div id="pwaInstallWrap" class="hidden fixed bottom-4 right-4 z-40 items-center rounded-full bg-[#e8453c] shadow-[0_8px_24px_-6px_rgba(232,69,60,0.75)] border border-white/20 overflow-hidden pwa-pop-in">
+    <button id="pwaInstallBtn" type="button" class="pwa-shimmer relative overflow-hidden inline-flex items-center gap-1.5 pl-3.5 pr-2.5 py-2 text-white text-xs font-bold active:scale-95 transition-transform cursor-pointer">
+      <svg class="pwa-arrow-bounce w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 18h16"/></svg>
+      <span data-i18n="installApp">अ‍ॅप इन्स्टॉल करा</span>
+    </button>
+    <button id="pwaDismissBtn" type="button" class="px-2.5 py-2 text-white/85 hover:text-white hover:bg-black/15 border-l border-white/20 text-xs font-bold leading-none transition cursor-pointer" aria-label="Hide install button" title="Close">
+      ×
+    </button>
+  </div>
 
   <script>
     const PHONE_RAW = '919975571585';
@@ -1658,7 +1710,7 @@
             </div>
             <p class="font-mono-keep text-[11px] text-zinc-500">${post.date[currentLang]}</p>
             <h3 class="text-lg sm:text-xl font-bold text-white leading-snug">${post.title[currentLang]}</h3>
-            <p class="text-sm text-zinc-400 leading-relaxed">${post.excerpt[currentLang]}</p>
+            <p class="text-[15px] text-zinc-400 leading-relaxed">${post.excerpt[currentLang]}</p>
           </div>
           <div>
             <button type="button" data-blog-id="${post.id}" class="read-blog-btn inline-flex items-center gap-1.5 text-sm font-bold accent-text hover:underline cursor-pointer">
@@ -2004,9 +2056,28 @@
 
     // Init (Always Dark Mode)
 
-    // PWA: Service Worker registration & Install App prompt
+    // PWA: Service Worker registration & Compact Animated Install Prompt
     let deferredInstallPrompt = null;
+    const pwaInstallWrap = document.getElementById('pwaInstallWrap');
     const pwaInstallBtn = document.getElementById('pwaInstallBtn');
+    const pwaDismissBtn = document.getElementById('pwaDismissBtn');
+
+    function hidePwaBar() {
+      if (pwaInstallWrap) {
+        pwaInstallWrap.classList.add('hidden');
+        pwaInstallWrap.classList.remove('inline-flex');
+      }
+    }
+
+    function showPwaBar() {
+      try {
+        if (sessionStorage.getItem('at_pwa_dismissed') === '1') return;
+      } catch (e) {}
+      if (pwaInstallWrap) {
+        pwaInstallWrap.classList.remove('hidden');
+        pwaInstallWrap.classList.add('inline-flex');
+      }
+    }
 
     if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
@@ -2017,10 +2088,7 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      if (pwaInstallBtn) {
-        pwaInstallBtn.classList.remove('hidden');
-        pwaInstallBtn.classList.add('inline-flex');
-      }
+      showPwaBar();
     });
 
     if (pwaInstallBtn) {
@@ -2031,8 +2099,14 @@
           await deferredInstallPrompt.userChoice;
         } catch (err) {}
         deferredInstallPrompt = null;
-        pwaInstallBtn.classList.add('hidden');
-        pwaInstallBtn.classList.remove('inline-flex');
+        hidePwaBar();
+      });
+    }
+
+    if (pwaDismissBtn) {
+      pwaDismissBtn.addEventListener('click', () => {
+        hidePwaBar();
+        try { sessionStorage.setItem('at_pwa_dismissed', '1'); } catch (e) {}
       });
     }
 
@@ -2043,10 +2117,7 @@
           deferredInstallPrompt.prompt();
           try { await deferredInstallPrompt.userChoice; } catch (err) {}
           deferredInstallPrompt = null;
-          if (pwaInstallBtn) {
-            pwaInstallBtn.classList.add('hidden');
-            pwaInstallBtn.classList.remove('inline-flex');
-          }
+          hidePwaBar();
         } else {
           showToast(i18n[currentLang].toastPwaHint);
         }
@@ -2055,10 +2126,7 @@
 
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
-      if (pwaInstallBtn) {
-        pwaInstallBtn.classList.add('hidden');
-        pwaInstallBtn.classList.remove('inline-flex');
-      }
+      hidePwaBar();
     });
 
     (function init() {
