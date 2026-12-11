@@ -1,7 +1,9 @@
-const CACHE_NAME = 'anil-tormal-portfolio-v5';
+const CACHE_NAME = 'anil-tormal-portfolio-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './blogs.html',
+  './blogs-data.js',
   './expense-tracker.html',
   './manifest.json'
 ];
