@@ -1,7 +1,8 @@
-const CACHE_NAME = 'anil-tormal-portfolio-v3';
+const CACHE_NAME = 'anil-tormal-portfolio-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './expense-tracker.html',
   './manifest.json'
 ];
 
@@ -38,10 +39,10 @@ self.addEventListener('fetch', (event) => {
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
     );
     return;
   }

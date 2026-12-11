@@ -600,7 +600,11 @@
               रोजचा खर्च व उत्पन्न (पगार, व्यवसाय, शेती) नोंदवण्यासाठी सिंगल-फाईल ऑफलाईन वेब अ‍ॅप. मराठी/इंग्लिश स्विच, लाईव्ह बजेट मीटर, चार्ट्स आणि JPG, PDF, CSV व JSON बॅकअप एक्सपोर्टसह.
             </p>
           </div>
-          <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="./expense-tracker.html" target="_blank" rel="noopener noreferrer" class="btn-coral inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold transition">
+              <span data-i18n="p3LiveBtn">अ‍ॅप वापरून पहा</span>
+              <span>↗</span>
+            </a>
             <button id="expInquiryBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-700 hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
               <span data-i18n="p3Btn">कस्टम अ‍ॅपसाठी चौकशी करा</span>
               <span>→</span>
@@ -617,125 +621,16 @@
               पिंपळगाव निपाणीची संस्कृती, संतूआई देवी मंदिर परंपरा, निसर्ग आणि गावच्या गोष्टी आधुनिक डिजिटल पोस्ट्स व ग्राफिक्सच्या माध्यमातून जगासमोर आणणारे स्थानिक इंस्टाग्राम पेज.
             </p>
           </div>
-          <span class="shrink-0 inline-flex items-center px-4 py-2 rounded-full coral-pill text-xs sm:text-sm font-bold" data-i18n="p4Badge">
-            गावाची डिजिटल ओळख
-          </span>
+          <a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full coral-pill hover:bg-[#e8453c] hover:text-white text-xs sm:text-sm font-bold transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span data-i18n="p4VisitBtn">@anil_tormal पहा</span>
+            <span>↗</span>
+          </a>
         </article>
       </div>
     </section>
 
 
-    <!-- SECTION 4: INTERACTIVE PROJECT COST ESTIMATOR BENTO CARD -->
-    <section id="estimator" class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-1">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider accent-text" data-i18n="estEyebrow">इंटरअ‍ॅक्टिव्ह कॅल्क्युलेटर</span>
-          <h2 class="text-2xl sm:text-3xl font-bold mt-0.5" data-i18n="estHeading">प्रोजेक्ट खर्च अंदाजपत्रक</h2>
-        </div>
-        <p class="text-sm text-zinc-400" data-i18n="estSub">तुमच्या गरजेनुसार सुविधा निवडा आणि अंदाज थेट WhatsApp वर पाठवा</p>
-      </div>
-
-      <div class="bento-tile p-6 sm:p-8 space-y-6">
-        <!-- Project Type Selector -->
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3" data-i18n="estTypeLabel">१. प्रोजेक्टचा प्रकार निवडा</label>
-          <div id="estTypeGroup" class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="group">
-            <button type="button" data-type="gp" class="est-type-btn est-selected text-left p-4 rounded-2xl transition cursor-pointer">
-              <div class="font-bold text-base" data-i18n="typeGp">ग्रामपंचायत वेब पोर्टल</div>
-              <div class="font-mono-keep text-xs opacity-85 mt-1" data-i18n="typeGpSub">मूळ दर: ₹15,000 • 7 दिवस</div>
-            </button>
-            <button type="button" data-type="biz" class="est-type-btn text-left p-4 rounded-2xl border border-zinc-700 hover:border-zinc-500 transition cursor-pointer">
-              <div class="font-bold text-base" data-i18n="typeBiz">बिझनेस / संस्था वेबसाईट</div>
-              <div class="font-mono-keep text-xs opacity-70 mt-1" data-i18n="typeBizSub">मूळ दर: ₹8,000 • 5 दिवस</div>
-            </button>
-            <button type="button" data-type="app" class="est-type-btn text-left p-4 rounded-2xl border border-zinc-700 hover:border-zinc-500 transition cursor-pointer">
-              <div class="font-bold text-base" data-i18n="typeApp">कस्टम वेब अ‍ॅप (PWA)</div>
-              <div class="font-mono-keep text-xs opacity-70 mt-1" data-i18n="typeAppSub">मूळ दर: ₹12,000 • 10 दिवस</div>
-            </button>
-          </div>
-        </div>
-
-        <!-- KPI Summary Strip -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="bento-subtile p-4">
-            <div class="text-xs font-bold text-zinc-400" data-i18n="kpiTotal">अंदाजे एकूण खर्च</div>
-            <div id="outTotal" class="font-mono-keep text-2xl sm:text-3xl font-bold mt-1 tabular-nums accent-text">₹24,500</div>
-          </div>
-          <div class="bento-subtile p-4">
-            <div class="text-xs font-bold text-zinc-400" data-i18n="kpiDays">तयार होण्याचा कालावधी</div>
-            <div id="outDays" class="font-mono-keep text-2xl sm:text-3xl font-bold mt-1 tabular-nums">10 दिवस</div>
-          </div>
-          <div class="bento-subtile p-4">
-            <div class="text-xs font-bold text-zinc-400" data-i18n="kpiAmc">वार्षिक देखभाल (AMC)</div>
-            <div id="outAmc" class="font-mono-keep text-2xl sm:text-3xl font-bold mt-1 tabular-nums">₹3,000</div>
-          </div>
-        </div>
-
-        <!-- Proportional Cost Bar -->
-        <div class="space-y-2.5">
-          <div class="h-7 rounded-full overflow-hidden flex gap-0.5 bg-zinc-800" role="img" aria-label="Cost breakdown">
-            <div id="barBase" class="accent-bg text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 61%;">61%</div>
-            <div id="barAddons" class="bg-[#2f6bff] text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 27%;">27%</div>
-            <div id="barAmc" class="bg-zinc-500 text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 12%;">12%</div>
-          </div>
-          <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-bold text-zinc-400">
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full accent-bg"></span><span id="legBase">मूळ काम: ₹15,000</span></span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#2f6bff]"></span><span id="legAddons">अतिरिक्त सुविधा: ₹6,500</span></span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span><span id="legAmc">देखभाल (AMC): ₹3,000</span></span>
-          </div>
-        </div>
-
-        <!-- Add-ons Toggle Pills -->
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3" data-i18n="estAddonsLabel">२. आवश्यक अतिरिक्त सुविधा निवडा</label>
-          <div id="estAddonsGroup" class="flex flex-wrap gap-2.5">
-            <button type="button" data-addon="bilingual" data-cost="2000" data-days="1" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border accent-border accent-bg text-white transition cursor-pointer" data-i18n="addonBilingual">मराठी + इंग्लिश भाषा (+₹2,000)</button>
-            <button type="button" data-addon="banner" data-cost="2500" data-days="2" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border accent-border accent-bg text-white transition cursor-pointer" data-i18n="addonBanner">डिजिटल बॅनर स्टुडिओ (+₹2,500)</button>
-            <button type="button" data-addon="admin" data-cost="3000" data-days="3" aria-pressed="false" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-zinc-700 bg-transparent text-zinc-300 transition cursor-pointer" data-i18n="addonAdmin">प्रगत अ‍ॅडमिन डॅशबोर्ड (+₹3,000)</button>
-            <button type="button" data-addon="domain" data-cost="2000" data-days="0" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border accent-border accent-bg text-white transition cursor-pointer" data-i18n="addonDomain">डोमेन व SSL सेटअप (+₹2,000)</button>
-          </div>
-        </div>
-
-        <!-- Sliders -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bento-subtile p-4">
-            <div class="flex items-center justify-between text-sm font-bold mb-2">
-              <label for="inPages" data-i18n="sliderPagesLabel">अतिरिक्त पाने / विभाग (₹500 / पान)</label>
-              <span id="valPages" class="font-mono-keep tabular-nums">0 पाने</span>
-            </div>
-            <input id="inPages" type="range" min="0" max="12" step="1" value="0" class="w-full cursor-pointer" />
-          </div>
-          <div class="bento-subtile p-4">
-            <div class="flex items-center justify-between text-sm font-bold mb-2">
-              <label for="inAmc" data-i18n="sliderAmcLabel">वार्षिक देखभाल (AMC)</label>
-              <span id="valAmc" class="font-mono-keep tabular-nums">1 वर्ष</span>
-            </div>
-            <input id="inAmc" type="range" min="0" max="3" step="1" value="1" class="w-full cursor-pointer" />
-          </div>
-        </div>
-
-        <!-- Client Name Input + WhatsApp CTA -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-end pt-3 border-t border-zinc-800">
-          <div class="lg:col-span-5">
-            <label for="clientNameInput" class="block text-xs font-bold text-zinc-400 mb-1.5" data-i18n="clientNameLabel">तुमचे नाव किंवा गावाचे / संस्थेचे नाव (ऐच्छिक)</label>
-            <input id="clientNameInput" type="text" placeholder="उदा. ग्रामपंचायत अकोले / राजेश पाटील" class="w-full px-4 py-3 rounded-2xl border border-zinc-700 bg-zinc-800/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#e8453c]" />
-          </div>
-          <div class="lg:col-span-7 flex flex-wrap gap-2.5">
-            <a id="sendEstimateWa" href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" class="btn-coral flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition">
-              <span data-i18n="estWaBtn">हा अंदाज WhatsApp वर पाठवा</span>
-              <span>↗</span>
-            </a>
-            <button id="copyEstimateBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-zinc-700 hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
-              <span data-i18n="estCopyBtn">अंदाज कॉपी करा</span>
-            </button>
-          </div>
-        </div>
-
-        <p class="text-xs text-zinc-400" data-i18n="estNote">
-          टीप: हे प्राथमिक नमुना दर आहेत; प्रत्यक्ष कामाच्या स्वरूपानुसार अंतिम दर चर्चेनंतर निश्चित केले जातील.
-        </p>
-      </div>
-    </section>
 
     <!-- SECTION 5: MY STORY (5 Chapters) -->
     <section id="story" class="space-y-4">
@@ -947,8 +842,8 @@
   </footer>
 
   <!-- Blog Reader Modal -->
-  <div id="blogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#141418] border border-[#2a2a34] p-6 sm:p-8 shadow-2xl space-y-4">
+  <div id="blogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm">
+    <div id="blogModalCard" class="w-full max-w-2xl max-h-[88vh] overflow-y-auto overscroll-contain rounded-3xl bg-[#141418] border border-[#2a2a34] p-5 sm:p-8 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-4">
         <div class="space-y-1.5">
           <span id="modalBlogMeta" class="font-mono-keep inline-block px-3 py-1 rounded-full coral-pill text-[11px] font-semibold"></span>
@@ -958,7 +853,139 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <div id="modalBlogBody" class="text-sm sm:text-base text-zinc-300 leading-relaxed space-y-3 pt-2 border-t border-zinc-800"></div>
+      <div id="modalBlogBody" class="text-sm sm:text-base text-zinc-300 leading-relaxed space-y-3.5 pt-2 border-t border-zinc-800"></div>
+      <div class="pt-5 mt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+        <button id="blogScrollTopBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-zinc-700 bg-[#1b1b21] hover:bg-zinc-800 text-xs sm:text-sm font-bold text-zinc-200 transition cursor-pointer">
+          <span>↑</span>
+          <span data-i18n="blogTopBtn">वर जा</span>
+        </button>
+        <button id="closeBlogModalBottom" type="button" class="btn-coral inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span data-i18n="blogCloseBtn">ब्लॉग बंद करा</span>
+          <span>×</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Cost Estimator Modal Popup -->
+  <div id="estimatorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm">
+    <div id="estimatorModalCard" class="w-full max-w-3xl max-h-[88vh] overflow-y-auto overscroll-contain rounded-3xl bg-[#141418] border border-[#2a2a34] p-5 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex items-start justify-between gap-4 pb-3 border-b border-zinc-800">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider accent-text" data-i18n="estEyebrow">इंटरअ‍ॅक्टिव्ह कॅल्क्युलेटर</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5" data-i18n="estHeading">प्रोजेक्ट खर्च अंदाजपत्रक</h2>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1" data-i18n="estSub">तुमच्या गरजेनुसार सुविधा निवडा आणि अंदाज थेट WhatsApp वर पाठवा</p>
+        </div>
+        <button id="closeEstimatorModal" type="button" class="w-9 h-9 rounded-xl border border-zinc-700 bg-[#1b1b21] hover:bg-zinc-800 flex items-center justify-center shrink-0 cursor-pointer" aria-label="Close estimator">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Project Type Selector -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3" data-i18n="estTypeLabel">१. प्रोजेक्टचा प्रकार निवडा</label>
+          <div id="estTypeGroup" class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="group">
+            <button type="button" data-type="gp" class="est-type-btn est-selected text-left p-4 rounded-2xl transition cursor-pointer">
+              <div class="font-bold text-base" data-i18n="typeGp">ग्रामपंचायत वेब पोर्टल</div>
+              <div class="font-mono-keep text-xs opacity-85 mt-1" data-i18n="typeGpSub">मूळ दर: ₹15,000 • 7 दिवस</div>
+            </button>
+            <button type="button" data-type="biz" class="est-type-btn text-left p-4 rounded-2xl border border-zinc-700 hover:border-zinc-500 transition cursor-pointer">
+              <div class="font-bold text-base" data-i18n="typeBiz">बिझनेस / संस्था वेबसाईट</div>
+              <div class="font-mono-keep text-xs opacity-70 mt-1" data-i18n="typeBizSub">मूळ दर: ₹8,000 • 5 दिवस</div>
+            </button>
+            <button type="button" data-type="app" class="est-type-btn text-left p-4 rounded-2xl border border-zinc-700 hover:border-zinc-500 transition cursor-pointer">
+              <div class="font-bold text-base" data-i18n="typeApp">कस्टम वेब अ‍ॅप (PWA)</div>
+              <div class="font-mono-keep text-xs opacity-70 mt-1" data-i18n="typeAppSub">मूळ दर: ₹12,000 • 10 दिवस</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bento-subtile p-4">
+            <div class="text-xs font-bold text-zinc-400" data-i18n="kpiTotal">अंदाजे एकूण खर्च</div>
+            <div id="outTotal" class="font-mono-keep text-2xl sm:text-3xl font-bold mt-1 tabular-nums accent-text">₹24,500</div>
+          </div>
+          <div class="bento-subtile p-4">
+            <div class="text-xs font-bold text-zinc-400" data-i18n="kpiDays">तयार होण्याचा कालावधी</div>
+            <div id="outDays" class="font-mono-keep text-2xl sm:text-3xl font-bold mt-1 tabular-nums">10 दिवस</div>
+          </div>
+          <div class="bento-subtile p-4">
+            <div class="text-xs font-bold text-zinc-400" data-i18n="kpiAmc">वार्षिक देखभाल (AMC)</div>
+            <div id="outAmc" class="font-mono-keep text-2xl sm:text-3xl font-bold mt-1 tabular-nums">₹3,000</div>
+          </div>
+        </div>
+
+        <!-- Proportional Cost Bar -->
+        <div class="space-y-2.5">
+          <div class="h-7 rounded-full overflow-hidden flex gap-0.5 bg-zinc-800" role="img" aria-label="Cost breakdown">
+            <div id="barBase" class="accent-bg text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 61%;">61%</div>
+            <div id="barAddons" class="bg-[#2f6bff] text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 27%;">27%</div>
+            <div id="barAmc" class="bg-zinc-500 text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 12%;">12%</div>
+          </div>
+          <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-bold text-zinc-400">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full accent-bg"></span><span id="legBase">मूळ काम: ₹15,000</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#2f6bff]"></span><span id="legAddons">अतिरिक्त सुविधा: ₹6,500</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span><span id="legAmc">देखभाल (AMC): ₹3,000</span></span>
+          </div>
+        </div>
+
+        <!-- Add-ons Toggle Pills -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3" data-i18n="estAddonsLabel">२. आवश्यक अतिरिक्त सुविधा निवडा</label>
+          <div id="estAddonsGroup" class="flex flex-wrap gap-2.5">
+            <button type="button" data-addon="bilingual" data-cost="2000" data-days="1" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border accent-border accent-bg text-white transition cursor-pointer" data-i18n="addonBilingual">मराठी + इंग्लिश भाषा (+₹2,000)</button>
+            <button type="button" data-addon="banner" data-cost="2500" data-days="2" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border accent-border accent-bg text-white transition cursor-pointer" data-i18n="addonBanner">डिजिटल बॅनर स्टुडिओ (+₹2,500)</button>
+            <button type="button" data-addon="admin" data-cost="3000" data-days="3" aria-pressed="false" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-zinc-700 bg-transparent text-zinc-300 transition cursor-pointer" data-i18n="addonAdmin">प्रगत अ‍ॅडमिन डॅशबोर्ड (+₹3,000)</button>
+            <button type="button" data-addon="domain" data-cost="2000" data-days="0" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border accent-border accent-bg text-white transition cursor-pointer" data-i18n="addonDomain">डोमेन व SSL सेटअप (+₹2,000)</button>
+          </div>
+        </div>
+
+        <!-- Sliders -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bento-subtile p-4">
+            <div class="flex items-center justify-between text-sm font-bold mb-2">
+              <label for="inPages" data-i18n="sliderPagesLabel">अतिरिक्त पाने / विभाग (₹500 / पान)</label>
+              <span id="valPages" class="font-mono-keep tabular-nums">0 पाने</span>
+            </div>
+            <input id="inPages" type="range" min="0" max="12" step="1" value="0" class="w-full cursor-pointer" />
+          </div>
+          <div class="bento-subtile p-4">
+            <div class="flex items-center justify-between text-sm font-bold mb-2">
+              <label for="inAmc" data-i18n="sliderAmcLabel">वार्षिक देखभाल (AMC)</label>
+              <span id="valAmc" class="font-mono-keep tabular-nums">1 वर्ष</span>
+            </div>
+            <input id="inAmc" type="range" min="0" max="3" step="1" value="1" class="w-full cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- Client Name Input + WhatsApp CTA -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-end pt-3 border-t border-zinc-800">
+          <div class="lg:col-span-5">
+            <label for="clientNameInput" class="block text-xs font-bold text-zinc-400 mb-1.5" data-i18n="clientNameLabel">तुमचे नाव किंवा गावाचे / संस्थेचे नाव (ऐच्छिक)</label>
+            <input id="clientNameInput" type="text" placeholder="उदा. ग्रामपंचायत अकोले / राजेश पाटील" class="w-full px-4 py-3 rounded-2xl border border-zinc-700 bg-zinc-800/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#e8453c]" />
+          </div>
+          <div class="lg:col-span-7 flex flex-wrap gap-2.5">
+            <a id="sendEstimateWa" href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" class="btn-coral flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition">
+              <span data-i18n="estWaBtn">हा अंदाज WhatsApp वर पाठवा</span>
+              <span>↗</span>
+            </a>
+            <button id="copyEstimateBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-zinc-700 hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
+              <span data-i18n="estCopyBtn">अंदाज कॉपी करा</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="text-xs text-zinc-400" data-i18n="estNote">
+          टीप: हे प्राथमिक नमुना दर आहेत; प्रत्यक्ष कामाच्या स्वरूपानुसार अंतिम दर चर्चेनंतर निश्चित केले जातील.
+        </p>
+
+      <div class="pt-4 border-t border-zinc-800 flex justify-end">
+        <button id="closeEstimatorModalBottom" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-700 bg-[#1b1b21] hover:bg-zinc-800 text-xs sm:text-sm font-bold text-zinc-200 transition cursor-pointer">
+          <span data-i18n="estCloseBtn">अंदाजपत्रक बंद करा</span>
+          <span>×</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1231,7 +1258,12 @@
         p2Btn: 'दर्शन सेतू पहा',
         p3Title: 'पर्सनल एक्सपेन्स ट्रॅकर',
         p3Desc: 'रोजचा खर्च व उत्पन्न (पगार, व्यवसाय, शेती) नोंदवण्यासाठी सिंगल-फाईल ऑफलाईन वेब अ‍ॅप. मराठी/इंग्लिश स्विच, लाईव्ह बजेट मीटर, चार्ट्स आणि JPG, PDF, CSV व JSON बॅकअप एक्सपोर्टसह.',
+        p3LiveBtn: 'अ‍ॅप वापरून पहा',
         p3Btn: 'कस्टम अ‍ॅपसाठी चौकशी करा',
+        p4VisitBtn: '@anil_tormal पहा',
+        blogTopBtn: 'वर जा',
+        blogCloseBtn: 'ब्लॉग बंद करा',
+        estCloseBtn: 'अंदाजपत्रक बंद करा',
         p4Tag: 'कम्युनिटी व डिजिटल मीडिया • Instagram',
         p4Title: 'I Love Pimpalgaon Nipani — "माझं गाव, माझा अभिमान"',
         p4Desc: 'पिंपळगाव निपाणीची संस्कृती, संतूआई देवी मंदिर परंपरा, निसर्ग आणि गावच्या गोष्टी आधुनिक डिजिटल पोस्ट्स व ग्राफिक्सच्या माध्यमातून जगासमोर आणणारे स्थानिक इंस्टाग्राम पेज.',
@@ -1353,7 +1385,12 @@
         p2Btn: 'Explore Darshan Setu',
         p3Title: 'Personal Expense Tracker',
         p3Desc: 'A clean, offline-ready single-file web app to track daily expenses and income (Salary, Business, Farming) in ₹ with Marathi/English toggle, live budget meter, charts, and JPG/PDF/CSV/JSON exports.',
+        p3LiveBtn: 'Try Live App',
         p3Btn: 'Inquire for Custom App',
+        p4VisitBtn: 'Visit @anil_tormal',
+        blogTopBtn: 'Back to Top',
+        blogCloseBtn: 'Close Article',
+        estCloseBtn: 'Close Estimator',
         p4Tag: 'Community & Digital Media • Instagram',
         p4Title: 'I Love Pimpalgaon Nipani — "My Village, My Pride"',
         p4Desc: 'A Marathi community Instagram page showcasing the heritage, Santuai Devi temple traditions, nature, and stories of Pimpalgaon Nipani through clean visual storytelling.',
@@ -1554,21 +1591,56 @@
         }
         return `<p class="leading-7 sm:leading-8 text-zinc-300">${p}</p>`;
       }).join('');
-      const modalCard = document.querySelector('#blogModal > div');
-      if (modalCard) modalCard.scrollTop = 0;
       const modal = document.getElementById('blogModal');
+      const modalCard = document.getElementById('blogModalCard');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       if (!isBlogModalOpen) {
         isBlogModalOpen = true;
         lockPageScroll();
       }
+      // Guarantee fresh top scroll position after modal becomes visible
+      if (modalCard) {
+        modalCard.scrollTop = 0;
+        requestAnimationFrame(() => { modalCard.scrollTop = 0; });
+        setTimeout(() => { modalCard.scrollTop = 0; }, 30);
+      }
     }
 
     function closeBlogModal() {
       if (!isBlogModalOpen) return;
       isBlogModalOpen = false;
+      const modalCard = document.getElementById('blogModalCard');
+      if (modalCard) modalCard.scrollTop = 0;
       const modal = document.getElementById('blogModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      unlockPageScroll();
+    }
+
+    let isEstimatorModalOpen = false;
+    function openEstimatorModal(presetType) {
+      if (presetType) selectProjectType(presetType);
+      const modal = document.getElementById('estimatorModal');
+      const modalCard = document.getElementById('estimatorModalCard');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (!isEstimatorModalOpen) {
+        isEstimatorModalOpen = true;
+        lockPageScroll();
+      }
+      if (modalCard) {
+        modalCard.scrollTop = 0;
+        requestAnimationFrame(() => { modalCard.scrollTop = 0; });
+      }
+    }
+
+    function closeEstimatorModal() {
+      if (!isEstimatorModalOpen) return;
+      isEstimatorModalOpen = false;
+      const modalCard = document.getElementById('estimatorModalCard');
+      if (modalCard) modalCard.scrollTop = 0;
+      const modal = document.getElementById('estimatorModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       unlockPageScroll();
@@ -1761,6 +1833,12 @@
     document.querySelectorAll('.drawer-link').forEach(link => {
       link.addEventListener('click', (e) => {
         const href = link.getAttribute('href');
+        if (href === '#estimator') {
+          e.preventDefault();
+          closeDrawer(false);
+          setTimeout(() => openEstimatorModal(), 80);
+          return;
+        }
         if (href && href.startsWith('#')) {
           e.preventDefault();
           const targetEl = document.querySelector(href);
@@ -1773,6 +1851,14 @@
         } else {
           closeDrawer(false);
         }
+      });
+    });
+
+    // Intercept all non-drawer #estimator links (Header CTA, Hero card, Footer) to open Estimator Modal
+    document.querySelectorAll('a[href="#estimator"]:not(.drawer-link)').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        openEstimatorModal();
       });
     });
 
@@ -1814,14 +1900,26 @@
     });
 
     document.getElementById('closeBlogModal').addEventListener('click', closeBlogModal);
+    document.getElementById('closeBlogModalBottom').addEventListener('click', closeBlogModal);
+    document.getElementById('blogScrollTopBtn').addEventListener('click', () => {
+      const card = document.getElementById('blogModalCard');
+      if (card) card.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     document.getElementById('blogModal').addEventListener('click', (e) => {
       if (e.target.id === 'blogModal') closeBlogModal();
+    });
+
+    document.getElementById('closeEstimatorModal').addEventListener('click', closeEstimatorModal);
+    document.getElementById('closeEstimatorModalBottom').addEventListener('click', closeEstimatorModal);
+    document.getElementById('estimatorModal').addEventListener('click', (e) => {
+      if (e.target.id === 'estimatorModal') closeEstimatorModal();
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeDrawer();
         closeBlogModal();
+        closeEstimatorModal();
       }
     });
 
@@ -1849,13 +1947,11 @@
     document.getElementById('clientNameInput').addEventListener('input', updateEstimator);
 
     document.getElementById('gpDemoBtn').addEventListener('click', () => {
-      selectProjectType('gp');
-      document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+      openEstimatorModal('gp');
     });
 
     document.getElementById('expInquiryBtn').addEventListener('click', () => {
-      selectProjectType('app');
-      document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+      openEstimatorModal('app');
     });
 
     document.getElementById('copyEstimateBtn').addEventListener('click', () => {
