@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html lang="mr" class="dark scroll-smooth">
+<html lang="mr" data-theme="crimson" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>अनिल भाऊराव तोरमल — पोर्टफोलिओ | Anil Tormal</title>
+  <meta name="theme-color" content="#0b0b0e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Anil Tormal" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -24,43 +32,125 @@
     };
   </script>
   <style>
-    :root {
-      color-scheme: light;
-      --canvas-bg: #f6f5f2;
-      --card-bg: #ffffff;
-      --card-subtle: #f7f4f3;
-      --card-border: #e6e2df;
-      --card-border-hover: #d8a39e;
-      --accent-coral: #dc3a32;
-      --accent-coral-hover: #c52e27;
-      --accent-blue: #2563eb;
-      --accent-blue-hover: #1d4ed8;
-    }
-    html.dark {
+    :root,
+    html[data-theme="crimson"] {
       color-scheme: dark;
       --canvas-bg: #0b0b0e;
       --card-bg: #141418;
       --card-subtle: #1b1b21;
       --card-border: #26262e;
       --card-border-hover: #52292d;
+      --glow-top: rgba(190, 32, 32, 0.22);
+      --glow-bottom: rgba(153, 27, 27, 0.16);
       --accent-coral: #e8453c;
       --accent-coral-hover: #f2554c;
+      --accent-coral-rgb: 232, 69, 60;
+      --accent-pill-text: #fca5a5;
       --accent-blue: #2f6bff;
       --accent-blue-hover: #477dff;
+      --accent-blue-rgb: 47, 107, 255;
+      --highlight-g1: #3c0d13;
+      --highlight-g2: #1d090d;
+      --highlight-border: #6b2129;
+      --highlight-border-hover: #9e2d38;
+      --progress-start: #dc3a32;
+      --progress-end: #ff6b57;
     }
+    html[data-theme="sapphire"] {
+      color-scheme: dark;
+      --canvas-bg: #090b12;
+      --card-bg: #111522;
+      --card-subtle: #171c2d;
+      --card-border: #232a3f;
+      --card-border-hover: #2d4473;
+      --glow-top: rgba(37, 99, 235, 0.24);
+      --glow-bottom: rgba(29, 78, 216, 0.16);
+      --accent-coral: #3b82f6;
+      --accent-coral-hover: #60a5fa;
+      --accent-coral-rgb: 59, 130, 246;
+      --accent-pill-text: #93c5fd;
+      --accent-blue: #06b6d4;
+      --accent-blue-hover: #22d3ee;
+      --accent-blue-rgb: 6, 182, 212;
+      --highlight-g1: #0e1e42;
+      --highlight-g2: #0a1024;
+      --highlight-border: #1e3a7a;
+      --highlight-border-hover: #3b63b8;
+      --progress-start: #2563eb;
+      --progress-end: #38bdf8;
+    }
+    html[data-theme="emerald"] {
+      color-scheme: dark;
+      --canvas-bg: #080d0b;
+      --card-bg: #101916;
+      --card-subtle: #16221e;
+      --card-border: #21322c;
+      --card-border-hover: #245746;
+      --glow-top: rgba(16, 185, 129, 0.20);
+      --glow-bottom: rgba(5, 150, 105, 0.15);
+      --accent-coral: #10b981;
+      --accent-coral-hover: #34d399;
+      --accent-coral-rgb: 16, 185, 129;
+      --accent-pill-text: #6ee7b7;
+      --accent-blue: #0ea5e9;
+      --accent-blue-hover: #38bdf8;
+      --accent-blue-rgb: 14, 165, 233;
+      --highlight-g1: #0b2e22;
+      --highlight-g2: #081913;
+      --highlight-border: #165942;
+      --highlight-border-hover: #1f8a65;
+      --progress-start: #059669;
+      --progress-end: #34d399;
+    }
+    html[data-theme="amber"] {
+      color-scheme: dark;
+      --canvas-bg: #0d0b08;
+      --card-bg: #171410;
+      --card-subtle: #201c16;
+      --card-border: #2e281f;
+      --card-border-hover: #5e4724;
+      --glow-top: rgba(217, 119, 6, 0.22);
+      --glow-bottom: rgba(180, 83, 9, 0.16);
+      --accent-coral: #f59e0b;
+      --accent-coral-hover: #fbbf24;
+      --accent-coral-rgb: 245, 158, 11;
+      --accent-pill-text: #fcd34d;
+      --accent-blue: #f97316;
+      --accent-blue-hover: #fb923c;
+      --accent-blue-rgb: 249, 115, 22;
+      --highlight-g1: #36220a;
+      --highlight-g2: #1c1207;
+      --highlight-border: #6b4514;
+      --highlight-border-hover: #a66c1d;
+      --progress-start: #d97706;
+      --progress-end: #fbbf24;
+    }
+
     body {
       background-color: var(--canvas-bg);
       background-image:
-        radial-gradient(ellipse 68% 36% at 50% 0%, rgba(185, 28, 28, 0.08), transparent 68%),
-        radial-gradient(ellipse 55% 30% at 50% 100%, rgba(153, 27, 27, 0.06), transparent 70%);
+        radial-gradient(ellipse 68% 38% at 50% 0%, var(--glow-top), transparent 68%),
+        radial-gradient(ellipse 55% 32% at 50% 100%, var(--glow-bottom), transparent 70%);
       background-attachment: fixed;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.25s ease;
+      /* Content protection: disable text selection & mobile callout */
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
-    html.dark body {
-      background-image:
-        radial-gradient(ellipse 68% 38% at 50% 0%, rgba(190, 32, 32, 0.22), transparent 68%),
-        radial-gradient(ellipse 55% 32% at 50% 100%, rgba(153, 27, 27, 0.16), transparent 70%);
+    input, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-touch-callout: none;
+      pointer-events: none;
     }
     html[lang="mr"] body {
       font-family: 'Kalam', 'Plus Jakarta Sans', sans-serif;
@@ -87,8 +177,8 @@
       height: 3px;
       width: 0%;
       z-index: 60;
-      background: linear-gradient(90deg, #dc3a32 0%, #ff6b57 100%);
-      box-shadow: 0 0 10px rgba(232, 69, 60, 0.8);
+      background: linear-gradient(90deg, var(--progress-start) 0%, var(--progress-end) 100%);
+      box-shadow: 0 0 10px rgba(var(--accent-coral-rgb), 0.8);
       transition: width 0.08s linear;
       pointer-events: none;
     }
@@ -96,14 +186,11 @@
       background-color: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 28px;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }
     .bento-tile:hover {
       transform: translateY(-2px);
       border-color: var(--card-border-hover);
-      box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.14);
-    }
-    html.dark .bento-tile:hover {
       box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65);
     }
     .bento-subtile {
@@ -112,18 +199,18 @@
       border-radius: 20px;
     }
     .maroon-card {
-      background: linear-gradient(135deg, #3c0d13 0%, #1d090d 100%) !important;
-      border-color: #6b2129 !important;
+      background: linear-gradient(135deg, var(--highlight-g1) 0%, var(--highlight-g2) 100%) !important;
+      border-color: var(--highlight-border) !important;
       color: #ffffff !important;
     }
     .maroon-card:hover {
-      border-color: #9e2d38 !important;
-      box-shadow: 0 14px 36px -12px rgba(232, 69, 60, 0.28) !important;
+      border-color: var(--highlight-border-hover) !important;
+      box-shadow: 0 14px 36px -12px rgba(var(--accent-coral-rgb), 0.28) !important;
     }
     .btn-coral {
       background-color: var(--accent-coral);
       color: #ffffff;
-      box-shadow: 0 6px 22px -6px rgba(232, 69, 60, 0.55);
+      box-shadow: 0 6px 22px -6px rgba(var(--accent-coral-rgb), 0.55);
     }
     .btn-coral:hover {
       background-color: var(--accent-coral-hover);
@@ -131,23 +218,45 @@
     .btn-blue {
       background-color: var(--accent-blue);
       color: #ffffff;
-      box-shadow: 0 6px 22px -6px rgba(47, 107, 255, 0.5);
+      box-shadow: 0 6px 22px -6px rgba(var(--accent-blue-rgb), 0.5);
     }
     .btn-blue:hover {
       background-color: var(--accent-blue-hover);
     }
     .coral-pill {
-      background-color: rgba(232, 69, 60, 0.12);
-      border: 1px solid rgba(232, 69, 60, 0.34);
-      color: #c82d25;
-    }
-    html.dark .coral-pill {
-      background-color: rgba(232, 69, 60, 0.14);
-      border-color: rgba(232, 69, 60, 0.38);
-      color: #fca5a5;
+      background-color: rgba(var(--accent-coral-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-coral-rgb), 0.38);
+      color: var(--accent-pill-text);
     }
     .accent-text {
       color: var(--accent-coral);
+    }
+    .accent-bg {
+      background-color: var(--accent-coral) !important;
+    }
+    .accent-border {
+      border-color: var(--accent-coral) !important;
+    }
+    .hover-accent-text:hover {
+      color: var(--accent-coral);
+    }
+    .hover-accent-border:hover {
+      border-color: var(--accent-coral);
+    }
+    .est-selected {
+      border: 2px solid var(--accent-coral) !important;
+      background-color: var(--accent-coral) !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 20px -6px rgba(var(--accent-coral-rgb), 0.5);
+    }
+    .theme-chip {
+      border: 1px solid var(--card-border);
+      background-color: var(--card-subtle);
+      transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .theme-chip.is-active {
+      border-color: var(--accent-coral);
+      box-shadow: 0 0 0 1px rgba(var(--accent-coral-rgb), 0.55);
     }
     .corner-arrow {
       width: 38px;
@@ -174,7 +283,7 @@
       position: absolute;
       inset: -14px;
       border-radius: 9999px;
-      border: 1px dashed rgba(232, 69, 60, 0.32);
+      border: 1px dashed rgba(var(--accent-coral-rgb), 0.34);
       pointer-events: none;
     }
     .portrait-orbit::after {
@@ -182,9 +291,16 @@
       position: absolute;
       inset: -24px;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(232, 69, 60, 0.22) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(var(--accent-coral-rgb), 0.22) 0%, transparent 70%);
       pointer-events: none;
       z-index: 0;
+    }
+    #drawerBackdrop {
+      touch-action: none;
+    }
+    #sideDrawer {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
     }
     @keyframes marquee {
       0% { transform: translateX(0); }
@@ -209,10 +325,7 @@
       animation: pulseDot 2s ease-in-out infinite;
     }
     input[type="range"] {
-      accent-color: #dc3a32;
-    }
-    html.dark input[type="range"] {
-      accent-color: #e8453c;
+      accent-color: var(--accent-coral);
     }
     /* Scroll Reveal (Fade-Up) Animation */
     .reveal-up {
@@ -234,102 +347,119 @@
     }
   </style>
 </head>
-<body class="text-zinc-900 dark:text-zinc-100 antialiased selection:bg-[#e8453c] selection:text-white overflow-x-hidden">
+<body class="text-zinc-100 antialiased selection:accent-bg selection:text-white overflow-x-hidden">
 
   <!-- Top Reading / Scroll Progress Line -->
   <div id="scrollProgressBar" aria-hidden="true"></div>
 
-  <!-- Full-Width Sticky Header (dhruvrathee.com Style) -->
-  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/90 dark:bg-[#0d0d10]/90 border-b border-zinc-200/80 dark:border-[#222229]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+  <!-- Full-Width Sticky Dark Header (dhruvrathee.com Style + EN/मराठी Pill) -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#0d0d10]/90 border-b border-[#222229]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2.5">
       <!-- Left: Circular Avatar + Split Two-Tone Name -->
       <a href="#home" class="flex items-center gap-2.5 min-w-0">
         <!-- Header Avatar Slot -->
-        <span class="w-9 h-9 rounded-full bg-[#e8453c] text-white font-mono-keep font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-zinc-300/60 dark:border-zinc-700/80">
+        <span class="w-9 h-9 rounded-full accent-bg text-white font-mono-keep font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-zinc-700/80">
           <img src="profile.jpg" alt="Anil Tormal" class="profile-img-sync w-full h-full object-cover" />
           <span class="profile-fallback-sync hidden">AT</span>
         </span>
         <span class="text-base sm:text-lg font-bold tracking-tight truncate">
-          <span class="text-zinc-900 dark:text-white" data-i18n="brandFirst">अनिल</span>
-          <span class="text-zinc-500 dark:text-zinc-400 font-semibold ml-1" data-i18n="brandLast">तोरमल</span>
+          <span class="text-white" data-i18n="brandFirst">अनिल</span>
+          <span class="text-zinc-400 font-semibold ml-1" data-i18n="brandLast">तोरमल</span>
         </span>
       </a>
 
       <!-- Center: Desktop Nav Links -->
-      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-zinc-600 dark:text-zinc-400">
-        <a href="#home" class="px-3 py-1.5 rounded-lg hover:text-zinc-900 dark:hover:text-white transition" data-i18n="navHome">होम</a>
-        <a href="#about" class="px-3 py-1.5 rounded-lg hover:text-zinc-900 dark:hover:text-white transition" data-i18n="navAbout">माझ्याबद्दल</a>
-        <a href="#projects" class="px-3 py-1.5 rounded-lg hover:text-zinc-900 dark:hover:text-white transition" data-i18n="navProjects">प्रोजेक्ट्स</a>
-        <a href="#story" class="px-3 py-1.5 rounded-lg hover:text-zinc-900 dark:hover:text-white transition" data-i18n="navStory">माझा प्रवास</a>
-        <a href="#contact" class="px-3 py-1.5 rounded-lg hover:text-zinc-900 dark:hover:text-white transition" data-i18n="navContact">संपर्क</a>
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-zinc-400">
+        <a href="#home" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navHome">होम</a>
+        <a href="#about" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navAbout">माझ्याबद्दल</a>
+        <a href="#projects" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navProjects">प्रोजेक्ट्स</a>
+        <a href="#story" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navStory">माझा प्रवास</a>
+        <a href="#blogs" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navBlogs">ब्लॉग्स</a>
+        <a href="#contact" class="px-2.5 py-1.5 rounded-lg hover:text-white transition" data-i18n="navContact">संपर्क</a>
       </nav>
 
-      <!-- Right: Coral CTA Button + Compact Lang/Theme (desktop) + Square Hamburger -->
+      <!-- Right: Coral CTA + EN/मराठी Pill (Always Visible) + Square Hamburger -->
       <div class="flex items-center gap-2 shrink-0">
-        <a href="#estimator" class="btn-coral inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
+        <a href="#estimator" class="btn-coral inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap">
           <span data-i18n="headerCta">खर्च अंदाज</span>
           <span>→</span>
         </a>
-        <button id="langToggle" type="button" class="hidden sm:inline-flex font-mono-keep px-2.5 py-2 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-[#17171c] hover:bg-zinc-200 dark:hover:bg-zinc-800 transition cursor-pointer" aria-label="Switch Language">
+        <button id="langToggle" type="button" class="font-mono-keep px-3 py-1.5 rounded-full text-xs font-semibold border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-zinc-100 transition cursor-pointer" aria-label="Switch Language">
           EN
         </button>
-        <button id="themeToggle" type="button" class="hidden sm:inline-flex w-9 h-9 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-[#17171c] hover:bg-zinc-200 dark:hover:bg-zinc-800 items-center justify-center transition cursor-pointer" aria-label="Toggle theme">
-          <svg id="iconSun" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-          <svg id="iconMoon" class="w-4 h-4 text-zinc-700 dark:text-zinc-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        </button>
-        <button id="mobileMenuBtn" type="button" class="w-10 h-10 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-[#17171c] hover:bg-zinc-200 dark:hover:bg-zinc-800 flex items-center justify-center transition cursor-pointer" aria-label="Open menu">
+        <button id="mobileMenuBtn" type="button" class="w-10 h-10 rounded-xl border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 flex items-center justify-center transition cursor-pointer" aria-label="Open menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Slide-out Full-Height Right Drawer Menu (dhruvrathee.com Style) -->
+  <!-- Slide-out Full-Height Right Drawer Menu (Dark Only) -->
   <div id="drawerBackdrop" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200"></div>
-  <aside id="sideDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-[86vw] max-w-sm bg-white dark:bg-[#0f0f13] border-l border-zinc-200 dark:border-[#24242c] translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto" aria-label="Navigation Drawer">
+  <aside id="sideDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-[86vw] max-w-sm bg-[#0f0f13] border-l border-[#24242c] translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto" aria-label="Navigation Drawer">
     <div>
       <!-- Drawer Header -->
-      <div class="px-5 h-16 flex items-center justify-between border-b border-zinc-200 dark:border-[#22222a]">
+      <div class="px-5 h-16 flex items-center justify-between border-b border-[#22222a]">
         <div class="flex items-center gap-2.5">
           <!-- Drawer Avatar Slot -->
-          <span class="w-8 h-8 rounded-full bg-[#e8453c] text-white font-mono-keep font-bold text-xs flex items-center justify-center overflow-hidden border border-zinc-300/60 dark:border-zinc-700">
+          <span class="w-8 h-8 rounded-full accent-bg text-white font-mono-keep font-bold text-xs flex items-center justify-center overflow-hidden border border-zinc-700">
             <img src="profile.jpg" alt="Anil Tormal" class="profile-img-sync w-full h-full object-cover" />
             <span class="profile-fallback-sync hidden">AT</span>
           </span>
           <span class="text-base font-bold">
-            <span class="text-zinc-900 dark:text-white" data-i18n="brandFirst">अनिल</span>
-            <span class="text-zinc-500 dark:text-zinc-400 font-semibold ml-1" data-i18n="brandLast">तोरमल</span>
+            <span class="text-white" data-i18n="brandFirst">अनिल</span>
+            <span class="text-zinc-400 font-semibold ml-1" data-i18n="brandLast">तोरमल</span>
           </span>
         </div>
-        <button id="closeDrawerBtn" type="button" class="w-9 h-9 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-[#17171c] flex items-center justify-center hover:bg-zinc-200 dark:hover:bg-zinc-800 transition cursor-pointer" aria-label="Close menu">
+        <button id="closeDrawerBtn" type="button" class="w-9 h-9 rounded-xl border border-zinc-700 bg-[#17171c] flex items-center justify-center hover:bg-zinc-800 transition cursor-pointer" aria-label="Close menu">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
       <!-- Primary Pages List -->
-      <nav class="px-5 py-5 space-y-1 border-b border-zinc-200 dark:border-[#22222a]">
-        <a href="#home" class="drawer-link block py-2.5 text-base font-semibold text-zinc-700 dark:text-zinc-200 hover:text-[#e8453c] transition" data-i18n="navHome">होम</a>
-        <a href="#about" class="drawer-link block py-2.5 text-base font-semibold text-zinc-700 dark:text-zinc-200 hover:text-[#e8453c] transition" data-i18n="navAbout">माझ्याबद्दल</a>
-        <a href="#projects" class="drawer-link block py-2.5 text-base font-semibold text-zinc-700 dark:text-zinc-200 hover:text-[#e8453c] transition" data-i18n="navProjects">प्रोजेक्ट्स</a>
-        <a href="#estimator" class="drawer-link block py-2.5 text-base font-semibold text-zinc-700 dark:text-zinc-200 hover:text-[#e8453c] transition" data-i18n="navEstimator">खर्च अंदाजक</a>
-        <a href="#story" class="drawer-link block py-2.5 text-base font-semibold text-zinc-700 dark:text-zinc-200 hover:text-[#e8453c] transition" data-i18n="navStory">माझा प्रवास</a>
-        <a href="#contact" class="drawer-link block py-2.5 text-base font-semibold text-zinc-700 dark:text-zinc-200 hover:text-[#e8453c] transition" data-i18n="navContact">संपर्क</a>
+      <nav class="px-5 py-5 space-y-1 border-b border-[#22222a]">
+        <a href="#home" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navHome">होम</a>
+        <a href="#about" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navAbout">माझ्याबद्दल</a>
+        <a href="#projects" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navProjects">प्रोजेक्ट्स</a>
+        <a href="#estimator" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navEstimator">खर्च अंदाजक</a>
+        <a href="#story" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navStory">माझा प्रवास</a>
+        <a href="#blogs" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navBlogs">ब्लॉग्स</a>
+        <a href="#contact" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navContact">संपर्क</a>
       </nav>
 
-      <!-- ELSEWHERE Section -->
-      <div class="px-5 py-5 space-y-2.5 border-b border-zinc-200 dark:border-[#22222a]">
-        <div class="font-mono-keep text-[11px] font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500" data-i18n="drawerElsewhere">इतरत्र • ELSEWHERE</div>
-        <a href="https://gpnipani.online" target="_blank" rel="noopener noreferrer" class="block py-1.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#e8453c] transition">gpnipani.online ↗</a>
-        <a href="https://darshansetu.live/" target="_blank" rel="noopener noreferrer" class="block py-1.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#e8453c] transition">darshansetu.live ↗</a>
-        <a href="tel:+919975571585" class="block py-1.5 font-mono-keep text-sm text-zinc-600 dark:text-zinc-400 hover:text-white transition">+91 99755 71585</a>
-
-        <!-- Quick Language & Theme Controls inside Drawer -->
-        <div class="flex items-center gap-2 pt-2">
-          <button id="drawerLangBtn" type="button" class="flex-1 py-2 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-[#17171c] text-xs font-bold hover:bg-zinc-200 dark:hover:bg-zinc-800 transition cursor-pointer">
-            English / मराठी
+      <!-- Dark Theme Switcher (4 Themes: Default + 3; will move to Admin later) -->
+      <div class="px-5 py-4 space-y-2.5 border-b border-[#22222a]">
+        <div class="font-mono-keep text-[11px] font-semibold uppercase tracking-widest text-zinc-500" data-i18n="drawerThemes">थीम निवडा • THEME</div>
+        <div class="grid grid-cols-2 gap-2" role="group" aria-label="Theme Selector">
+          <button type="button" data-theme-pick="crimson" class="theme-chip is-active flex items-center gap-2 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-zinc-200 cursor-pointer">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20" style="background: linear-gradient(135deg, #e8453c, #5c131b);"></span>
+            <span class="truncate" data-i18n="themeCrimson">क्रिमसन (डिफॉल्ट)</span>
           </button>
-          <button id="drawerThemeBtn" type="button" class="flex-1 py-2 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-[#17171c] text-xs font-bold hover:bg-zinc-200 dark:hover:bg-zinc-800 transition cursor-pointer" data-i18n="themeSwitchLight">
-            लाईट मोड
+          <button type="button" data-theme-pick="sapphire" class="theme-chip flex items-center gap-2 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-zinc-200 cursor-pointer">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20" style="background: linear-gradient(135deg, #3b82f6, #0e1e42);"></span>
+            <span class="truncate" data-i18n="themeSapphire">मिडनाईट सफायर</span>
+          </button>
+          <button type="button" data-theme-pick="emerald" class="theme-chip flex items-center gap-2 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-zinc-200 cursor-pointer">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20" style="background: linear-gradient(135deg, #10b981, #0b2e22);"></span>
+            <span class="truncate" data-i18n="themeEmerald">एमराल्ड डार्क</span>
+          </button>
+          <button type="button" data-theme-pick="amber" class="theme-chip flex items-center gap-2 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-zinc-200 cursor-pointer">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20" style="background: linear-gradient(135deg, #f59e0b, #36220a);"></span>
+            <span class="truncate" data-i18n="themeAmber">अँबर गोल्ड</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ELSEWHERE Section -->
+      <div class="px-5 py-5 space-y-2.5 border-b border-[#22222a]">
+        <div class="font-mono-keep text-[11px] font-semibold uppercase tracking-widest text-zinc-500" data-i18n="drawerElsewhere">इतरत्र • ELSEWHERE</div>
+        <a href="https://gpnipani.online" target="_blank" rel="noopener noreferrer" class="block py-1.5 text-sm font-semibold text-zinc-300 hover-accent-text transition">gpnipani.online ↗</a>
+        <a href="https://darshansetu.live/" target="_blank" rel="noopener noreferrer" class="block py-1.5 text-sm font-semibold text-zinc-300 hover-accent-text transition">darshansetu.live ↗</a>
+        <a href="tel:+919975571585" class="block py-1.5 font-mono-keep text-sm text-zinc-400 hover:text-white transition">+91 99755 71585</a>
+
+        <div class="pt-2">
+          <button id="drawerLangBtn" type="button" class="w-full py-2 px-3 rounded-full border border-zinc-700 bg-[#17171c] text-xs font-bold hover:bg-zinc-800 transition cursor-pointer">
+            Switch to English
           </button>
         </div>
       </div>
@@ -342,9 +472,9 @@
         <span>→</span>
       </a>
       <div class="grid grid-cols-3 gap-2">
-        <a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-zinc-300 dark:border-[#2a2a33] bg-zinc-100 dark:bg-[#15151a] text-center text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:border-[#e8453c] transition">Instagram</a>
-        <a href="https://www.facebook.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-zinc-300 dark:border-[#2a2a33] bg-zinc-100 dark:bg-[#15151a] text-center text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:border-[#e8453c] transition">Facebook</a>
-        <a href="https://x.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-zinc-300 dark:border-[#2a2a33] bg-zinc-100 dark:bg-[#15151a] text-center text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:border-[#e8453c] transition">X</a>
+        <a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">Instagram</a>
+        <a href="https://www.facebook.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">Facebook</a>
+        <a href="https://x.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">X</a>
       </div>
     </div>
   </aside>
@@ -357,24 +487,24 @@
       <!-- Left Hero Intro Card (7 cols) -->
       <div class="bento-tile md:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-bold">
             <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
             <span data-i18n="statusBadge">नवीन प्रोजेक्ट्ससाठी उपलब्ध</span>
           </div>
-          <div class="font-mono-keep text-xs text-zinc-500 dark:text-zinc-400 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800/90">
+          <div class="font-mono-keep text-xs text-zinc-400 px-3 py-1 rounded-full bg-zinc-800/90">
             <span id="liveDayTime">IST --:--</span>
           </div>
         </div>
 
         <div class="space-y-2.5">
-          <p class="text-sm font-bold text-zinc-500 dark:text-zinc-400" data-i18n="heroGreeting">नमस्कार, मी</p>
-          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white leading-tight" data-i18n="heroTitle">
+          <p class="text-sm font-bold text-zinc-400" data-i18n="heroGreeting">नमस्कार, मी</p>
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight" data-i18n="heroTitle">
             अनिल भाऊराव तोरमल
           </h1>
           <p class="text-base sm:text-lg font-bold accent-text" data-i18n="heroSubtitle">
             हायपरलोकल वेब अ‍ॅप आणि डिजिटल ग्रामपंचायत सोल्युशन्स डेव्हलपर
           </p>
-          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1" data-i18n="heroTagline">
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed pt-1" data-i18n="heroTagline">
             गावापासून शहरापर्यंत — सामान्य लोकांसाठी सोपे, वेगवान आणि उपयुक्त डिजिटल प्लॅटफॉर्म घडवतो.
           </p>
         </div>
@@ -388,7 +518,7 @@
             <span data-i18n="ctaProjects">माझे प्रोजेक्ट्स पहा</span>
             <span>→</span>
           </a>
-          <button id="saveVcardBtn" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
+          <button id="saveVcardBtn" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl border border-zinc-700 hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
             <span data-i18n="ctaVcard">कॉन्टॅक्ट सेव्ह करा</span>
           </button>
         </div>
@@ -397,17 +527,16 @@
       <!-- Right: Dhruv Rathee Style Large Square Portrait Frame with Coral Viewfinder Corners & Dashed Ring (5 cols) -->
       <div class="md:col-span-5 flex flex-col justify-center items-center py-4 sm:py-2">
         <div class="portrait-orbit w-full max-w-[300px] sm:max-w-[330px] aspect-square">
-          <!-- Hero Portrait Slot (uses profile.jpg beside index.html with graceful AT fallback) -->
-          <div class="relative z-10 w-full h-full rounded-[28px] overflow-hidden border border-zinc-300/70 dark:border-zinc-700/70 bg-gradient-to-br from-[#231417] via-[#17171d] to-[#0f0f13] shadow-2xl flex items-center justify-center">
-            <img src="profile.jpg" alt="Anil Bhaurao Tormal" class="profile-img-sync w-full h-full object-cover object-top" />
+          <!-- Hero Portrait Slot -->
+          <div class="relative z-10 w-full h-full rounded-[28px] overflow-hidden border border-zinc-700/70 bg-gradient-to-br from-[#231417] via-[#17171d] to-[#0f0f13] shadow-2xl flex items-center justify-center">
+            <img src="profile.jpg" alt="Anil Bhaurao Tormal" draggable="false" class="profile-img-sync w-full h-full object-cover object-top select-none" />
+            <div class="absolute inset-0 z-20" aria-hidden="true"></div>
             <div class="profile-fallback-sync hidden flex-col items-center justify-center text-center p-6">
               <span class="font-mono-keep text-5xl font-extrabold text-white tracking-tight">AT</span>
               <span class="font-mono-keep text-[11px] uppercase tracking-[0.25em] text-red-300/80 mt-2">Anil Tormal</span>
             </div>
-            <!-- Top-Left Coral Viewfinder Bracket -->
-            <span class="pointer-events-none absolute top-4 left-4 w-7 h-7 border-t-[2.5px] border-l-[2.5px] border-[#e8453c] rounded-tl-md"></span>
-            <!-- Bottom-Right Coral Viewfinder Bracket -->
-            <span class="pointer-events-none absolute bottom-4 right-4 w-7 h-7 border-b-[2.5px] border-r-[2.5px] border-[#e8453c] rounded-br-md"></span>
+            <span class="pointer-events-none absolute top-4 left-4 w-7 h-7 border-t-[2.5px] border-l-[2.5px] accent-border rounded-tl-md"></span>
+            <span class="pointer-events-none absolute bottom-4 right-4 w-7 h-7 border-b-[2.5px] border-r-[2.5px] accent-border rounded-br-md"></span>
           </div>
         </div>
       </div>
@@ -419,7 +548,7 @@
             <p class="text-xs font-bold opacity-75" data-i18n="sayHelloSub">चला एकत्र काम करूया</p>
             <h2 class="text-2xl font-bold mt-0.5" data-i18n="sayHelloTitle">संपर्क साधा</h2>
           </div>
-          <span class="w-9 h-9 rounded-full bg-[#e8453c] text-white flex items-center justify-center text-base shadow-[0_0_14px_rgba(232,69,60,0.5)]">↗</span>
+          <span class="w-9 h-9 rounded-full accent-bg text-white flex items-center justify-center text-base shadow-[0_0_14px_rgba(232,69,60,0.5)]">↗</span>
         </div>
         <div class="overflow-hidden -mx-5 px-2 py-2 border-y border-red-300/20">
           <div id="helloMarquee" class="marquee-track text-xs font-bold opacity-90"></div>
@@ -431,17 +560,12 @@
       </a>
 
       <div class="bento-tile md:col-span-4 p-5 flex flex-col justify-between gap-4">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <p class="text-xs font-bold accent-text" data-i18n="locLabel">कार्यक्षेत्र</p>
-            <p class="text-lg font-bold leading-snug mt-0.5" data-i18n="locTitle">पिंपळगाव निपाणी, अकोले</p>
-            <p class="text-xs text-zinc-500 dark:text-zinc-400" data-i18n="locSub">जि. अहिल्यानगर, महाराष्ट्र</p>
-          </div>
-          <button id="cardThemeSwitch" type="button" class="px-3 py-2 rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-xs font-bold hover:bg-zinc-100 dark:hover:bg-zinc-700 transition cursor-pointer shrink-0" data-i18n="themeSwitchLight">
-            लाईट मोड
-          </button>
+        <div>
+          <p class="text-xs font-bold accent-text" data-i18n="locLabel">कार्यक्षेत्र</p>
+          <p class="text-lg font-bold leading-snug mt-0.5" data-i18n="locTitle">पिंपळगाव निपाणी, अकोले</p>
+          <p class="text-xs text-zinc-400" data-i18n="locSub">जि. अहिल्यानगर, महाराष्ट्र</p>
         </div>
-        <a href="#estimator" class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200/80 dark:hover:bg-zinc-700 text-sm font-bold transition">
+        <a href="#estimator" class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-sm font-bold transition">
           <span data-i18n="quickEstBtn">खर्च अंदाजपत्रक उघडा</span>
           <span>→</span>
         </a>
@@ -471,12 +595,12 @@
             <span class="font-mono-keep text-xs text-zinc-400">2+ Live Portals</span>
           </div>
           <h2 class="text-2xl font-bold leading-snug" data-i18n="aboutHeading">ग्रामीण गरजांसाठी आधुनिक डिजिटल तंत्रज्ञान</h2>
-          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="aboutText">
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="aboutText">
             मी पिंपळगाव निपाणी (ता. अकोले, जि. अहिल्यानगर) येथील वेब अ‍ॅप डेव्हलपर आहे. ग्रामीण भागातील गरजा, स्थानिक संस्था आणि दैनंदिन कामे सोपी करण्यासाठी मी मोबाईल-फर्स्ट वेब अ‍ॅप्स आणि प्रोग्रेसिव्ह वेब पोर्टल्स (PWA) तयार करतो. ग्रामपंचायतींचे डिजिटायझेशन असो किंवा भक्तांसाठी लाईव्ह दर्शन प्लॅटफॉर्म — वापरण्यास सोपे आणि खऱ्या उपयोगाचे तंत्रज्ञान तयार करणे हेच माझे ध्येय आहे.
           </p>
         </div>
-        <div class="overflow-hidden -mx-6 sm:-mx-7 px-2 pt-3 border-t border-zinc-200/80 dark:border-zinc-800">
-          <div id="aboutMarquee" class="marquee-track marquee-slow text-xs font-bold text-zinc-500 dark:text-zinc-400"></div>
+        <div class="overflow-hidden -mx-6 sm:-mx-7 px-2 pt-3 border-t border-zinc-800">
+          <div id="aboutMarquee" class="marquee-track marquee-slow text-xs font-bold text-zinc-400"></div>
         </div>
       </div>
     </section>
@@ -488,11 +612,11 @@
           <span class="text-xs font-bold uppercase tracking-wider accent-text" data-i18n="projEyebrow">निवडक कामे</span>
           <h2 class="text-2xl sm:text-3xl font-bold mt-0.5" data-i18n="projHeading">माझे प्रमुख प्रोजेक्ट्स</h2>
         </div>
-        <p class="text-sm text-zinc-500 dark:text-zinc-400" data-i18n="projSub">प्रत्यक्ष वापरात असलेली वेब पोर्टल्स आणि मोबाईल-फर्स्ट अ‍ॅप्स</p>
+        <p class="text-sm text-zinc-400" data-i18n="projSub">प्रत्यक्ष वापरात असलेली वेब पोर्टल्स आणि मोबाईल-फर्स्ट अ‍ॅप्स</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-        <!-- Project 1: Featured Grampanchayat Web Portal (NO One-Click Builder mention) -->
+        <!-- Project 1: Featured Grampanchayat Web Portal -->
         <article class="bento-tile md:col-span-12 p-6 sm:p-8 space-y-5">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="space-y-2">
@@ -505,29 +629,29 @@
                 डिजिटल ग्रामपंचायत वेब पोर्टल — पिंपळगाव निपाणी
               </h3>
             </div>
-            <a href="https://gpnipani.online" target="_blank" rel="noopener noreferrer" class="corner-arrow hover:bg-[#e8453c] hover:text-white hover:border-[#e8453c]" aria-label="Open gpnipani.online">↗</a>
+            <a href="https://gpnipani.online" target="_blank" rel="noopener noreferrer" class="corner-arrow hover:accent-bg hover:text-white hover-accent-border" aria-label="Open gpnipani.online">↗</a>
           </div>
 
-          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="p1Lead">
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="p1Lead">
             गावाचा कारभार अधिक पारदर्शक, वेगवान आणि नागरिकांसाठी सोपा करण्यासाठी तयार केलेले संपूर्ण डिजिटल ग्रामपंचायत वेब पोर्टल.
           </p>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             <div class="bento-subtile p-4 space-y-1.5">
               <div class="text-base font-bold" data-i18n="p1Box1Title">नागरिकांसाठी उपयुक्तता</div>
-              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="p1Box1Text">
+              <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="p1Box1Text">
                 शासकीय योजनांची अद्ययावत माहिती, विविध दाखल्यांचे नमुना अर्ज, ग्रामपंचायतीच्या ताज्या सूचना आणि पदाधिकारी व समित्यांची माहिती घरबसल्या मोबाईलवर उपलब्ध.
               </p>
             </div>
             <div class="bento-subtile p-4 space-y-1.5">
               <div class="text-base font-bold" data-i18n="p1Box2Title">प्रशासनासाठी उपयुक्तता</div>
-              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="p1Box2Text">
+              <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="p1Box2Text">
                 ग्रामसेवक, संगणक परिचालक व नागरिकांसाठी सुरक्षित ४-लेव्हल Google लॉगिन, २०+ विभागांचा अ‍ॅडमिन डॅशबोर्ड, तारीखनिहाय PDF/JPG/CSV रिपोर्ट्स आणि मराठी डिजिटल बॅनर स्टुडिओ.
               </p>
             </div>
             <div class="bento-subtile p-4 space-y-1.5">
               <div class="text-base font-bold" data-i18n="p1Box3Title">अ‍ॅपसारखा वेगवान अनुभव (PWA)</div>
-              <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="p1Box3Text">
+              <p class="text-sm text-zinc-400 leading-relaxed" data-i18n="p1Box3Text">
                 कोणतेही जड अ‍ॅप डाउनलोड न करता थेट मोबाईलच्या होमस्क्रीनवर सेव्ह करता येते आणि ग्रामीण भागातील नेटवर्कवरही वेगाने उघडते.
               </p>
             </div>
@@ -538,7 +662,7 @@
               <span data-i18n="p1BtnLive">लाईव्ह पोर्टल पहा</span>
               <span>↗</span>
             </a>
-            <button id="gpDemoBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
+            <button id="gpDemoBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-700 hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
               <span data-i18n="p1BtnDemo">ग्रामपंचायत खर्च अंदाज पहा</span>
             </button>
           </div>
@@ -549,10 +673,10 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono-keep px-3 py-1 rounded-full coral-pill text-[11px] font-semibold">darshansetu.live</span>
-              <a href="https://darshansetu.live/" target="_blank" rel="noopener noreferrer" class="corner-arrow hover:bg-[#e8453c] hover:text-white hover:border-[#e8453c]" aria-label="Open darshansetu.live">↗</a>
+              <a href="https://darshansetu.live/" target="_blank" rel="noopener noreferrer" class="corner-arrow hover:accent-bg hover:text-white hover-accent-border" aria-label="Open darshansetu.live">↗</a>
             </div>
             <h3 class="text-xl sm:text-2xl font-bold" data-i18n="p2Title">दर्शन सेतू — लाईव्ह दर्शन पोर्टल</h3>
-            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="p2Desc">
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="p2Desc">
               भक्तांसाठी घरबसल्या मंदिरांचे लाईव्ह दर्शन, दैनिक मराठी पंचांग, मंदिरांची माहिती आणि भक्ती शॉर्ट्स एकत्र आणणारे आधुनिक, वेगवान आणि मोबाईल-फर्स्ट वेब पोर्टल.
             </p>
           </div>
@@ -569,15 +693,15 @@
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono-keep px-3 py-1 rounded-full bento-subtile text-[11px] font-semibold">Free Tool · Offline PWA</span>
-              <span class="font-mono-keep text-xs font-bold text-zinc-500">₹ INR</span>
+              <span class="font-mono-keep text-xs font-bold text-zinc-400">₹ INR</span>
             </div>
             <h3 class="text-xl sm:text-2xl font-bold" data-i18n="p3Title">पर्सनल एक्सपेन्स ट्रॅकर</h3>
-            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="p3Desc">
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="p3Desc">
               रोजचा खर्च व उत्पन्न (पगार, व्यवसाय, शेती) नोंदवण्यासाठी सिंगल-फाईल ऑफलाईन वेब अ‍ॅप. मराठी/इंग्लिश स्विच, लाईव्ह बजेट मीटर, चार्ट्स आणि JPG, PDF, CSV व JSON बॅकअप एक्सपोर्टसह.
             </p>
           </div>
           <div>
-            <button id="expInquiryBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
+            <button id="expInquiryBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-700 hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
               <span data-i18n="p3Btn">कस्टम अ‍ॅपसाठी चौकशी करा</span>
               <span>→</span>
             </button>
@@ -589,7 +713,7 @@
           <div class="space-y-1.5 max-w-3xl">
             <span class="font-mono-keep text-xs font-semibold accent-text" data-i18n="p4Tag">कम्युनिटी व डिजिटल मीडिया • Instagram</span>
             <h3 class="text-xl sm:text-2xl font-bold" data-i18n="p4Title">I Love Pimpalgaon Nipani — "माझं गाव, माझा अभिमान"</h3>
-            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="p4Desc">
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="p4Desc">
               पिंपळगाव निपाणीची संस्कृती, संतूआई देवी मंदिर परंपरा, निसर्ग आणि गावच्या गोष्टी आधुनिक डिजिटल पोस्ट्स व ग्राफिक्सच्या माध्यमातून जगासमोर आणणारे स्थानिक इंस्टाग्राम पेज.
             </p>
           </div>
@@ -600,30 +724,31 @@
       </div>
     </section>
 
-    <!-- SECTION 3: INTERACTIVE PROJECT COST ESTIMATOR BENTO CARD -->
+
+    <!-- SECTION 4: INTERACTIVE PROJECT COST ESTIMATOR BENTO CARD -->
     <section id="estimator" class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-1">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider accent-text" data-i18n="estEyebrow">इंटरअ‍ॅक्टिव्ह कॅल्क्युलेटर</span>
           <h2 class="text-2xl sm:text-3xl font-bold mt-0.5" data-i18n="estHeading">प्रोजेक्ट खर्च अंदाजपत्रक</h2>
         </div>
-        <p class="text-sm text-zinc-500 dark:text-zinc-400" data-i18n="estSub">तुमच्या गरजेनुसार सुविधा निवडा आणि अंदाज थेट WhatsApp वर पाठवा</p>
+        <p class="text-sm text-zinc-400" data-i18n="estSub">तुमच्या गरजेनुसार सुविधा निवडा आणि अंदाज थेट WhatsApp वर पाठवा</p>
       </div>
 
       <div class="bento-tile p-6 sm:p-8 space-y-6">
         <!-- Project Type Selector -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3" data-i18n="estTypeLabel">१. प्रोजेक्टचा प्रकार निवडा</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3" data-i18n="estTypeLabel">१. प्रोजेक्टचा प्रकार निवडा</label>
           <div id="estTypeGroup" class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="group">
-            <button type="button" data-type="gp" class="est-type-btn text-left p-4 rounded-2xl border-2 border-[#e8453c] bg-[#e8453c] text-white shadow-[0_6px_20px_-6px_rgba(232,69,60,0.5)] transition cursor-pointer">
+            <button type="button" data-type="gp" class="est-type-btn est-selected text-left p-4 rounded-2xl transition cursor-pointer">
               <div class="font-bold text-base" data-i18n="typeGp">ग्रामपंचायत वेब पोर्टल</div>
               <div class="font-mono-keep text-xs opacity-85 mt-1" data-i18n="typeGpSub">मूळ दर: ₹15,000 • 7 दिवस</div>
             </button>
-            <button type="button" data-type="biz" class="est-type-btn text-left p-4 rounded-2xl border border-zinc-200 dark:border-zinc-700 hover:border-zinc-400 transition cursor-pointer">
+            <button type="button" data-type="biz" class="est-type-btn text-left p-4 rounded-2xl border border-zinc-700 hover:border-zinc-500 transition cursor-pointer">
               <div class="font-bold text-base" data-i18n="typeBiz">बिझनेस / संस्था वेबसाईट</div>
               <div class="font-mono-keep text-xs opacity-70 mt-1" data-i18n="typeBizSub">मूळ दर: ₹8,000 • 5 दिवस</div>
             </button>
-            <button type="button" data-type="app" class="est-type-btn text-left p-4 rounded-2xl border border-zinc-200 dark:border-zinc-700 hover:border-zinc-400 transition cursor-pointer">
+            <button type="button" data-type="app" class="est-type-btn text-left p-4 rounded-2xl border border-zinc-700 hover:border-zinc-500 transition cursor-pointer">
               <div class="font-bold text-base" data-i18n="typeApp">कस्टम वेब अ‍ॅप (PWA)</div>
               <div class="font-mono-keep text-xs opacity-70 mt-1" data-i18n="typeAppSub">मूळ दर: ₹12,000 • 10 दिवस</div>
             </button>
@@ -633,28 +758,28 @@
         <!-- KPI Summary Strip -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="bento-subtile p-4">
-            <div class="text-xs font-bold text-zinc-500 dark:text-zinc-400" data-i18n="kpiTotal">अंदाजे एकूण खर्च</div>
+            <div class="text-xs font-bold text-zinc-400" data-i18n="kpiTotal">अंदाजे एकूण खर्च</div>
             <div id="outTotal" class="font-mono-keep text-2xl sm:text-3xl font-bold mt-1 tabular-nums accent-text">₹24,500</div>
           </div>
           <div class="bento-subtile p-4">
-            <div class="text-xs font-bold text-zinc-500 dark:text-zinc-400" data-i18n="kpiDays">तयार होण्याचा कालावधी</div>
+            <div class="text-xs font-bold text-zinc-400" data-i18n="kpiDays">तयार होण्याचा कालावधी</div>
             <div id="outDays" class="font-mono-keep text-2xl sm:text-3xl font-bold mt-1 tabular-nums">10 दिवस</div>
           </div>
           <div class="bento-subtile p-4">
-            <div class="text-xs font-bold text-zinc-500 dark:text-zinc-400" data-i18n="kpiAmc">वार्षिक देखभाल (AMC)</div>
+            <div class="text-xs font-bold text-zinc-400" data-i18n="kpiAmc">वार्षिक देखभाल (AMC)</div>
             <div id="outAmc" class="font-mono-keep text-2xl sm:text-3xl font-bold mt-1 tabular-nums">₹3,000</div>
           </div>
         </div>
 
         <!-- Proportional Cost Bar -->
         <div class="space-y-2.5">
-          <div class="h-7 rounded-full overflow-hidden flex gap-0.5 bg-zinc-200/70 dark:bg-zinc-800" role="img" aria-label="Cost breakdown">
-            <div id="barBase" class="bg-[#e8453c] text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 61%;">61%</div>
+          <div class="h-7 rounded-full overflow-hidden flex gap-0.5 bg-zinc-800" role="img" aria-label="Cost breakdown">
+            <div id="barBase" class="accent-bg text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 61%;">61%</div>
             <div id="barAddons" class="bg-[#2f6bff] text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 27%;">27%</div>
             <div id="barAmc" class="bg-zinc-500 text-white font-mono-keep text-xs font-semibold flex items-center justify-center transition-all duration-200" style="width: 12%;">12%</div>
           </div>
-          <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-bold text-zinc-600 dark:text-zinc-400">
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#e8453c]"></span><span id="legBase">मूळ काम: ₹15,000</span></span>
+          <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-bold text-zinc-400">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full accent-bg"></span><span id="legBase">मूळ काम: ₹15,000</span></span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#2f6bff]"></span><span id="legAddons">अतिरिक्त सुविधा: ₹6,500</span></span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span><span id="legAmc">देखभाल (AMC): ₹3,000</span></span>
           </div>
@@ -662,12 +787,12 @@
 
         <!-- Add-ons Toggle Pills -->
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3" data-i18n="estAddonsLabel">२. आवश्यक अतिरिक्त सुविधा निवडा</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3" data-i18n="estAddonsLabel">२. आवश्यक अतिरिक्त सुविधा निवडा</label>
           <div id="estAddonsGroup" class="flex flex-wrap gap-2.5">
-            <button type="button" data-addon="bilingual" data-cost="2000" data-days="1" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-[#e8453c] bg-[#e8453c] text-white transition cursor-pointer" data-i18n="addonBilingual">मराठी + इंग्लिश भाषा (+₹2,000)</button>
-            <button type="button" data-addon="banner" data-cost="2500" data-days="2" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-[#e8453c] bg-[#e8453c] text-white transition cursor-pointer" data-i18n="addonBanner">डिजिटल बॅनर स्टुडिओ (+₹2,500)</button>
-            <button type="button" data-addon="admin" data-cost="3000" data-days="3" aria-pressed="false" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-zinc-300 dark:border-zinc-700 bg-transparent text-zinc-700 dark:text-zinc-300 transition cursor-pointer" data-i18n="addonAdmin">प्रगत अ‍ॅडमिन डॅशबोर्ड (+₹3,000)</button>
-            <button type="button" data-addon="domain" data-cost="2000" data-days="0" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-[#e8453c] bg-[#e8453c] text-white transition cursor-pointer" data-i18n="addonDomain">डोमेन व SSL सेटअप (+₹2,000)</button>
+            <button type="button" data-addon="bilingual" data-cost="2000" data-days="1" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border accent-border accent-bg text-white transition cursor-pointer" data-i18n="addonBilingual">मराठी + इंग्लिश भाषा (+₹2,000)</button>
+            <button type="button" data-addon="banner" data-cost="2500" data-days="2" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border accent-border accent-bg text-white transition cursor-pointer" data-i18n="addonBanner">डिजिटल बॅनर स्टुडिओ (+₹2,500)</button>
+            <button type="button" data-addon="admin" data-cost="3000" data-days="3" aria-pressed="false" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-zinc-700 bg-transparent text-zinc-300 transition cursor-pointer" data-i18n="addonAdmin">प्रगत अ‍ॅडमिन डॅशबोर्ड (+₹3,000)</button>
+            <button type="button" data-addon="domain" data-cost="2000" data-days="0" aria-pressed="true" class="est-addon-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold border accent-border accent-bg text-white transition cursor-pointer" data-i18n="addonDomain">डोमेन व SSL सेटअप (+₹2,000)</button>
           </div>
         </div>
 
@@ -690,29 +815,29 @@
         </div>
 
         <!-- Client Name Input + WhatsApp CTA -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-end pt-3 border-t border-zinc-200/80 dark:border-zinc-800">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-end pt-3 border-t border-zinc-800">
           <div class="lg:col-span-5">
-            <label for="clientNameInput" class="block text-xs font-bold text-zinc-500 dark:text-zinc-400 mb-1.5" data-i18n="clientNameLabel">तुमचे नाव किंवा गावाचे / संस्थेचे नाव (ऐच्छिक)</label>
-            <input id="clientNameInput" type="text" placeholder="उदा. ग्रामपंचायत अकोले / राजेश पाटील" class="w-full px-4 py-3 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/80 text-sm focus:outline-none focus:ring-2 focus:ring-[#e8453c]" />
+            <label for="clientNameInput" class="block text-xs font-bold text-zinc-400 mb-1.5" data-i18n="clientNameLabel">तुमचे नाव किंवा गावाचे / संस्थेचे नाव (ऐच्छिक)</label>
+            <input id="clientNameInput" type="text" placeholder="उदा. ग्रामपंचायत अकोले / राजेश पाटील" class="w-full px-4 py-3 rounded-2xl border border-zinc-700 bg-zinc-800/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#e8453c]" />
           </div>
           <div class="lg:col-span-7 flex flex-wrap gap-2.5">
             <a id="sendEstimateWa" href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" class="btn-coral flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition">
               <span data-i18n="estWaBtn">हा अंदाज WhatsApp वर पाठवा</span>
               <span>↗</span>
             </a>
-            <button id="copyEstimateBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
+            <button id="copyEstimateBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-zinc-700 hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
               <span data-i18n="estCopyBtn">अंदाज कॉपी करा</span>
             </button>
           </div>
         </div>
 
-        <p class="text-xs text-zinc-500 dark:text-zinc-400" data-i18n="estNote">
+        <p class="text-xs text-zinc-400" data-i18n="estNote">
           टीप: हे प्राथमिक नमुना दर आहेत; प्रत्यक्ष कामाच्या स्वरूपानुसार अंतिम दर चर्चेनंतर निश्चित केले जातील.
         </p>
       </div>
     </section>
 
-    <!-- SECTION 4: MY STORY (5 Chapters) -->
+    <!-- SECTION 5: MY STORY (5 Chapters) -->
     <section id="story" class="space-y-4">
       <div class="px-1 space-y-1">
         <span class="text-xs font-bold uppercase tracking-wider accent-text" data-i18n="storyEyebrow">माझा प्रवास</span>
@@ -721,14 +846,14 @@
 
       <!-- Journey Route Strip -->
       <div class="bento-tile py-3 overflow-hidden">
-        <div id="storyMarquee" class="marquee-track text-xs sm:text-sm font-bold text-zinc-600 dark:text-zinc-300"></div>
+        <div id="storyMarquee" class="marquee-track text-xs sm:text-sm font-bold text-zinc-300"></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
         <div class="bento-tile md:col-span-4 p-6 space-y-2.5">
           <span class="font-mono-keep inline-block text-xs font-bold px-2.5 py-1 rounded-full bento-subtile">01</span>
           <h3 class="text-xl font-bold" data-i18n="ch1Title">पिंपळगाव निपाणी — माझी ओळख</h3>
-          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="ch1Text">
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="ch1Text">
             माझा प्रवास अहिल्यानगर जिल्ह्यातील अकोले तालुक्यातील पिंपळगाव निपाणी या माझ्या गावातून सुरू झाला. गावातील दैनंदिन जीवन आणि स्थानिक गरजा जवळून पाहिल्यामुळेच तंत्रज्ञान गावापर्यंत पोहोचले पाहिजे, ही जाणीव झाली.
           </p>
         </div>
@@ -736,7 +861,7 @@
         <div class="bento-tile md:col-span-4 p-6 space-y-2.5">
           <span class="font-mono-keep inline-block text-xs font-bold px-2.5 py-1 rounded-full bento-subtile">02</span>
           <h3 class="text-xl font-bold" data-i18n="ch2Title">शिकण्याची ओढ आणि पहिले वेब अ‍ॅप्स</h3>
-          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="ch2Text">
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="ch2Text">
             स्वतः प्रयोग करत HTML, CSS आणि JavaScript शिकायला सुरुवात केली. दैनंदिन वापरासाठी Personal Expense Tracker आणि लहान ऑफलाईन मिनी-अ‍ॅप्स तयार करत मोबाईल-फर्स्ट डिझाइनचे धडे घेतले.
           </p>
         </div>
@@ -744,7 +869,7 @@
         <div class="bento-tile md:col-span-4 p-6 space-y-2.5">
           <span class="font-mono-keep inline-block text-xs font-bold px-2.5 py-1 rounded-full bento-subtile">03</span>
           <h3 class="text-xl font-bold" data-i18n="ch3Title">गावाचे डिजिटल पाऊल — gpnipani.online</h3>
-          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="ch3Text">
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="ch3Text">
             "आपल्या गावाची स्वतःची आधुनिक ग्रामपंचायत वेबसाईट का नसावी?" या विचारातून gpnipani.online चा जन्म झाला. नागरिकांना योजना, नमुना अर्ज व सूचना एका क्लिकवर मिळाव्यात आणि ग्रामपंचायतीचे कामकाज सोपे व्हावे, यासाठी हे पोर्टल घडवले.
           </p>
         </div>
@@ -752,7 +877,7 @@
         <div class="bento-tile md:col-span-5 p-6 space-y-2.5">
           <span class="font-mono-keep inline-block text-xs font-bold px-2.5 py-1 rounded-full bento-subtile">04</span>
           <h3 class="text-xl font-bold" data-i18n="ch4Title">संस्कृती आणि तंत्रज्ञानाचा संगम</h3>
-          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="ch4Text">
+          <p class="text-sm sm:text-base text-zinc-400 leading-relaxed" data-i18n="ch4Text">
             स्थानिक संस्कृती आणि भक्ती यांना आधुनिक रूप देण्यासाठी दर्शन सेतू (darshansetu.live) आणि I Love Pimpalgaon Nipani हे उपक्रम सुरू केले. लाईव्ह दर्शन आणि पंचांग मोबाईलवर उपलब्ध करून देणे अत्यंत समाधानाचे ठरले.
           </p>
         </div>
@@ -775,13 +900,29 @@
       </div>
     </section>
 
-    <!-- SECTION 5: CONTACT BENTO TILE -->
+
+    <!-- SECTION 5: BLOGS / ARTICLES SECTION -->
+    <section id="blogs" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 px-1">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider accent-text" data-i18n="blogEyebrow">लेख आणि अनुभव</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-0.5" data-i18n="blogHeading">ब्लॉग्स</h2>
+        </div>
+        <p class="text-sm text-zinc-400" data-i18n="blogSub">डिजिटल ग्रामपंचायत, वेब अ‍ॅप्स आणि तंत्रज्ञानावरील उपयुक्त लेख</p>
+      </div>
+
+      <div id="blogsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Populated dynamically by JS for bilingual sync -->
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT BENTO TILE -->
     <section id="contact" class="bento-tile p-7 sm:p-10 text-center space-y-5">
       <span class="inline-block px-3.5 py-1 rounded-full coral-pill text-xs font-bold" data-i18n="contactEyebrow">संपर्क साधा</span>
       <h2 class="text-2xl sm:text-4xl font-bold max-w-2xl mx-auto leading-snug" data-i18n="contactHeading">
         तुमच्या गावासाठी, संस्थेसाठी किंवा व्यवसायासाठी वेबसाईट बनवायची आहे का?
       </h2>
-      <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto" data-i18n="contactSub">
+      <p class="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto" data-i18n="contactSub">
         थेट WhatsApp वर मेसेज करा किंवा फोन करा — २४ तासांत प्रतिसाद.
       </p>
 
@@ -792,24 +933,24 @@
         <a href="tel:+919975571585" class="btn-blue inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition">
           <span data-i18n="contactCallBtn">थेट कॉल करा</span>
         </a>
-        <button id="copyPhoneBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
+        <button id="copyPhoneBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-zinc-700 hover:bg-zinc-800 text-sm font-bold transition cursor-pointer">
           <span data-i18n="contactCopyBtn">नंबर कॉपी करा</span>
         </button>
       </div>
 
       <!-- Social Media Handles -->
-      <div class="pt-4 border-t border-zinc-200/70 dark:border-zinc-800/80 flex flex-wrap items-center justify-center gap-2.5">
-        <a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bento-subtile text-xs sm:text-sm font-bold hover:border-[#e8453c] transition">
+      <div class="pt-4 border-t border-zinc-800/80 flex flex-wrap items-center justify-center gap-2.5">
+        <a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bento-subtile text-xs sm:text-sm font-bold hover-accent-border transition">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
           <span>Instagram</span>
           <span class="font-mono-keep text-[11px] opacity-70">@anil_tormal</span>
         </a>
-        <a href="https://www.facebook.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bento-subtile text-xs sm:text-sm font-bold hover:border-[#e8453c] transition">
+        <a href="https://www.facebook.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bento-subtile text-xs sm:text-sm font-bold hover-accent-border transition">
           <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.5V21h3.3z"/></svg>
           <span>Facebook</span>
           <span class="font-mono-keep text-[11px] opacity-70">@anilbtormal</span>
         </a>
-        <a href="https://x.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bento-subtile text-xs sm:text-sm font-bold hover:border-[#e8453c] transition">
+        <a href="https://x.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bento-subtile text-xs sm:text-sm font-bold hover-accent-border transition">
           <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           <span>X</span>
           <span class="font-mono-keep text-[11px] opacity-70">@anilbtormal</span>
@@ -817,17 +958,118 @@
       </div>
     </section>
 
-    <footer class="text-center text-xs sm:text-sm text-zinc-500 dark:text-zinc-500 pb-6 pt-2">
+    <footer class="text-center text-xs sm:text-sm text-zinc-500 pb-6 pt-2">
       <p data-i18n="footerText">© 2026 अनिल भाऊराव तोरमल • पिंपळगाव निपाणी, ता. अकोले, जि. अहिल्यानगर, महाराष्ट्र</p>
     </footer>
   </main>
 
+  <!-- Blog Reader Modal -->
+  <div id="blogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#141418] border border-[#2a2a34] p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div class="space-y-1.5">
+          <span id="modalBlogMeta" class="font-mono-keep inline-block px-3 py-1 rounded-full coral-pill text-[11px] font-semibold"></span>
+          <h3 id="modalBlogTitle" class="text-2xl sm:text-3xl font-bold text-white leading-snug"></h3>
+        </div>
+        <button id="closeBlogModal" type="button" class="w-9 h-9 rounded-xl border border-zinc-700 bg-[#1b1b21] hover:bg-zinc-800 flex items-center justify-center shrink-0 cursor-pointer" aria-label="Close article">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modalBlogBody" class="text-sm sm:text-base text-zinc-300 leading-relaxed space-y-3 pt-2 border-t border-zinc-800"></div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#e8453c] text-white text-xs sm:text-sm font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full accent-bg text-white text-xs sm:text-sm font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+
+  <!-- PWA Install Floating Button (auto-visible when installable) -->
+  <button id="pwaInstallBtn" type="button" class="btn-coral hidden fixed bottom-5 right-5 z-40 items-center gap-2 rounded-full text-white text-xs sm:text-sm font-semibold px-4 py-2.5 border border-white/20 transition-all cursor-pointer">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+    <span data-i18n="installApp">अ‍ॅप इन्स्टॉल करा</span>
+  </button>
 
   <script>
     const PHONE_RAW = '919975571585';
     const PHONE_DISPLAY = '+91 99755 71585';
+
+    const blogPosts = [
+      {
+        id: 'digital-gp',
+        tag: { mr: 'डिजिटल ग्रामपंचायत', en: 'Civic-Tech' },
+        date: { mr: 'डिसेंबर २०२६ • ३ मिनिटे वाचन', en: 'Dec 2026 • 3 min read' },
+        title: {
+          mr: 'प्रत्येक गावाचे स्वतःचे डिजिटल ग्रामपंचायत वेब पोर्टल का असावे?',
+          en: 'Why Every Village Needs Its Own Digital Gram Panchayat Portal'
+        },
+        excerpt: {
+          mr: 'शासकीय योजना, नमुना अर्ज आणि गावच्या सूचना घरबसल्या मोबाईलवर मिळाल्यास नागरिक व ग्रामपंचायत प्रशासन दोघांचाही वेळ कसा वाचतो.',
+          en: 'How bringing schemes, sample forms, and village notices straight to smartphones saves time for both citizens and officials.'
+        },
+        body: {
+          mr: [
+            'आज जवळपास प्रत्येक घरात स्मार्टफोन आहे, पण अनेकदा लहान दाखल्याच्या अर्जासाठी किंवा एखाद्या शासकीय योजनेची माहिती घेण्यासाठी नागरिकांना ग्रामपंचायत कार्यालयात वारंवार फेऱ्या माराव्या लागतात.',
+            'डिजिटल ग्रामपंचायत वेब पोर्टलमुळे सर्व योजनांची माहिती, नमुना अर्ज, ताज्या सूचना, पदाधिकारी आणि समित्यांचे संपर्क क्रमांक एका क्लिकवर २४ तास उपलब्ध होतात.',
+            'प्रशासनासाठीदेखील अ‍ॅडमिन डॅशबोर्ड, तारीखनिहाय PDF/JPG/CSV रिपोर्ट्स आणि मराठी डिजिटल बॅनर स्टुडिओमुळे रोजचे कामकाज अधिक पारदर्शक व वेगवान होते.'
+          ],
+          en: [
+            'Almost every household now has a smartphone, yet villagers still make repeated trips to the Gram Panchayat office just to check a scheme or collect a sample application form.',
+            'A dedicated digital web portal keeps government schemes, downloadable forms, public notices, and committee contacts accessible 24/7 right on mobile.',
+            'For Gramsevaks and operators, an admin dashboard, date-range PDF/JPG/CSV reports, and a Marathi Digital Banner Studio make everyday governance faster and more transparent.'
+          ]
+        }
+      },
+      {
+        id: 'pwa-mobile',
+        tag: { mr: 'वेब अ‍ॅप्स • PWA', en: 'Web Apps · PWA' },
+        date: { mr: 'नोव्हेंबर २०२६ • २ मिनिटे वाचन', en: 'Nov 2026 • 2 min read' },
+        title: {
+          mr: 'मोबाईल-फर्स्ट PWA वेब अ‍ॅप्स ग्रामीण भागासाठी सर्वोत्तम का ठरतात?',
+          en: 'Why Mobile-First PWAs Work Best for Rural & Hyperlocal Users'
+        },
+        excerpt: {
+          mr: 'प्ले स्टोअरवरून मोठे अ‍ॅप डाउनलोड न करता थेट ब्राउझरमधून अ‍ॅपसारखा वेगवान अनुभव देणारे PWA तंत्रज्ञान कसे काम करते.',
+          en: 'Delivering an installable, app-like experience straight from the browser without heavy Play Store downloads.'
+        },
+        body: {
+          mr: [
+            'ग्रामीण भागात अनेकदा फोनची स्टोरेज कमी असते किंवा नेटवर्क मंद असते. अशा वेळी ५०-१०० MB चे अ‍ॅप डाउनलोड करणे वापरकर्त्यांना कठीण जाते.',
+            'Progressive Web App (PWA) थेट लिंकवरून काही सेकंदांत उघडते, मोबाईलच्या होमस्क्रीनवर अ‍ॅपसारखे सेव्ह होते आणि कमी इंटरनेटवरही स्मूद चालते.',
+            'gpnipani.online, darshansetu.live आणि Personal Expense Tracker हे तिन्ही प्रोजेक्ट्स याच मोबाईल-फर्स्ट विचारातून घडवले आहेत.'
+          ],
+          en: [
+            'In rural areas, low phone storage and variable network speeds often stop users from downloading bulky 50–100 MB native apps.',
+            'A Progressive Web App (PWA) opens instantly from a link, installs directly to the home screen, and stays fast even on slower connections.',
+            'Projects like gpnipani.online, darshansetu.live, and Personal Expense Tracker are built around this lightweight mobile-first principle.'
+          ]
+        }
+      },
+      {
+        id: 'village-builder',
+        tag: { mr: 'अनुभव • प्रवास', en: 'Builder Notes' },
+        date: { mr: 'ऑक्टोबर २०२६ • ३ मिनिटे वाचन', en: 'Oct 2026 • 3 min read' },
+        title: {
+          mr: 'गावातून वेब डेव्हलपमेंट सुरू करताना मला मिळालेले ३ महत्त्वाचे धडे',
+          en: '3 Practical Lessons from Building Real Web Portals from My Village'
+        },
+        excerpt: {
+          mr: 'स्थानिक गरज ओळखणे, सोपे डिझाइन ठेवणे आणि मराठी भाषेत तंत्रज्ञान उपलब्ध करून देणे यातून खरे प्रोडक्ट कसे घडते.',
+          en: 'Identifying local needs, keeping interfaces simple, and building Marathi-first tools that people actually use.'
+        },
+        body: {
+          mr: [
+            '१. मोठी कल्पना नाही तर खरी गरज निवडा: गावातील लोकांना नेमकी कोणती माहिती शोधताना अडचण येते, हे पाहूनच पहिल्या प्रोजेक्टची दिशा ठरली.',
+            '२. साधेपणा हीच खरी ताकद: अ‍ॅप कितीही प्रगत असले तरी सामान्य माणसाला ते सहज वापरता आले पाहिजे, म्हणूनच मराठी भाषा आणि स्वच्छ मांडणीवर भर दिला.',
+            '३. सतत सुधारणा करा: युजर्सच्या अभिप्रायानुसार प्रत्येक आवृत्तीत छोटे छोटे बदल करत गेल्यास पोर्टल अधिक विश्वासार्ह बनते.'
+          ],
+          en: [
+            '1. Solve a real local problem: Observing what villagers genuinely struggle to access online shaped every feature I built.',
+            '2. Simplicity wins: Even powerful tools should feel effortless for first-time smartphone users, which is why Marathi-first labels and clean layouts matter.',
+            '3. Iterate with real feedback: Listening to citizens and officials and refining each release steadily builds lasting trust.'
+          ]
+        }
+      }
+    ];
 
     const i18n = {
       mr: {
@@ -836,11 +1078,18 @@
         navHome: 'होम',
         navAbout: 'माझ्याबद्दल',
         navProjects: 'प्रोजेक्ट्स',
+        navBlogs: 'ब्लॉग्स',
         navEstimator: 'खर्च अंदाजक',
         navStory: 'माझा प्रवास',
         navContact: 'संपर्क',
         headerCta: 'खर्च अंदाज',
         drawerElsewhere: 'इतरत्र • ELSEWHERE',
+        drawerThemes: 'थीम निवडा • THEME',
+        themeCrimson: 'क्रिमसन (डिफॉल्ट)',
+        themeSapphire: 'मिडनाईट सफायर',
+        themeEmerald: 'एमराल्ड डार्क',
+        themeAmber: 'अँबर गोल्ड',
+        installApp: 'अ‍ॅप इन्स्टॉल करा',
         statusBadge: 'नवीन प्रोजेक्ट्ससाठी उपलब्ध',
         heroGreeting: 'नमस्कार, मी',
         heroTitle: 'अनिल भाऊराव तोरमल',
@@ -855,8 +1104,6 @@
         locLabel: 'कार्यक्षेत्र',
         locTitle: 'पिंपळगाव निपाणी, अकोले',
         locSub: 'जि. अहिल्यानगर, महाराष्ट्र',
-        themeSwitchLight: 'लाईट मोड',
-        themeSwitchDark: 'डार्क मोड',
         quickEstBtn: 'खर्च अंदाजपत्रक उघडा',
         aboutLabel: 'माझ्याबद्दल',
         aboutHeading: 'ग्रामीण गरजांसाठी आधुनिक डिजिटल तंत्रज्ञान',
@@ -887,6 +1134,10 @@
         p4Title: 'I Love Pimpalgaon Nipani — "माझं गाव, माझा अभिमान"',
         p4Desc: 'पिंपळगाव निपाणीची संस्कृती, संतूआई देवी मंदिर परंपरा, निसर्ग आणि गावच्या गोष्टी आधुनिक डिजिटल पोस्ट्स व ग्राफिक्सच्या माध्यमातून जगासमोर आणणारे स्थानिक इंस्टाग्राम पेज.',
         p4Badge: 'गावाची डिजिटल ओळख',
+        blogEyebrow: 'लेख आणि अनुभव',
+        blogHeading: 'ब्लॉग्स',
+        blogSub: 'डिजिटल ग्रामपंचायत, वेब अ‍ॅप्स आणि तंत्रज्ञानावरील उपयुक्त लेख',
+        blogReadMore: 'पूर्ण लेख वाचा',
         estEyebrow: 'इंटरअ‍ॅक्टिव्ह कॅल्क्युलेटर',
         estHeading: 'प्रोजेक्ट खर्च अंदाजपत्रक',
         estSub: 'तुमच्या गरजेनुसार सुविधा निवडा आणि अंदाज थेट WhatsApp वर पाठवा',
@@ -944,11 +1195,18 @@
         navHome: 'Home',
         navAbout: 'Who am I',
         navProjects: 'Works',
+        navBlogs: 'Blogs',
         navEstimator: 'Estimator',
         navStory: 'Story',
         navContact: 'Contact',
         headerCta: 'Get Quote',
         drawerElsewhere: 'ELSEWHERE',
+        drawerThemes: 'SELECT THEME',
+        themeCrimson: 'Crimson (Default)',
+        themeSapphire: 'Midnight Sapphire',
+        themeEmerald: 'Emerald Dark',
+        themeAmber: 'Amber Gold',
+        installApp: 'Install App',
         statusBadge: 'Available for work',
         heroGreeting: "Hello, I'm",
         heroTitle: 'Anil Bhaurao Tormal',
@@ -963,8 +1221,6 @@
         locLabel: 'Based in',
         locTitle: 'Pimpalgaon Nipani, Akole',
         locSub: 'Ahilyanagar, Maharashtra',
-        themeSwitchLight: 'Light mode',
-        themeSwitchDark: 'Dark mode',
         quickEstBtn: 'Open Cost Estimator',
         aboutLabel: 'Who am I',
         aboutHeading: 'Practical Digital Technology for Local Communities',
@@ -995,6 +1251,10 @@
         p4Title: 'I Love Pimpalgaon Nipani — "My Village, My Pride"',
         p4Desc: 'A Marathi community Instagram page showcasing the heritage, Santuai Devi temple traditions, nature, and stories of Pimpalgaon Nipani through clean visual storytelling.',
         p4Badge: 'Village Digital Identity',
+        blogEyebrow: 'Writing & Insights',
+        blogHeading: 'Blogs',
+        blogSub: 'Notes on digital Gram Panchayats, PWAs, and practical local tech',
+        blogReadMore: 'Read article',
         estEyebrow: 'Interactive Calculator',
         estHeading: 'Project Cost Estimator',
         estSub: 'Pick your features and send the estimate directly to WhatsApp',
@@ -1106,7 +1366,50 @@
       document.getElementById('scrollProgressBar').style.width = `${pct.toFixed(2)}%`;
     }
 
+    // Bulletproof Mobile + Desktop Background Scroll Lock
+    let scrollLockCount = 0;
+    let lockedScrollY = 0;
+
+    function lockPageScroll() {
+      if (scrollLockCount === 0) {
+        lockedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        document.documentElement.classList.remove('scroll-smooth');
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${lockedScrollY}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+      }
+      scrollLockCount += 1;
+    }
+
+    function unlockPageScroll(skipRestoreScroll = false) {
+      if (scrollLockCount <= 0) return;
+      scrollLockCount -= 1;
+      if (scrollLockCount === 0) {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        if (!skipRestoreScroll) {
+          window.scrollTo(0, lockedScrollY);
+        }
+        requestAnimationFrame(() => {
+          document.documentElement.classList.add('scroll-smooth');
+        });
+      }
+    }
+
+    let isDrawerOpen = false;
     function openDrawer() {
+      if (isDrawerOpen) return;
+      isDrawerOpen = true;
+      lockPageScroll();
       const backdrop = document.getElementById('drawerBackdrop');
       const drawer = document.getElementById('sideDrawer');
       backdrop.classList.remove('hidden');
@@ -1117,13 +1420,90 @@
       });
     }
 
-    function closeDrawer() {
+    function closeDrawer(skipRestoreScroll = false) {
+      if (!isDrawerOpen) return;
+      isDrawerOpen = false;
       const backdrop = document.getElementById('drawerBackdrop');
       const drawer = document.getElementById('sideDrawer');
       backdrop.classList.remove('opacity-100');
       backdrop.classList.add('opacity-0');
       drawer.classList.add('translate-x-full');
-      setTimeout(() => backdrop.classList.add('hidden'), 220);
+      unlockPageScroll(skipRestoreScroll);
+      setTimeout(() => {
+        if (!isDrawerOpen) backdrop.classList.add('hidden');
+      }, 220);
+    }
+
+    let isBlogModalOpen = false;
+    function openBlogModal(postId) {
+      const post = blogPosts.find(p => p.id === postId);
+      if (!post) return;
+      document.getElementById('modalBlogMeta').textContent = `${post.tag[currentLang]} • ${post.date[currentLang]}`;
+      document.getElementById('modalBlogTitle').textContent = post.title[currentLang];
+      const bodyEl = document.getElementById('modalBlogBody');
+      bodyEl.innerHTML = post.body[currentLang].map(p => `<p>${p}</p>`).join('');
+      const modal = document.getElementById('blogModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (!isBlogModalOpen) {
+        isBlogModalOpen = true;
+        lockPageScroll();
+      }
+    }
+
+    function closeBlogModal() {
+      if (!isBlogModalOpen) return;
+      isBlogModalOpen = false;
+      const modal = document.getElementById('blogModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      unlockPageScroll();
+    }
+
+    // 4-Theme Manager (Default: crimson)
+    const THEME_META_COLORS = {
+      crimson: '#0b0b0e',
+      sapphire: '#090b12',
+      emerald: '#080d0b',
+      amber: '#0d0b08'
+    };
+
+    function applyTheme(themeKey) {
+      const valid = THEME_META_COLORS[themeKey] ? themeKey : 'crimson';
+      document.documentElement.setAttribute('data-theme', valid);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', THEME_META_COLORS[valid]);
+      document.querySelectorAll('[data-theme-pick]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.themePick === valid);
+      });
+      try { localStorage.setItem('at_portfolio_theme', valid); } catch (e) {}
+    }
+
+    function renderBlogs() {
+      const grid = document.getElementById('blogsGrid');
+      const readLabel = i18n[currentLang].blogReadMore;
+      grid.innerHTML = blogPosts.map(post => `
+        <article class="bento-tile p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono-keep px-2.5 py-1 rounded-full coral-pill text-[11px] font-semibold">${post.tag[currentLang]}</span>
+            </div>
+            <p class="font-mono-keep text-[11px] text-zinc-500">${post.date[currentLang]}</p>
+            <h3 class="text-lg sm:text-xl font-bold text-white leading-snug">${post.title[currentLang]}</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">${post.excerpt[currentLang]}</p>
+          </div>
+          <div>
+            <button type="button" data-blog-id="${post.id}" class="read-blog-btn inline-flex items-center gap-1.5 text-sm font-bold accent-text hover:underline cursor-pointer">
+              <span>${readLabel}</span>
+              <span>→</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.read-blog-btn').forEach(btn => {
+        btn.addEventListener('click', () => openBlogModal(btn.dataset.blogId));
+      });
     }
 
     function updateClock() {
@@ -1230,14 +1610,6 @@
       document.getElementById('sendEstimateWa').href = `https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(est.text)}`;
     }
 
-    function updateThemeSwitchText() {
-      const isDark = document.documentElement.classList.contains('dark');
-      const dict = i18n[currentLang];
-      const txt = isDark ? dict.themeSwitchLight : dict.themeSwitchDark;
-      document.getElementById('cardThemeSwitch').textContent = txt;
-      document.getElementById('drawerThemeBtn').textContent = txt;
-    }
-
     function applyLanguage(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
@@ -1266,52 +1638,99 @@
       document.getElementById('footerWhatsappBtn').href = waUrl;
       document.getElementById('drawerWhatsappBtn').href = waUrl;
 
-      updateThemeSwitchText();
+      renderBlogs();
       try { localStorage.setItem('at_portfolio_lang', lang); } catch (e) {}
       updateEstimator();
-    }
-
-    function applyTheme(isDark) {
-      document.documentElement.classList.toggle('dark', isDark);
-      document.getElementById('iconSun').classList.toggle('hidden', !isDark);
-      document.getElementById('iconMoon').classList.toggle('hidden', isDark);
-      updateThemeSwitchText();
-      try { localStorage.setItem('at_portfolio_theme', isDark ? 'dark' : 'light'); } catch (e) {}
     }
 
     function selectProjectType(typeKey) {
       currentType = typeKey;
       document.querySelectorAll('.est-type-btn').forEach(btn => {
         const active = btn.dataset.type === typeKey;
-        btn.classList.toggle('border-2', active);
-        btn.classList.toggle('border-[#e8453c]', active);
-        btn.classList.toggle('bg-[#e8453c]', active);
-        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('est-selected', active);
         btn.classList.toggle('border', !active);
-        btn.classList.toggle('border-zinc-200', !active);
-        btn.classList.toggle('dark:border-zinc-700', !active);
+        btn.classList.toggle('border-zinc-700', !active);
       });
       updateEstimator();
     }
 
     // Event Listeners
     const toggleLanguage = () => applyLanguage(currentLang === 'mr' ? 'en' : 'mr');
-    const toggleTheme = () => applyTheme(!document.documentElement.classList.contains('dark'));
-
     document.getElementById('langToggle').addEventListener('click', toggleLanguage);
     document.getElementById('drawerLangBtn').addEventListener('click', toggleLanguage);
-    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
-    document.getElementById('cardThemeSwitch').addEventListener('click', toggleTheme);
-    document.getElementById('drawerThemeBtn').addEventListener('click', toggleTheme);
 
     document.getElementById('mobileMenuBtn').addEventListener('click', openDrawer);
     document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
     document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
     document.querySelectorAll('.drawer-link').forEach(link => {
-      link.addEventListener('click', closeDrawer);
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const targetEl = document.querySelector(href);
+          closeDrawer(false);
+          if (targetEl) {
+            setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: 'smooth' });
+            }, 60);
+          }
+        } else {
+          closeDrawer(false);
+        }
+      });
     });
+
+    document.querySelectorAll('[data-theme-pick]').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.themePick));
+    });
+
+    // Content & Media Protection (Disable Right-Click, Copy, Long-Press, Drag, DevTools Shortcuts)
+    document.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+    });
+
+    ['copy', 'cut', 'dragstart'].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        const tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        e.preventDefault();
+      });
+    });
+
+    document.addEventListener('selectstart', (e) => {
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      e.preventDefault();
+    });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeDrawer();
+      const key = (e.key || '').toUpperCase();
+      const ctrlOrMeta = e.ctrlKey || e.metaKey;
+      const tag = e.target && e.target.tagName;
+      const inInput = tag === 'INPUT' || tag === 'TEXTAREA';
+
+      if (
+        key === 'F12' ||
+        (ctrlOrMeta && e.shiftKey && (key === 'I' || key === 'J' || key === 'C')) ||
+        (ctrlOrMeta && e.altKey && (key === 'I' || key === 'J' || key === 'C')) ||
+        (ctrlOrMeta && (key === 'U' || key === 'S' || key === 'P')) ||
+        (ctrlOrMeta && key === 'C' && !inInput)
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    });
+
+    document.getElementById('closeBlogModal').addEventListener('click', closeBlogModal);
+    document.getElementById('blogModal').addEventListener('click', (e) => {
+      if (e.target.id === 'blogModal') closeBlogModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+        closeBlogModal();
+      }
     });
 
     document.querySelectorAll('.est-type-btn').forEach(btn => {
@@ -1323,14 +1742,12 @@
         const isPressed = btn.getAttribute('aria-pressed') === 'true';
         const next = !isPressed;
         btn.setAttribute('aria-pressed', String(next));
-        btn.classList.toggle('border-[#e8453c]', next);
-        btn.classList.toggle('bg-[#e8453c]', next);
+        btn.classList.toggle('accent-border', next);
+        btn.classList.toggle('accent-bg', next);
         btn.classList.toggle('text-white', next);
-        btn.classList.toggle('border-zinc-300', !next);
-        btn.classList.toggle('dark:border-zinc-700', !next);
+        btn.classList.toggle('border-zinc-700', !next);
         btn.classList.toggle('bg-transparent', !next);
-        btn.classList.toggle('text-zinc-700', !next);
-        btn.classList.toggle('dark:text-zinc-300', !next);
+        btn.classList.toggle('text-zinc-300', !next);
         updateEstimator();
       });
     });
@@ -1397,15 +1814,56 @@
       });
     });
 
-    // Init
+    // Init (Always Dark Mode)
+
+    // PWA: Service Worker registration & Install App prompt
+    let deferredInstallPrompt = null;
+    const pwaInstallBtn = document.getElementById('pwaInstallBtn');
+
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (pwaInstallBtn) {
+        pwaInstallBtn.classList.remove('hidden');
+        pwaInstallBtn.classList.add('inline-flex');
+      }
+    });
+
+    if (pwaInstallBtn) {
+      pwaInstallBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        try {
+          await deferredInstallPrompt.userChoice;
+        } catch (err) {}
+        deferredInstallPrompt = null;
+        pwaInstallBtn.classList.add('hidden');
+        pwaInstallBtn.classList.remove('inline-flex');
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      if (pwaInstallBtn) {
+        pwaInstallBtn.classList.add('hidden');
+        pwaInstallBtn.classList.remove('inline-flex');
+      }
+    });
+
     (function init() {
       let savedLang = 'mr';
-      let savedTheme = 'dark';
+      let savedTheme = 'crimson';
       try {
         savedLang = localStorage.getItem('at_portfolio_lang') || 'mr';
-        savedTheme = localStorage.getItem('at_portfolio_theme') || 'dark';
+        savedTheme = localStorage.getItem('at_portfolio_theme') || 'crimson';
       } catch (e) {}
-      applyTheme(savedTheme === 'dark');
+      applyTheme(savedTheme);
       applyLanguage(savedLang === 'en' ? 'en' : 'mr');
       updateClock();
       updateScrollProgress();
@@ -1434,5 +1892,7 @@
       }
     })();
   </script>
+
+
 </body>
 </html>

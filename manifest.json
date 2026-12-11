@@ -1,0 +1,31 @@
+{
+  "name": "अनिल भाऊराव तोरमल — पोर्टफोलिओ | Anil Tormal",
+  "short_name": "Anil Tormal",
+  "description": "अनिल भाऊराव तोरमल यांचे वैयक्तिक द्विभाषिक पोर्टफोलिओ — ग्रामपंचायत वेबपोर्टल, दर्शन सेतू, वेब अ‍ॅप्स व ब्लॉग्स.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0b0e",
+  "theme_color": "#0b0b0e",
+  "lang": "mr",
+  "categories": [
+    "portfolio",
+    "technology",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
