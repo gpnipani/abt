@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="mr" data-theme="crimson" class="dark scroll-smooth">
+<html lang="mr" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Anil Tormal" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/jpeg" href="./profile.jpg" />
+  <link rel="apple-touch-icon" href="./profile.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -32,8 +32,7 @@
     };
   </script>
   <style>
-    :root,
-    html[data-theme="crimson"] {
+    :root {
       color-scheme: dark;
       --canvas-bg: #0b0b0e;
       --card-bg: #141418;
@@ -56,75 +55,6 @@
       --progress-start: #dc3a32;
       --progress-end: #ff6b57;
     }
-    html[data-theme="sapphire"] {
-      color-scheme: dark;
-      --canvas-bg: #090b12;
-      --card-bg: #111522;
-      --card-subtle: #171c2d;
-      --card-border: #232a3f;
-      --card-border-hover: #2d4473;
-      --glow-top: rgba(37, 99, 235, 0.24);
-      --glow-bottom: rgba(29, 78, 216, 0.16);
-      --accent-coral: #3b82f6;
-      --accent-coral-hover: #60a5fa;
-      --accent-coral-rgb: 59, 130, 246;
-      --accent-pill-text: #93c5fd;
-      --accent-blue: #06b6d4;
-      --accent-blue-hover: #22d3ee;
-      --accent-blue-rgb: 6, 182, 212;
-      --highlight-g1: #0e1e42;
-      --highlight-g2: #0a1024;
-      --highlight-border: #1e3a7a;
-      --highlight-border-hover: #3b63b8;
-      --progress-start: #2563eb;
-      --progress-end: #38bdf8;
-    }
-    html[data-theme="emerald"] {
-      color-scheme: dark;
-      --canvas-bg: #080d0b;
-      --card-bg: #101916;
-      --card-subtle: #16221e;
-      --card-border: #21322c;
-      --card-border-hover: #245746;
-      --glow-top: rgba(16, 185, 129, 0.20);
-      --glow-bottom: rgba(5, 150, 105, 0.15);
-      --accent-coral: #10b981;
-      --accent-coral-hover: #34d399;
-      --accent-coral-rgb: 16, 185, 129;
-      --accent-pill-text: #6ee7b7;
-      --accent-blue: #0ea5e9;
-      --accent-blue-hover: #38bdf8;
-      --accent-blue-rgb: 14, 165, 233;
-      --highlight-g1: #0b2e22;
-      --highlight-g2: #081913;
-      --highlight-border: #165942;
-      --highlight-border-hover: #1f8a65;
-      --progress-start: #059669;
-      --progress-end: #34d399;
-    }
-    html[data-theme="amber"] {
-      color-scheme: dark;
-      --canvas-bg: #0d0b08;
-      --card-bg: #171410;
-      --card-subtle: #201c16;
-      --card-border: #2e281f;
-      --card-border-hover: #5e4724;
-      --glow-top: rgba(217, 119, 6, 0.22);
-      --glow-bottom: rgba(180, 83, 9, 0.16);
-      --accent-coral: #f59e0b;
-      --accent-coral-hover: #fbbf24;
-      --accent-coral-rgb: 245, 158, 11;
-      --accent-pill-text: #fcd34d;
-      --accent-blue: #f97316;
-      --accent-blue-hover: #fb923c;
-      --accent-blue-rgb: 249, 115, 22;
-      --highlight-g1: #36220a;
-      --highlight-g2: #1c1207;
-      --highlight-border: #6b4514;
-      --highlight-border-hover: #a66c1d;
-      --progress-start: #d97706;
-      --progress-end: #fbbf24;
-    }
 
     body {
       background-color: var(--canvas-bg);
@@ -133,7 +63,6 @@
         radial-gradient(ellipse 55% 32% at 50% 100%, var(--glow-bottom), transparent 70%);
       background-attachment: fixed;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      transition: background-color 0.25s ease;
       /* Content protection: disable text selection & mobile callout */
       -webkit-user-select: none;
       -moz-user-select: none;
@@ -157,13 +86,15 @@
     }
     html[lang="mr"] h1,
     html[lang="mr"] h2,
-    html[lang="mr"] h3 {
+    html[lang="mr"] h3,
+    html[lang="mr"] h4 {
       font-family: 'Kalam', sans-serif;
       letter-spacing: 0;
     }
     html[lang="en"] h1,
     html[lang="en"] h2,
-    html[lang="en"] h3 {
+    html[lang="en"] h3,
+    html[lang="en"] h4 {
       font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
     }
     .font-mono-keep {
@@ -186,7 +117,7 @@
       background-color: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 28px;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .bento-tile:hover {
       transform: translateY(-2px);
@@ -249,15 +180,6 @@
       color: #ffffff !important;
       box-shadow: 0 6px 20px -6px rgba(var(--accent-coral-rgb), 0.5);
     }
-    .theme-chip {
-      border: 1px solid var(--card-border);
-      background-color: var(--card-subtle);
-      transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-    }
-    .theme-chip.is-active {
-      border-color: var(--accent-coral);
-      box-shadow: 0 0 0 1px rgba(var(--accent-coral-rgb), 0.55);
-    }
     .corner-arrow {
       width: 38px;
       height: 38px;
@@ -271,7 +193,7 @@
     .bento-tile:hover .corner-arrow {
       transform: translate(2px, -2px);
     }
-    /* Dhruv Rathee Style Portrait Viewfinder Ring & Glow */
+    /* Portrait Viewfinder Ring & Glow */
     .portrait-orbit {
       position: relative;
       display: flex;
@@ -427,28 +349,6 @@
         <a href="#contact" class="drawer-link block py-2.5 text-base font-semibold text-zinc-200 hover-accent-text transition" data-i18n="navContact">संपर्क</a>
       </nav>
 
-      <!-- Dark Theme Switcher (4 Themes: Default + 3; will move to Admin later) -->
-      <div class="px-5 py-4 space-y-2.5 border-b border-[#22222a]">
-        <div class="font-mono-keep text-[11px] font-semibold uppercase tracking-widest text-zinc-500" data-i18n="drawerThemes">थीम निवडा • THEME</div>
-        <div class="grid grid-cols-2 gap-2" role="group" aria-label="Theme Selector">
-          <button type="button" data-theme-pick="crimson" class="theme-chip is-active flex items-center gap-2 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-zinc-200 cursor-pointer">
-            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20" style="background: linear-gradient(135deg, #e8453c, #5c131b);"></span>
-            <span class="truncate" data-i18n="themeCrimson">क्रिमसन (डिफॉल्ट)</span>
-          </button>
-          <button type="button" data-theme-pick="sapphire" class="theme-chip flex items-center gap-2 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-zinc-200 cursor-pointer">
-            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20" style="background: linear-gradient(135deg, #3b82f6, #0e1e42);"></span>
-            <span class="truncate" data-i18n="themeSapphire">मिडनाईट सफायर</span>
-          </button>
-          <button type="button" data-theme-pick="emerald" class="theme-chip flex items-center gap-2 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-zinc-200 cursor-pointer">
-            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20" style="background: linear-gradient(135deg, #10b981, #0b2e22);"></span>
-            <span class="truncate" data-i18n="themeEmerald">एमराल्ड डार्क</span>
-          </button>
-          <button type="button" data-theme-pick="amber" class="theme-chip flex items-center gap-2 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-zinc-200 cursor-pointer">
-            <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-white/20" style="background: linear-gradient(135deg, #f59e0b, #36220a);"></span>
-            <span class="truncate" data-i18n="themeAmber">अँबर गोल्ड</span>
-          </button>
-        </div>
-      </div>
 
       <!-- ELSEWHERE Section -->
       <div class="px-5 py-5 space-y-2.5 border-b border-[#22222a]">
@@ -486,12 +386,12 @@
 
       <!-- Left Hero Intro Card (7 cols) -->
       <div class="bento-tile md:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-bold">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
-            <span data-i18n="statusBadge">नवीन प्रोजेक्ट्ससाठी उपलब्ध</span>
+        <div class="flex flex-nowrap items-center justify-between gap-2 min-w-0">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-[11px] sm:text-xs font-bold min-w-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot shrink-0"></span>
+            <span class="truncate whitespace-nowrap" data-i18n="statusBadge">नवीन प्रोजेक्ट्ससाठी उपलब्ध</span>
           </div>
-          <div class="font-mono-keep text-xs text-zinc-400 px-3 py-1 rounded-full bg-zinc-800/90">
+          <div class="font-mono-keep text-[10.5px] sm:text-xs text-zinc-400 px-2.5 py-1 rounded-full bg-zinc-800/90 shrink-0 whitespace-nowrap">
             <span id="liveDayTime">IST --:--</span>
           </div>
         </div>
@@ -958,10 +858,93 @@
       </div>
     </section>
 
-    <footer class="text-center text-xs sm:text-sm text-zinc-500 pb-6 pt-2">
-      <p data-i18n="footerText">© 2026 अनिल भाऊराव तोरमल • पिंपळगाव निपाणी, ता. अकोले, जि. अहिल्यानगर, महाराष्ट्र</p>
-    </footer>
   </main>
+
+  <!-- Full-Width Editorial Dark Footer (dhruvrathee.com Style) -->
+  <footer class="mt-10 border-t border-[#222229] bg-[#0b0b0e]/95">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 pt-12 pb-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10">
+        <!-- Col 1: Brand, Short Mission & Rounded-Square Social Icons -->
+        <div class="space-y-4">
+          <a href="#home" class="inline-flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full accent-bg text-white font-mono-keep font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-zinc-700/80">
+              <img src="profile.jpg" alt="Anil Tormal" draggable="false" class="profile-img-sync w-full h-full object-cover" />
+              <span class="profile-fallback-sync hidden">AT</span>
+            </span>
+            <span class="text-base font-bold tracking-tight">
+              <span class="text-white" data-i18n="brandFirst">अनिल</span>
+              <span class="text-zinc-400 font-semibold ml-1" data-i18n="brandLast">तोरमल</span>
+            </span>
+          </a>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed" data-i18n="footerBio">
+            गावापासून डिजिटल जगापर्यंत — सोप्या मराठीत, सामान्य लोकांच्या खऱ्या उपयोगाची वेब पोर्टल्स आणि अ‍ॅप्स.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-xl border border-[#2a2a33] bg-[#141418] hover-accent-border text-zinc-400 hover:text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://x.com/anilbtormal" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-9 h-9 rounded-xl border border-[#2a2a33] bg-[#141418] hover-accent-border text-zinc-400 hover:text-white flex items-center justify-center transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/anilbtormal" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-xl border border-[#2a2a33] bg-[#141418] hover-accent-border text-zinc-400 hover:text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.5V21h3.3z"/></svg>
+            </a>
+            <a href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-xl border border-[#2a2a33] bg-[#141418] hover-accent-border text-zinc-400 hover:text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 11.5a8.5 8.5 0 01-12.6 7.4L4 20l1.2-3.2A8.5 8.5 0 1120 11.5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: EXPLORE -->
+        <div class="space-y-3.5">
+          <h3 class="font-mono-keep text-[11px] font-semibold uppercase tracking-widest text-zinc-500" data-i18n="footerExplore">विभाग • EXPLORE</h3>
+          <ul class="space-y-2.5 text-sm text-zinc-300">
+            <li><a href="#about" class="hover:text-white transition" data-i18n="navAbout">माझ्याबद्दल</a></li>
+            <li><a href="#projects" class="hover:text-white transition" data-i18n="navProjects">प्रोजेक्ट्स</a></li>
+            <li><a href="#estimator" class="hover:text-white transition" data-i18n="navEstimator">खर्च अंदाजक</a></li>
+            <li><a href="#story" class="hover:text-white transition" data-i18n="navStory">माझा प्रवास</a></li>
+            <li><a href="#blogs" class="hover:text-white transition" data-i18n="navBlogs">ब्लॉग्स</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: ELSEWHERE -->
+        <div class="space-y-3.5">
+          <h3 class="font-mono-keep text-[11px] font-semibold uppercase tracking-widest text-zinc-500" data-i18n="footerElsewhere">इतरत्र • ELSEWHERE</h3>
+          <ul class="space-y-2.5 text-sm text-zinc-300">
+            <li><a href="https://gpnipani.online" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">gpnipani.online</a></li>
+            <li><a href="https://darshansetu.live/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">darshansetu.live</a></li>
+            <li><a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram — @anil_tormal</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: THE APP + CONTACT -->
+        <div class="space-y-6">
+          <div class="space-y-3">
+            <h3 class="font-mono-keep text-[11px] font-semibold uppercase tracking-widest text-zinc-500" data-i18n="footerAppTitle">वेब अ‍ॅप • THE APP</h3>
+            <ul class="space-y-2.5 text-sm text-zinc-300">
+              <li>
+                <button id="footerInstallBtn" type="button" class="text-left hover:text-white transition cursor-pointer" data-i18n="footerInstallPwa">अ‍ॅप इन्स्टॉल करा (PWA)</button>
+              </li>
+              <li><a href="#estimator" class="hover:text-white transition" data-i18n="headerCta">खर्च अंदाज</a></li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <h3 class="font-mono-keep text-[11px] font-semibold uppercase tracking-widest text-zinc-500" data-i18n="footerContactTitle">संपर्क • CONTACT</h3>
+            <ul class="space-y-2 text-sm text-zinc-300">
+              <li><a href="tel:+919975571585" class="font-mono-keep text-xs sm:text-sm hover:text-white transition">+91 99755 71585</a></li>
+              <li><a href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" data-i18n="footerWaLink">WhatsApp वर बोला</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Motto -->
+      <div class="mt-10 pt-6 border-t border-[#222229] space-y-2 text-xs sm:text-sm text-zinc-500">
+        <p data-i18n="footerCopyright">© 2026 अनिल भाऊराव तोरमल. सर्व हक्क राखीव.</p>
+        <p class="text-zinc-500/85" data-i18n="footerMotto">पिंपळगाव निपाणी, ता. अकोले — गावाचा डिजिटल प्रवास.</p>
+      </div>
+    </div>
+  </footer>
 
   <!-- Blog Reader Modal -->
   <div id="blogModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
@@ -995,81 +978,195 @@
 
     const blogPosts = [
       {
-        id: 'digital-gp',
-        tag: { mr: 'डिजिटल ग्रामपंचायत', en: 'Civic-Tech' },
-        date: { mr: 'डिसेंबर २०२६ • ३ मिनिटे वाचन', en: 'Dec 2026 • 3 min read' },
-        title: {
-          mr: 'प्रत्येक गावाचे स्वतःचे डिजिटल ग्रामपंचायत वेब पोर्टल का असावे?',
-          en: 'Why Every Village Needs Its Own Digital Gram Panchayat Portal'
-        },
-        excerpt: {
-          mr: 'शासकीय योजना, नमुना अर्ज आणि गावच्या सूचना घरबसल्या मोबाईलवर मिळाल्यास नागरिक व ग्रामपंचायत प्रशासन दोघांचाही वेळ कसा वाचतो.',
-          en: 'How bringing schemes, sample forms, and village notices straight to smartphones saves time for both citizens and officials.'
-        },
-        body: {
-          mr: [
-            'आज जवळपास प्रत्येक घरात स्मार्टफोन आहे, पण अनेकदा लहान दाखल्याच्या अर्जासाठी किंवा एखाद्या शासकीय योजनेची माहिती घेण्यासाठी नागरिकांना ग्रामपंचायत कार्यालयात वारंवार फेऱ्या माराव्या लागतात.',
-            'डिजिटल ग्रामपंचायत वेब पोर्टलमुळे सर्व योजनांची माहिती, नमुना अर्ज, ताज्या सूचना, पदाधिकारी आणि समित्यांचे संपर्क क्रमांक एका क्लिकवर २४ तास उपलब्ध होतात.',
-            'प्रशासनासाठीदेखील अ‍ॅडमिन डॅशबोर्ड, तारीखनिहाय PDF/JPG/CSV रिपोर्ट्स आणि मराठी डिजिटल बॅनर स्टुडिओमुळे रोजचे कामकाज अधिक पारदर्शक व वेगवान होते.'
-          ],
-          en: [
-            'Almost every household now has a smartphone, yet villagers still make repeated trips to the Gram Panchayat office just to check a scheme or collect a sample application form.',
-            'A dedicated digital web portal keeps government schemes, downloadable forms, public notices, and committee contacts accessible 24/7 right on mobile.',
-            'For Gramsevaks and operators, an admin dashboard, date-range PDF/JPG/CSV reports, and a Marathi Digital Banner Studio make everyday governance faster and more transparent.'
-          ]
-        }
+            "id": "digital-gp",
+            "tag": {
+                  "mr": "डिजिटल ग्रामपंचायत",
+                  "en": "Digital Gram Panchayat"
+            },
+            "date": {
+                  "mr": "डिसेंबर २०२६ • १२ मिनिटे वाचन",
+                  "en": "Dec 2026 • 7 min read"
+            },
+            "title": {
+                  "mr": "प्रत्येक गावाचे स्वतःचे डिजिटल ग्रामपंचायत वेब पोर्टल का असावे?",
+                  "en": "Why Every Village Needs Its Own Digital Gram Panchayat Portal"
+            },
+            "excerpt": {
+                  "mr": "दाखल्यासाठी माराव्या लागणाऱ्या चकरा, योजनांची अपुरी माहिती आणि ग्रामपंचायतीचे रोजचे काम — गावच्या स्वतःच्या वेबपोर्टलमुळे हे सगळे कसे सोपे होते, माझ्या प्रत्यक्ष अनुभवातून.",
+                  "en": "From repeated trips for simple forms to missed schemes — how a village's own web portal makes everyday life easier for both villagers and the Gram Panchayat."
+            },
+            "body": {
+                  "mr": [
+                        "गावाकडे सकाळी आठ-नऊ वाजले की ग्रामपंचायतीच्या ओट्यावर थोडीफार वर्दळ सुरू होते. कुणी घरपट्टीच्या पावतीसाठी आलेले असते, कुणाला रहिवासी दाखला लागतो, तर कुणीतरी बाई आपल्या मुलीच्या शिष्यवृत्तीसाठी किंवा घरकुल योजनेच्या यादीत नाव आले का हे विचारायला आलेली असते. मी स्वतः पिंपळगाव निपाणीत लहानाचा मोठा झालोय, त्यामुळे हे चित्र माझ्यासाठी नवीन नाही. उलट आपण सगळ्यांनीच हे वर्षानुवर्षे पाहिले आहे आणि स्वतः अनुभवलेही आहे.",
+                        "अनेकदा काय होते बघा — शेतात खुरपणीचा, भात लावणीचा किंवा पेरणीचा हंगाम चालू असतो. सकाळची दोन तास काम सोडून एखादा शेतकरी दादा गावात ग्रामपंचायतीला येतो. तिथे आल्यावर कळते की आज ग्रामसेवक साहेब तालुक्याला पंचायत समितीच्या मीटिंगला गेलेत, किंवा नेमका त्या दाखल्याचा नमुना अर्ज संपलाय, किंवा त्या अर्जासोबत आणखी कोणते कागदपत्र जोडायचे हेच माहिती नव्हते. मग परत घरी जा, कागदपत्रे गोळा कर, पुन्हा दुसऱ्या दिवशी ये. एका साध्या माहितीसाठी दोन-दोन दिवस वाया जातात आणि मजुरीचा किंवा शेतातल्या कामाचा खोळंबा होतो.",
+                        "हा त्रास फक्त गावकऱ्यांचाच नाही, तर ग्रामपंचायतीच्या कर्मचाऱ्यांचा आणि पदाधिकाऱ्यांचाही तितकाच होतो. दिवसभरात तीस-चाळीस लोक येऊन एकच प्रश्न विचारतात — 'भाऊ, घरकुलाची नवीन यादी आली का?', 'जन्म दाखल्याला काय काय कागद लागतात?', 'पाणीपट्टी किती आलीय?', 'ग्रामसभा कधी आहे?'. संगणक परिचालक आणि ग्रामसेवक बिचारे कामाचे रजिस्टर लिहिणार का सारखे तेच तेच प्रश्न सांगत बसणार? यात कोणाचीच चूक नसते, फक्त माहिती एका जागी नीट उपलब्ध नसते म्हणून हा सगळा गोंधळ उडतो.",
+                        "## गावाची ओळख आणि माहिती एका क्लिकवर का हवी?",
+                        "आज आपल्या गावातल्या जवळपास प्रत्येक घरात अँड्रॉइड मोबाईल आहे. सकाळी उठल्यापासून रात्री झोपेपर्यंत आपण व्हॉट्सअ‍ॅप, यूट्यूब, फेसबुक सगळे पाहतो. शहरातल्या लहानसहान दुकानांचीसुद्धा स्वतःची वेबसाईट असते, मग ज्या गावात हजारो लोक राहतात, जिथे कोट्यवधींची विकासकामे होतात, त्या गावाच्या ग्रामपंचायतीचे स्वतःचे हक्काचे डिजिटल पोर्टल का नसावे? हाच साधा प्रश्न मला एक दिवस पडला होता आणि त्यातूनच पिंपळगाव निपाणीसाठी gpnipani.online घडवण्याची सुरुवात झाली.",
+                        "गावाचे स्वतःचे वेब पोर्टल म्हणजे काही फार अवघड किंवा फक्त शहरातल्या लोकांसाठी असलेली गोष्ट नाही. उलट गावातील सर्वसामान्य माणसाला समजेल अशा साध्या मराठी भाषेत असलेले हे एक 'डिजिटल नोटीस बोर्ड' आणि 'माहिती केंद्र' आहे. रात्री दहा वाजता जरी एखाद्या विद्यार्थ्याला किंवा शेतकऱ्याला वाटले की मला उद्या उत्पन्नाचा किंवा रहिवासी दाखला काढायचा आहे, तर त्याला कोणाच्या दारात जाऊन विचारायची गरज पडू नये. त्याने मोबाईल काढावा, गावचे पोर्टल उघडावे, कोणत्या दाखल्याला कोणती कागदपत्रे लागतात ते वाचावे आणि नमुना अर्ज तिथूनच डाउनलोड करून घ्यावा.",
+                        "विचार करा, यामुळे किती वेळ आणि मनस्ताप वाचतो! अर्धवट कागदपत्रे घेऊन ग्रामपंचायतीत गेल्यावर परत यावे लागण्याचा प्रसंगच उरत नाही. गावाबाहेर पुणे, मुंबई, ठाणे किंवा नाशिकला नोकरी-धंद्यासाठी गेलेली आपल्याच गावची मुले असतात. त्यांना गावात काय चाललेय, ग्रामसभेत काय ठरले, घरपट्टी-पाणीपट्टीची माहिती काय आहे, हे कळायला काहीच मार्ग नसतो. गावाचे वेब पोर्टल असले की ते जगाच्या कोणत्याही कोपऱ्यात असले तरी आपल्या मातीशी आणि गावाच्या कारभाराशी थेट जोडलेले राहतात.",
+                        "## शासकीय योजनांची खरी माहिती गावकऱ्यांपर्यंत पोहोचते",
+                        "सरकारच्या कितीतरी चांगल्या योजना असतात — शेतीसाठी अनुदान, सौरपंप, घरकुल, शौचालय, ज्येष्ठ नागरिकांसाठी पेन्शन योजना, महिला बचत गटांसाठी कर्ज, मुलांच्या शिक्षणासाठी शिष्यवृत्ती. पण गावात होते काय? अर्ध्या लोकांना योजनेची शेवटची तारीख निघून गेल्यावर कळते की अशी काही योजना होती! काही वेळा व्हॉट्सअ‍ॅप ग्रुपवर अर्धवट किंवा चुकीचे मेसेज फिरतात आणि लोक संभ्रमात पडतात.",
+                        "जर गावच्या अधिकृत ग्रामपंचायत पोर्टलवर 'शासकीय योजना' नावाचा स्वतंत्र विभाग असेल आणि तिथे प्रत्येक योजनेची पात्रता, लागणारी कागदपत्रे, अर्ज कुठे करायचा आणि शेवटची तारीख हे सगळे साध्या मराठीत लिहिलेले असेल, तर गावातल्या शेवटच्या घरापर्यंत अचूक माहिती पोहोचते. कोणालाही एजंटकडे किंवा चुकीच्या लिंकवर भटकावे लागत नाही. एखाद्या घरातले आई-वडील शिकलेले नसतील, तरी घरातला शाळकरी मुलगा किंवा मुलगी मोबाईलवर पोर्टल उघडून त्यांना वाचून दाखवू शकते.",
+                        "मी स्वतः पाहिले आहे की जेव्हा माहिती मोकळेपणाने समोर असते, तेव्हा गावातल्या लोकांचा प्रशासनावरचा विश्वास दुप्पट होतो. 'आपल्याला काहीच कळत नाही' किंवा 'सगळे गुपचूप चालते' ही जी काही वेळा शंका लोकांच्या मनात येते, ती आपोआप नाहीशी होते. पारदर्शकता ही काही मोठमोठ्या भाषणांनी येत नाही, ती अशा छोट्या पण प्रामाणिक पावलांनी येते.",
+                        "## दाखले, नमुना अर्ज आणि गावच्या ताज्या सूचना",
+                        "गावात सगळ्यात जास्त गर्दी कशासाठी होते? तर दाखल्यांच्या अर्जांसाठी! जन्म दाखला, मृत्यू दाखला, विवाह नोंदणी, रहिवासी दाखला, शौचालय असल्याचा दाखला, नळ जोडणी अर्ज, घरपट्टी नावावर करण्याचा अर्ज — या प्रत्येक कामासाठी एक ठराविक नमुना असतो. अनेकदा झेरॉक्सच्या दुकानात जाऊन दहा-वीस रुपये देऊन तो कागद आणावा लागतो किंवा कोणाकडून तरी लिहून घ्यावा लागतो.",
+                        "वेब पोर्टलवर हे सगळे नमुना अर्ज PDF स्वरूपात मोफत डाउनलोड करायला ठेवले, तर कोणीही ते मोबाईलवर पाहू शकतो किंवा प्रिंट काढून थेट भरून ग्रामपंचायतीत देऊ शकतो. तसेच गावात पाण्याची वेळ बदलली, एखाद्या रस्त्याचे काम सुरू असल्याने वाहतूक बंद आहे, लसीकरण शिबिर आहे, किंवा ग्रामसभेची तारीख ठरली — तर पोर्टलवर 'ताज्या सूचना' मध्ये टाकले की सगळ्या गावाला एका क्षणात समजते. भोंग्यावरून किंवा चावडीवर कागद चिकटवून दिलेली सूचना पावसाळ्यात भिजून जाते किंवा वाऱ्याने उडून जाते, पण मोबाईलवरची सूचना कोणीही कधीही वाचू शकतो.",
+                        "## ग्रामसभा, विकासकामे आणि कर भरण्याची सोय",
+                        "गावात ग्रामसभा असते तेव्हा बऱ्याच जणांना विषयपत्रिका आधी कळलेली नसते. जर ग्रामसभेच्या चार दिवस आधीच पोर्टलवर ग्रामसभेची तारीख, वेळ आणि चर्चेचे विषय टाकले, तर गावकरी तयारीने येतात आणि चर्चेत सकारात्मक सहभाग घेतात. तसेच गावात कोणत्या निधीतून कोणता रस्ता झाला, गटार बांधकाम कुठे चालू आहे, पाणीपुरवठ्याची टाकी कधी दुरुस्त झाली, याचे फोटो आणि थोडक्यात माहिती पोर्टलवर असली की कामाचा दर्जाही सुधारतो आणि गैरसमजही टळतात.",
+                        "घरपट्टी आणि पाणीपट्टी वेळेवर भरली तरच ग्रामपंचायतीला गावाच्या विकासासाठी निधी मिळतो. पण अनेकदा नोकरीनिमित्त बाहेरगावी असलेले गावकरी फक्त सणासुदीला गावात येतात, त्या दिवशी ग्रामपंचायत बंद असते आणि त्यांची घरपट्टी थकते. डिजिटल पोर्टलवरून घरपट्टीची माहिती, थकबाकी आणि पावतीची सोय मिळाली, तर बाहेरगावचे गावकरीसुद्धा आनंदाने आपला कर वेळेवर भरतात. यामुळे ग्रामपंचायतीचे उत्पन्न वाढते आणि त्याचा थेट फायदा गावाच्या सोयीसुविधांसाठी होतो.",
+                        "## महिला बचत गट, शाळा आणि अंगणवाडीसाठीही मोठा आधार",
+                        "गावाचा विकास म्हणजे फक्त रस्ते आणि दिवे नव्हेत; तर गावातील शाळा, अंगणवाडी आणि महिला बचत गट यांचे बळकटीकरणसुद्धा तितकेच महत्त्वाचे आहे. आपल्या गावातील अनेक महिला बचत गट पापड, लोणची, मसाले, शिवणकाम किंवा दूध संकलन असे उत्तम उद्योग करतात. ग्रामपंचायत पोर्टलवर या बचत गटांची माहिती, त्यांची उत्पादने आणि संपर्क क्रमांक असले, तर आसपासच्या गावांतील व शहरातील लोकही त्यांच्याशी थेट जोडले जाऊ शकतात.",
+                        "तसेच जिल्हा परिषद शाळेतील प्रवेश प्रक्रिया, शिष्यवृत्ती परीक्षा, अंगणवाडीतील पोषण आहार व लसीकरणाच्या तारखा पोर्टलवर दिल्यास तरुण पालकांना खूप मोठी मदत होते. एखादे मूल लसीकरणापासून वंचित राहत नाही आणि गावातील शाळेचे उपक्रम बाहेरच्या लोकांपर्यंत पोहोचतात.",
+                        "## सरपंच, उपसरपंच, सदस्य आणि गावातील समित्यांची माहिती",
+                        "अनेकदा गावातच राहणाऱ्या नवीन पिढीला किंवा बाहेरगावाहून आलेल्या पाहुण्यांना गावातल्या सर्व प्रभागांचे सदस्य कोण आहेत, पाणीपुरवठा समिती किंवा शालेय व्यवस्थापन समितीवर कोण आहे, तलाठी, कोतवाल, आशा वर्कर, अंगणवाडी ताई किंवा महावितरणच्या वायरमनचा फोन नंबर काय आहे, हेच पटकन सापडत नाही. ऐन रात्री लाईट गेली, वादळात तार तुटली किंवा एखाद्याला तातडीने दवाखान्यात न्यायचे झाले की सगळे एकमेकांना फोन करून नंबर शोधत बसतात.",
+                        "ग्रामपंचायत पोर्टलवर पदाधिकारी, ग्रामपंचायत सदस्य, कर्मचारी आणि गावातील अत्यावश्यक संपर्क क्रमांक (रुग्णालय, पोलीस, रुग्णवाहिका, वीज केंद्र, पशुवैद्यकीय दवाखाना, सर्पमित्र) एकाच पानावर असले, तर संकटाच्या वेळी एका क्लिकवर थेट कॉल करता येतो. यात कोणतीही जादू नाही, पण ही छोटीशी सोय गावातल्या प्रत्येक कुटुंबासाठी किती मोलाची ठरते हे वापरल्यावरच कळते.",
+                        "## ग्रामपंचायत प्रशासनाचे काम किती हलके होते?",
+                        "बऱ्याचदा सरपंच किंवा ग्रामसेवक म्हणतात की, 'अरे भाऊ, वेबसाईट बनवायची म्हणजे आमचा कामाचा ताण अजून वाढेल का? आम्हाला आधीच रजिस्टर आणि ऑनलाईन एन्ट्रीचा ढीग असतो.' पण खरा अनुभव अगदी उलटा आहे. व्यवस्थित बनवलेले पोर्टल तुमचे काम वाढवत नाही, तर अर्धे काम कमी करते.",
+                        "उदाहरणार्थ, मी पिंपळगाव निपाणीसाठी तयार केलेल्या पोर्टलमध्ये ग्रामसेवक, संगणक परिचालक आणि नागरिकांसाठी सुरक्षित लॉगिनची व्यवस्था केली आहे. अ‍ॅडमिन डॅशबोर्ड इतका सोपा ठेवलाय की मोबाईलवरूनही एखादी सूचना, फोटो किंवा योजनेची माहिती दोन मिनिटांत टाकता येते. कोणतेही कोडिंग यायची गरज नाही. तारीखनिहाय PDF, JPG किंवा CSV रिपोर्ट्स एका क्लिकवर तयार होतात. शिवाय गावात एखादा कार्यक्रम, जयंती, पुण्यतिथी किंवा शासकीय उपक्रम असेल, तर बाहेर ग्राफिक डिझायनरला पैसे देत बसण्याऐवजी पोर्टलमधीलच 'मराठी डिजिटल बॅनर स्टुडिओ' मधून सुंदर बॅनर तयार करून लगेच व्हॉट्सअ‍ॅपवर शेअर करता येतो.",
+                        "जेव्हा ग्रामपंचायतीकडे स्वतःचे डिजिटल रेकॉर्ड आणि स्वच्छ डॅशबोर्ड असतो, तेव्हा तालुक्यातून किंवा जिल्ह्यातून एखादी माहिती मागवली की फाईलींचे गठ्ठे उपसून काढावे लागत नाहीत. दोन मिनिटांत रिपोर्ट काढून देता येतो. गावाची प्रगती आणि कामाचे फोटो पोर्टलवर असल्याने तपासणीसाठी येणारे अधिकारीही गावाच्या कारभाराचे कौतुक करतात. अकोले तालुक्यातील इतर गावांमधूनही जेव्हा सरपंच आणि ग्रामसेवक आमचे पोर्टल पाहतात, तेव्हा त्यांनाही वाटते की आपल्याही गावात अशीच स्वच्छ डिजिटल व्यवस्था असावी.",
+                        "## गावाची संस्कृती, इतिहास आणि अभिमान जगासमोर येतो",
+                        "प्रत्येक गावाची एक वेगळी ओळख असते. कुणाच्या गावात पुरातन मंदिर असते, कुठे यात्रेची मोठी परंपरा असते, कुणाच्या गावाने स्वातंत्र्यलढ्यात किंवा सैन्यात मोठे योगदान दिलेले असते, तर कुठे शेतीतील यशस्वी प्रयोग झालेले असतात. आपल्या गावातले जुने जाणते लोक हळूहळू काळाच्या पडद्याआड जातात आणि त्यांच्यासोबत गावाचा इतिहास, गावाची जुनी छायाचित्रे आणि परंपराही विसरल्या जातात.",
+                        "गावाच्या वेब पोर्टलवर गावाचा इतिहास, संतूआई देवीसारख्या ग्रामदैवताची माहिती, मंदिरे, शाळा, वाचनालय, गावातील गुणवंत विद्यार्थी, सीमेवर लढणारे जवान आणि सामाजिक उपक्रमांची माहिती जतन करून ठेवता येते. उद्या आपली पुढची पिढी जेव्हा गुगलवर आपल्या गावाचे नाव शोधेल, तेव्हा त्यांना आपल्या गावाचा अभिमान वाटेल अशी संपूर्ण माहिती एकाच ठिकाणी दिसेल. गाव फक्त नकाशावरचा एक ठिपका राहणार नाही, तर त्याची स्वतःची देखणी डिजिटल ओळख तयार होईल.",
+                        "## खर्च आणि देखभालीबद्दल असलेले गैरसमज",
+                        "गावाकडे अजून एक मोठा गैरसमज असतो की वेबसाईट बनवायची म्हणजे लाखो रुपये लागतात आणि दर महिन्याला मोठे बिल येते. पूर्वी कदाचित तसे असेलही, पण आज आधुनिक तंत्रज्ञानामुळे अगदी माफक खर्चात एक दर्जेदार, सुरक्षित आणि वेगवान ग्रामपंचायत पोर्टल तयार होते. गावातल्या एखाद्या लहानशा फलकाच्या किंवा वार्षिक उत्सवाच्या खर्चापेक्षा कमी किमतीत संपूर्ण गावासाठी वर्षानुवर्षे उपयोगी पडणारे हे डिजिटल साधन उभे राहते.",
+                        "शिवाय आपण ते अशा पद्धतीने बनवतो की गावातील कोणत्याही साध्या मोबाईलवर, अगदी कमी नेटवर्कमध्येही ते झटकन उघडते. कोणतेही जड अ‍ॅप प्ले स्टोअरवरून डाउनलोड करायची गरज नाही. ब्राउझरमध्ये उघडले आणि 'Add to Home Screen' केले की थेट अ‍ॅपसारखे मोबाईलवर बसते. वीज गेली किंवा नेटवर्क कमजोर असले तरी मूलभूत माहिती सहज पाहता येते.",
+                        "## गावातल्या तरुणांसाठी आणि पदाधिकाऱ्यांसाठी एक प्रामाणिक आवाहन",
+                        "आज महाराष्ट्र वेगाने बदलतोय. स्मार्ट सिटीच्या चर्चा सगळीकडे होतात, पण आपला खरा महाराष्ट्र आजही गावांमध्येच वसलेला आहे. जोपर्यंत आपली गावे स्मार्ट आणि डिजिटल होत नाहीत, तोपर्यंत खरा विकास पूर्ण होणार नाही. आणि यासाठी कोणा मोठ्या कंपनीची वाट पाहण्याची गरज नाही. आपल्याच गावातील तरुण, सरपंच, उपसरपंच, ग्रामसेवक आणि जागरूक ग्रामस्थ यांनी मनावर घेतले, तर अवघ्या एका आठवड्यात आपल्या गावाचे स्वतःचे डिजिटल पोर्टल सुरू होऊ शकते.",
+                        "पिंपळगाव निपाणीमध्ये आम्ही हा प्रयोग केला आणि गावकऱ्यांकडून मिळालेला प्रतिसाद पाहून मन भरून आले. जेव्हा एखादा शेतकरी काका पारावर भेटून म्हणतो, 'अरे अनिल, तुझ्या वेबसाईटवरून आज घरबसल्या अर्जाची माहिती मिळाली, गावात फेरी वाचली', तेव्हा त्या एका वाक्यात सगळ्या रात्रंदिवसाच्या मेहनतीचे चीज होते. तुमच्याही गावासाठी असेच साधे, सुंदर आणि उपयुक्त डिजिटल ग्रामपंचायत पोर्टल उभे करायचे असेल, तर आजच पाऊल उचला. कारण गाव डिजिटल झाले, तरच आपला माणूस अधिक सक्षम होईल!"
+                  ],
+                  "en": [
+                        "Walk past any village Gram Panchayat office around nine in the morning and you will see the same familiar scene: a farmer waiting for a residency certificate form, a mother checking whether her family made it onto the housing scheme list, or a student asking which documents are needed for a scholarship.",
+                        "Too often, people leave crucial farm work during sowing or harvest season only to discover that the Gramsevak is at a taluka meeting, the printed form is out of stock, or one supporting document was left at home. Two days of wages and energy are lost over basic information.",
+                        "It is equally exhausting for Gram Panchayat staff. Answering the exact same questions thirty times a day leaves less time for actual administrative work. Nobody is at fault — the real gap is simply that village information does not live in one accessible place.",
+                        "## Why Every Village Deserves Its Own Digital Home",
+                        "Almost every rural household today owns a smartphone. If small city shops have websites, why shouldn't a village of thousands have its own Marathi-first digital portal? That single question sparked gpnipani.online for my home village, Pimpalgaon Nipani.",
+                        "A village portal is not a complicated tech luxury. It is a 24/7 digital notice board and citizen helpdesk. Whether someone checks at 10 PM or lives away in Pune or Mumbai for work, they can read scheme eligibility, download sample forms, see Gram Sabha dates, and stay connected to their roots.",
+                        "## Clear Government Schemes, Gram Sabha & Everyday Convenience",
+                        "Good government schemes often miss deserving families simply because deadlines pass unnoticed or WhatsApp forwards spread half-truths. When official scheme details, required documents, and PDF sample forms sit cleanly on the village portal, citizens never get misled and never waste trips.",
+                        "Sharing Gram Sabha agendas in advance, highlighting women's self-help groups, school notices, and emergency contacts — ambulance, lineman, hospital, veterinary doctor — turns a phone into a genuine lifeline for every household.",
+                        "## Lighter Work for Officials, Greater Trust for Citizens",
+                        "With a clean mobile-friendly admin dashboard, secure role-based login, date-range PDF/JPG/CSV reports, and a built-in Marathi Digital Banner Studio, the portal actually reduces paperwork instead of adding to it. When governance is open and easy to inspect, citizen trust grows naturally.",
+                        "Smart cities get the headlines, but Maharashtra lives in its villages. Building a clean, fast, Marathi-first Gram Panchayat portal takes less than a week and costs far less than people assume — yet its impact is felt by every single family in the village."
+                  ]
+            }
       },
       {
-        id: 'pwa-mobile',
-        tag: { mr: 'वेब अ‍ॅप्स • PWA', en: 'Web Apps · PWA' },
-        date: { mr: 'नोव्हेंबर २०२६ • २ मिनिटे वाचन', en: 'Nov 2026 • 2 min read' },
-        title: {
-          mr: 'मोबाईल-फर्स्ट PWA वेब अ‍ॅप्स ग्रामीण भागासाठी सर्वोत्तम का ठरतात?',
-          en: 'Why Mobile-First PWAs Work Best for Rural & Hyperlocal Users'
-        },
-        excerpt: {
-          mr: 'प्ले स्टोअरवरून मोठे अ‍ॅप डाउनलोड न करता थेट ब्राउझरमधून अ‍ॅपसारखा वेगवान अनुभव देणारे PWA तंत्रज्ञान कसे काम करते.',
-          en: 'Delivering an installable, app-like experience straight from the browser without heavy Play Store downloads.'
-        },
-        body: {
-          mr: [
-            'ग्रामीण भागात अनेकदा फोनची स्टोरेज कमी असते किंवा नेटवर्क मंद असते. अशा वेळी ५०-१०० MB चे अ‍ॅप डाउनलोड करणे वापरकर्त्यांना कठीण जाते.',
-            'Progressive Web App (PWA) थेट लिंकवरून काही सेकंदांत उघडते, मोबाईलच्या होमस्क्रीनवर अ‍ॅपसारखे सेव्ह होते आणि कमी इंटरनेटवरही स्मूद चालते.',
-            'gpnipani.online, darshansetu.live आणि Personal Expense Tracker हे तिन्ही प्रोजेक्ट्स याच मोबाईल-फर्स्ट विचारातून घडवले आहेत.'
-          ],
-          en: [
-            'In rural areas, low phone storage and variable network speeds often stop users from downloading bulky 50–100 MB native apps.',
-            'A Progressive Web App (PWA) opens instantly from a link, installs directly to the home screen, and stays fast even on slower connections.',
-            'Projects like gpnipani.online, darshansetu.live, and Personal Expense Tracker are built around this lightweight mobile-first principle.'
-          ]
-        }
+            "id": "pwa-mobile",
+            "tag": {
+                  "mr": "वेब अ‍ॅप्स • PWA",
+                  "en": "Web Apps · PWA"
+            },
+            "date": {
+                  "mr": "नोव्हेंबर २०२६ • १२ मिनिटे वाचन",
+                  "en": "Nov 2026 • 6 min read"
+            },
+            "title": {
+                  "mr": "मोबाईल-फर्स्ट PWA वेब अ‍ॅप्स ग्रामीण भागासाठी सर्वोत्तम का ठरतात?",
+                  "en": "Why Mobile-First PWAs Work Best for Rural & Hyperlocal Users"
+            },
+            "excerpt": {
+                  "mr": "फोनची स्टोरेज फुल्ल असणे, नेटवर्क संथ असणे आणि मोठे अ‍ॅप डाउनलोड न होणे — ग्रामीण भागातील या खऱ्या अडचणींवर PWA हे सोपे व वेगवान उत्तर कसे ठरते.",
+                  "en": "Low phone storage and patchy rural networks make heavy apps frustrating. Here is why lightweight Progressive Web Apps work so naturally in villages."
+            },
+            "body": {
+                  "mr": [
+                        "गावाकडे कोणाचाही मोबाईल हातात घेऊन बघा — बहुतेक जणांच्या फोनमध्ये वरच्या कोपऱ्यात 'Storage Space Running Out' अशी सूचना चमकत असते. कारण काय? तर रोजचे व्हॉट्सअ‍ॅपचे गुड मॉर्निंगचे फोटो, गावच्या कार्यक्रमांचे व्हिडिओ, मुलांचे अभ्यासाचे पीडीएफ, शेतीच्या गटांमधील क्लिप्स आणि तीन-चार मोठी अ‍ॅप्स यामुळे फोनची मेमरी कायम भरलेली असते. अशात जर कोणी सांगितले की 'हे आमचे नवीन अ‍ॅप प्ले स्टोअरवरून डाउनलोड करा, फक्त ८० MB चे आहे', तर दहापैकी आठ लोक तिथेच मागे हटतात.",
+                        "दुसरी मोठी अडचण म्हणजे नेटवर्क आणि डेटा. गावाच्या मधोमध रेंज बऱ्यापैकी असते, पण जसे थोडे वाडी-वस्तीवर किंवा शेताकडे गेले की ४जी चे दोन काड्या कमी होतात आणि गोल चक्र फिरत बसते. वरून घरात बऱ्याचदा एकाच फोनवर दीड जीबी डेटा संपूर्ण कुटुंब वापरते — मुले शाळेचा अभ्यास करतात, आई-वडील बातम्या किंवा भजन पाहतात. अशा परिस्थितीत प्ले स्टोअर उघडणे, मोठे अ‍ॅप डाउनलोड करणे, परत त्याला पासवर्ड टाकून लॉगिन करणे आणि दर पंधरा दिवसांनी ४० MB अपडेट मारणे — हे सामान्य माणसाला नकोसे होते. लोक सहज म्हणतात, 'राहू दे भाऊ, कोण एवढी झंझट करत बसेल!'",
+                        "मी जेव्हा गावासाठी आणि सर्वसामान्य लोकांसाठी डिजिटल साधने बनवायला सुरुवात केली, तेव्हा मला ही अडचण अगदी जवळून जाणवली. आपण कितीही भारी अ‍ॅप बनवले, पण ते जर सामान्य माणसाच्या फोनमध्ये सहज उघडलेच नाही, तर त्या कौशल्याचा उपयोग काय? आणि याच शोधातून माझी ओळख PWA म्हणजेच Progressive Web App या तंत्रज्ञानाशी झाली.",
+                        "## साध्या शब्दांत PWA म्हणजे नक्की काय?",
+                        "तंत्रज्ञानाची अवघड नावे बाजूला ठेवूया आणि अगदी आपल्या रोजच्या भाषेत समजून घेऊया. PWA म्हणजे अशी वेबसाईट, जी वापरायला हुबेहूब मोबाईल अ‍ॅपसारखी असते! तुम्हाला प्ले स्टोअरवर जायची गरज नाही, गुगलचा पासवर्ड आठवायची गरज नाही, ८०-१०० MB डेटा घालवायची गरज नाही आणि फोनची मेमरी भरायचीही गरज नाही.",
+                        "कोणीतरी व्हॉट्सअ‍ॅपवर एक छोटीशी लिंक पाठवली की तुम्ही त्यावर बोट टेकता. दोन-तीन सेकंदांत ती वेबसाईट क्रोम ब्राउझरमध्ये उघडते. आणि तिथेच खाली 'अ‍ॅप इन्स्टॉल करा' किंवा 'Add to Home Screen' असा पर्याय येतो. त्यावर एकदा क्लिक केले की तुमच्या मोबाईलच्या स्क्रीनवर इतर अ‍ॅप्ससारखाच तिचा आयकॉन येऊन बसतो. पुन्हा कधी उघडायचे झाले की थेट त्या आयकॉनवर दाबले की पूर्ण स्क्रीनमध्ये अ‍ॅपसारखे उघडते — वरचा ब्राउझरचा पट्टाही दिसत नाही!",
+                        "सगळ्यात कमाल गोष्ट म्हणजे याची साईज! जिथे नेहमीचे अँड्रॉइड अ‍ॅप ५० ते १०० MB जागा खाते, तिथे एक चांगले PWA अ‍ॅप फक्त १ ते २ MB पेक्षाही कमी जागेत बसते. म्हणजे तुमचा फोन पाच वर्षे जुना असो, दोन जीबी रॅम असो किंवा स्टोरेज फुल्ल असो, हे अ‍ॅप अजिबात अडकत नाही किंवा फोन हँग करत नाही.",
+                        "## कमी नेटवर्कमध्ये आणि ऑफलाईनसुद्धा कसे चालते?",
+                        "गावाकडे अनेकदा शेतात, डोंगराळ भागात किंवा पावसाळ्यात वीज गेल्यावर मोबाईल टॉवरचा वेग कमी होतो आणि इंटरनेट अचानक जाते. साधी वेबसाईट असली की लगेच 'No Internet Connection' असा संदेश स्क्रीनवर येतो आणि माणूस वैतागून फोन बाजूला ठेवतो. पण PWA मध्ये 'Service Worker' नावाची एक हुशार यंत्रणा असते. तुम्ही एकदा ते पोर्टल उघडले की त्याची महत्त्वाची पाने, डिझाइन आणि माहिती फोनमध्येच हळूच सेव्ह करून ठेवली जाते.",
+                        "त्यामुळे पुढच्या वेळी जेव्हा नेटवर्क संथ असते किंवा काही क्षण इंटरनेट नसते, तरीही तुमचे अ‍ॅप लगेच उघडते! उदाहरणार्थ, माझा 'पर्सनल एक्सपेन्स ट्रॅकर' हा प्रोजेक्ट मी पूर्णपणे ऑफलाईन चालेल असा बनवला आहे. शेतात मजुरी दिली, ट्रॅक्टरचे भाडे दिले, खत-बियाणे आणले, दूध डेअरीचे पैसे आले किंवा किराणा दुकानात खर्च झाला — तर नेटवर्क असो वा नसो, लगेच शेताच्या बांधावर उभे राहून फोनमध्ये नोंद करता येते. सगळा हिशेब तुमच्याच फोनमध्ये सुरक्षित राहतो आणि महिन्याअखेरीस एका क्लिकवर PDF, JPG किंवा CSV रिपोर्ट काढता येतो.",
+                        "## अपडेट करण्याची कटकट कायमची संपते",
+                        "नेहमीच्या अँड्रॉइड अ‍ॅप्सचा आणखी एक मोठा त्रास असतो — दर महिन्याला 'Update Available' येते. जोपर्यंत तुम्ही ते पुन्हा ४०-५० MB डाउनलोड करून अपडेट करत नाही, तोपर्यंत अ‍ॅप नीट चालत नाही. गावाकडे आजी-आजोबांना किंवा कमी शिकलेल्या व्यक्तीला हे अपडेट करणे जमत नाही; मग ते अ‍ॅप फोनमध्ये तसेच पडून राहते आणि कोणी वापरतच नाही.",
+                        "PWA मध्ये ही कटकटच नसते! मी किंवा अ‍ॅडमिनने सर्व्हरवर एखादा नवीन बदल केला, नवीन योजना टाकली, नवीन ब्लॉग जोडला किंवा एखादे फीचर सुधारले, तर वापरकर्त्याला काहीच डाउनलोड करावे लागत नाही. पुढच्या वेळी तो जसा आयकॉनवर क्लिक करून अ‍ॅप उघडतो, त्याला लगेच नवीन अपडेट झालेली आवृत्ती समोर दिसते. सगळे काम मागच्या मागे आपोआप होते.",
+                        "## व्हॉट्सअ‍ॅप लिंकवरून गावभर पोहोचण्याची ताकद",
+                        "गावात कोणतीही गोष्ट सगळ्यात वेगाने कशाने पसरते? तर व्हॉट्सअ‍ॅपने! जर तुम्ही एखाद्याला प्ले स्टोअरची लिंक पाठवली, तर त्याला आधी प्ले स्टोअर उघडावे लागते, मग इन्स्टॉल दाबावे लागते, मग थांबावे लागते, मग उघडून अकाउंट बनवावे लागते. या पाच पायऱ्यांत बहुतेक लोक कंटाळून बंद करतात.",
+                        "पण PWA ची लिंक व्हॉट्सअ‍ॅप ग्रुपवर आली की फक्त एक क्लिक आणि समोर थेट माहिती! न कोणते रजिस्ट्रेशन, न कोणता ओटीपी, न मेमरीची काळजी. एखाद्याला आवडले की तो स्वतःहून 'अ‍ॅप इन्स्टॉल करा' वर क्लिक करून होमस्क्रीनवर ठेवतो आणि पुढे आपल्या नातेवाईकांनाही लिंक पाठवतो. त्यामुळे ग्रामीण भागात लोकांपर्यंत पोहोचण्यासाठी PWA सारखे दुसरे प्रभावी साधन नाही.",
+                        "## अँड्रॉइड असो वा आयफोन — सगळ्यांवर एकसारखे चालते",
+                        "एखाद्या ग्रामपंचायतीसाठी, मंदिरासाठी, पतसंस्थेसाठी किंवा स्थानिक व्यवसायासाठी वेगळे अँड्रॉइड अ‍ॅप आणि वेगळे आयफोन (iOS) अ‍ॅप बनवायचे म्हटले तर खर्च दुप्पट-तिप्पट होतो. वरून प्ले स्टोअर आणि अ‍ॅप स्टोअरची नोंदणी फी, त्यांच्या कडक अटी आणि अ‍ॅप मंजूर होण्यासाठी वाट पाहण्याचे दिवस वेगळेच! गावातील लहान संस्था किंवा ग्रामपंचायतींना इतका मोठा खर्च आणि तांत्रिक डोकेदुखी परवडत नाही.",
+                        "PWA मध्ये एकच स्वच्छ कोड लिहिला की तो अँड्रॉइड फोनवर चालतो, आयफोनवर चालतो, कॉम्प्युटरवर चालतो आणि टॅबलेटवरही तितक्याच छान पद्धतीने चालतो. म्हणूनच गावातील संस्था, ग्रामपंचायती, शाळा, वाचनालये, दूध डेअरी आणि छोटे व्यापारी यांच्यासाठी PWA हा सगळ्यात परवडणारा, टिकणारा आणि शहाणपणाचा मार्ग आहे.",
+                        "## माझे प्रत्यक्ष अनुभव — gpnipani.online आणि दर्शन सेतू",
+                        "जेव्हा मी पिंपळगाव निपाणीसाठी gpnipani.online बनवले, तेव्हा गावातल्या लोकांनी ते काही मिनिटांत आपल्या मोबाईलच्या होमस्क्रीनवर सेव्ह करून घेतले. कोणालाही 'प्ले स्टोअरचा पासवर्ड आठवत नाही' किंवा 'मेमरी फुल्ल आहे' अशी अडचण आली नाही. व्हॉट्सअ‍ॅपवर लिंक गेली आणि दोन दिवसांत गावभर पोर्टल पोहोचले.",
+                        "तोच अनुभव 'दर्शन सेतू' (darshansetu.live) बनवताना आला. गावाकडे सकाळी उठल्यावर कितीतरी ज्येष्ठ नागरिकांना आपल्या कुलदैवताचे किंवा मोठ्या मंदिरांचे लाईव्ह दर्शन घ्यायला, आजची तिथी आणि मराठी पंचांग पाहायला खूप आवडते. पण यूट्यूबवर सारख्या जाहिराती येतात, कधी चुकीचा जुना व्हिडिओ लागतो, तर कधी लिंक शोधत बसावी लागते. दर्शन सेतू हे PWA असल्याने त्यांच्या फोनच्या होमस्क्रीनवर एका छोट्या बटनावर दाबले की थेट लाईव्ह दर्शन, मंदिरांची माहिती आणि आजचे मराठी पंचांग समोर येते. ज्येष्ठ मंडळी जेव्हा कोणाचीही मदत न घेता स्वतः फोनवर दर्शन घेतात, तेव्हा त्यांच्या चेहऱ्यावरचे समाधान पाहून कळते की तंत्रज्ञान साधे असेल, तर ते थेट लोकांच्या हृदयाला भिडते.",
+                        "## मोबाईल-फर्स्ट डिझाइन म्हणजे फक्त लहान स्क्रीन नाही",
+                        "अनेक डेव्हलपर्स आधी कॉम्प्युटरवर मोठी वेबसाईट बनवतात आणि शेवटी मोबाईलवर कशीबशी बसवून देतात. त्यामुळे मोबाईलवर अक्षरे अगदी बारीक दिसतात, बटने एकमेकांवर चढतात, उजवीकडे-डावीकडे स्क्रीन सरकते आणि वाचायला डोळ्यांना त्रास होतो. पण आपल्या ग्रामीण भागात ९५ टक्के लोक वेबसाईट फक्त मोबाईलवरच उघडतात — कॉम्प्युटरवर क्वचितच!",
+                        "म्हणूनच मी प्रत्येक प्रोजेक्ट 'मोबाईल-फर्स्ट' म्हणजे आधी मोबाईलच्या स्क्रीनचा विचार करूनच बनवतो. अक्षरे ठळक आणि वाचायला सोपी असावीत, एका अंगठ्याने सहज बटने दाबता यावीत, मराठी भाषा स्वच्छ आणि सुंदर दिसावी, फोटो जास्त डेटा न खाता वेगाने उघडावेत आणि पानावर विनाकारण गोंधळ नसावा — या छोट्या छोट्या गोष्टींवर मेहनत घेतली की अ‍ॅप वापरणाऱ्याला अजिबात त्रास होत नाही.",
+                        "## स्थानिक व्यवसाय, शाळा आणि मंडळांसाठीही मोठी संधी",
+                        "फक्त ग्रामपंचायतच नाही, तर आपल्या तालुक्यातील किराणा व कृषी सेवा केंद्रे, मेडिकल, क्लासेस, शाळा, पतसंस्था, मंडळे आणि ट्रॅव्हल्स व्यावसायिक यांच्यासाठीही PWA अ‍ॅप्स खूप उपयोगी ठरू शकतात. ग्राहकांना नवीन दरपत्रक, सेवा, संपर्क आणि लोकेशन एका क्लिकवर मिळते. कोणीही फोनवर आयकॉन सेव्ह करून ठेवू शकतो आणि गरज पडेल तेव्हा थेट व्हॉट्सअ‍ॅपवर ऑर्डर किंवा चौकशी करू शकतो.",
+                        "## पुढचा काळ साध्या आणि वेगवान वेब अ‍ॅप्सचाच आहे",
+                        "आज लोक कंटाळले आहेत प्रत्येक छोट्या कामासाठी वेगवेगळी पन्नास अ‍ॅप्स फोनमध्ये भरून ठेवायला. ज्या गोष्टी ब्राउझरमधून दोन सेकंदांत आणि अ‍ॅपसारख्या सहजतेने होतात, त्यांनाच लोक पसंती देतात. म्हणूनच जर तुम्ही तुमच्या गावासाठी, दुकानासाठी, क्लासेससाठी किंवा संस्थेसाठी एखादे डिजिटल साधन बनवण्याचा विचार करत असाल, तर महागड्या आणि जड अ‍ॅप्सच्या मागे न लागता एक स्वच्छ, वेगवान आणि मोबाईल-फर्स्ट PWA नक्की निवडा. गावच्या माणसाचा डेटा, मेमरी आणि वेळ — तिन्ही वाचवण्याचा हाच खरा आणि शाश्वत मार्ग आहे!"
+                  ],
+                  "en": [
+                        "Pick up almost any smartphone in a village and you will spot the same warning at the top: 'Storage Space Running Out'. Between daily WhatsApp photos, family videos, and a handful of heavy apps, there is rarely room left to download an 80 MB app from the Play Store.",
+                        "Patchy rural networks and shared family data packs make it even harder. Asking someone to open the Play Store, download a massive package, sign in, and keep updating it every month means most people simply give up.",
+                        "## What a PWA Means in Plain Words",
+                        "A Progressive Web App (PWA) is a website that feels and works just like a native mobile app. Someone taps a WhatsApp link, the portal opens in seconds, and one tap on 'Install App' places its icon right on their home screen — using less than 1–2 MB of storage.",
+                        "## Fast on Slow Networks, Zero Update Hassle",
+                        "With a Service Worker caching essential pages, PWAs open rapidly even on weak signals — and tools like my Personal Expense Tracker work completely offline right from the farm. Better yet, updates happen silently in the background without forcing anyone to re-download anything.",
+                        "One clean codebase works seamlessly across Android, iPhone, and desktop without expensive store fees. That is why gpnipani.online, darshansetu.live, and my local tools are all built mobile-first as PWAs — respecting rural users' storage, data, and time."
+                  ]
+            }
       },
       {
-        id: 'village-builder',
-        tag: { mr: 'अनुभव • प्रवास', en: 'Builder Notes' },
-        date: { mr: 'ऑक्टोबर २०२६ • ३ मिनिटे वाचन', en: 'Oct 2026 • 3 min read' },
-        title: {
-          mr: 'गावातून वेब डेव्हलपमेंट सुरू करताना मला मिळालेले ३ महत्त्वाचे धडे',
-          en: '3 Practical Lessons from Building Real Web Portals from My Village'
-        },
-        excerpt: {
-          mr: 'स्थानिक गरज ओळखणे, सोपे डिझाइन ठेवणे आणि मराठी भाषेत तंत्रज्ञान उपलब्ध करून देणे यातून खरे प्रोडक्ट कसे घडते.',
-          en: 'Identifying local needs, keeping interfaces simple, and building Marathi-first tools that people actually use.'
-        },
-        body: {
-          mr: [
-            '१. मोठी कल्पना नाही तर खरी गरज निवडा: गावातील लोकांना नेमकी कोणती माहिती शोधताना अडचण येते, हे पाहूनच पहिल्या प्रोजेक्टची दिशा ठरली.',
-            '२. साधेपणा हीच खरी ताकद: अ‍ॅप कितीही प्रगत असले तरी सामान्य माणसाला ते सहज वापरता आले पाहिजे, म्हणूनच मराठी भाषा आणि स्वच्छ मांडणीवर भर दिला.',
-            '३. सतत सुधारणा करा: युजर्सच्या अभिप्रायानुसार प्रत्येक आवृत्तीत छोटे छोटे बदल करत गेल्यास पोर्टल अधिक विश्वासार्ह बनते.'
-          ],
-          en: [
-            '1. Solve a real local problem: Observing what villagers genuinely struggle to access online shaped every feature I built.',
-            '2. Simplicity wins: Even powerful tools should feel effortless for first-time smartphone users, which is why Marathi-first labels and clean layouts matter.',
-            '3. Iterate with real feedback: Listening to citizens and officials and refining each release steadily builds lasting trust.'
-          ]
-        }
+            "id": "village-builder",
+            "tag": {
+                  "mr": "अनुभव • प्रवास",
+                  "en": "Builder Notes"
+            },
+            "date": {
+                  "mr": "ऑक्टोबर २०२६ • १२ मिनिटे वाचन",
+                  "en": "Oct 2026 • 7 min read"
+            },
+            "title": {
+                  "mr": "गावातून वेब डेव्हलपमेंट सुरू करताना मला मिळालेले ३ महत्त्वाचे धडे",
+                  "en": "3 Practical Lessons from Building Real Web Portals from My Village"
+            },
+            "excerpt": {
+                  "mr": "मोठ्या शहरात किंवा मोठ्या आयटी कंपनीत न जाता पिंपळगाव निपाणीत बसून खरी वेब पोर्टल्स घडवताना आलेल्या अडचणी, चुका आणि त्यातून शिकलेले तीन मोलाचे धडे.",
+                  "en": "Honest lessons learned while building real-world Marathi web portals right from my village — without a big city office or a large team."
+            },
+            "body": {
+                  "mr": [
+                        "बऱ्याचदा आपल्या गावाकडच्या तरुणांना वाटते की कॉम्प्युटर, कोडिंग किंवा वेबसाईट बनवणे म्हणजे फक्त पुणे-मुंबईच्या काचेच्या मोठ्या इमारतींमध्ये बसूनच करता येते. आपल्या गावात राहून आपण काय मोठे करू शकणार? सुरुवातीला मलाही कधीकधी तसेच वाटायचे. अहिल्यानगर जिल्ह्यातील अकोले तालुक्यात असलेल्या पिंपळगाव निपाणीसारख्या शांत गावात बसून जेव्हा मी पहिल्यांदा HTML आणि CSS च्या फाईली उघडल्या, तेव्हा आसपास कोणीही सॉफ्टवेअर इंजिनियर नव्हता ज्याला जाऊन विचारावे की 'दादा, ही एरर कशी काढायची?' किंवा 'हे डिझाइन मोबाईलवर वाकडे का दिसतेय?'.",
+                        "कधी रात्री अकरा वाजता नेमका कोड व्यवस्थित चालायला लागला की गावातली लाईट जायची, कधी मोबाईलचा हॉटस्पॉट धीमा चालायचा, तर कधी आसपासचे लोक हसून विचारायचे, 'अरे अनिल, काय दिवसभर मोबाईल आणि स्क्रीनमध्ये डोके घालून बसलेला असतोस? यातून काय मिळणार आहे?'. मनात शंका यायच्या, कधीकधी निराशाही यायची. पण एक गोष्ट मात्र माझ्याकडे होती — शिकण्याची जिद्द आणि गावातल्या माणसांच्या रोजच्या अडचणींची खरी जाण.",
+                        "रात्री गाव शांत झाल्यावर प्रयोग करत करत मी एक एक गोष्ट शिकत गेलो. अनेकदा कोड बिघडायचा, बटण दाबले की काहीच व्हायचे नाही, पूर्ण रात्र जागून बनवलेले पान सकाळी जुन्या अँड्रॉइड फोनवर उघडले की सगळे अक्षर एकमेकांत गुंतायचे. पण त्या प्रत्येक चुकीने मला एखाद्या मोठ्या कॉलेजपेक्षा जास्त शिकवले. आज मागे वळून पाहताना मला वाटते की गावातून सुरू केलेल्या या प्रवासात मला तीन असे धडे मिळाले, जे कोणत्याही पुस्तकात किंवा महागड्या कोर्समध्ये सापडणार नाहीत.",
+                        "## पहिला धडा: मोठी कल्पना नको, तुमच्या आसपासची खरी गरज निवडा",
+                        "सुरुवातीला कोणीही कोडिंग शिकायला लागले की मनात खूप मोठ्या कल्पना येतात — आपण फेसबुकसारखे काहीतरी बनवू, किंवा अ‍ॅमेझॉनसारखे अ‍ॅप बनवू, किंवा रातोरात मोठा स्टार्टअप उभा करू! मीसुद्धा सुरुवातीला अशाच मोठ्या गोष्टींचा विचार करायचो. पण लवकरच लक्षात आले की ज्या गोष्टी आधीच हजारो कोटींच्या कंपन्यांनी बनवल्या आहेत, त्यांची नक्कल करण्यात काहीच अर्थ नाही.",
+                        "त्याऐवजी मी माझ्याच गावाकडे आणि परिसराकडे डोळे उघडून पाहिले. मला दिसले की गावातल्या लोकांना ग्रामपंचायतीच्या योजना आणि दाखल्यांच्या अर्जांची माहिती शोधताना खूप त्रास होतोय. घरचा आणि शेतीचा हिशेब ठेवायला साधे मराठी अ‍ॅप नाही, ज्यात पगार, व्यवसाय आणि शेतीचा खर्च वेगवेगळा लिहिता येईल आणि इंटरनेट नसतानाही चालेल. गावातील वृद्ध मंडळींना सकाळी मंदिरांचे लाईव्ह दर्शन आणि मराठी पंचांग एकाच ठिकाणी बघायचे असते, पण त्यांना यूट्यूबवर शोधता येत नाही. गावाची संस्कृती, संतूआई देवीची परंपरा आणि गावाचे सौंदर्य डिजिटल जगासमोर आणायचे होते.",
+                        "बस्स! तिथेच मला माझ्या कामाची खरी दिशा सापडली. मी स्वतःच्या गावासाठी gpnipani.online बनवले, रोजच्या खर्चासाठी Personal Expense Tracker बनवला, भक्तांसाठी darshansetu.live उभे केले आणि गावाच्या अभिमानासाठी 'I Love Pimpalgaon Nipani' हे पेज सुरू केले. यातून एक मोठा धडा मिळाला — तुम्ही कुठे राहता यापेक्षा तुम्ही कोणाची अडचण सोडवता हे जास्त महत्त्वाचे आहे. आपल्या गावात, तालुक्यात, परिसरात अशा शेकडो छोट्या गरजा आहेत, ज्यांच्याकडे मोठ्या आयटी कंपन्यांचे लक्षच जात नाही. तिथेच आपल्यासारख्या स्थानिक डेव्हलपर्ससाठी खरी संधी आणि खरा सन्मान आहे.",
+                        "## दुसरा धडा: साधेपणा हीच सगळ्यात मोठी ताकद आहे",
+                        "नवीन डेव्हलपर असताना आपल्याला वाटते की वेबसाईटवर जितके जास्त रंग, फिरणारे अ‍ॅनिमेशन, चमकणारे बॉक्स आणि अवघड इंग्लिश शब्द टाकू, तितकी ती भारी दिसेल. मीसुद्धा सुरुवातीला तसेच केले होते! एकदा मी एक पान बनवून मोठ्या उत्साहाने गावातल्या एका काकांना दाखवले आणि विचारले, 'काका, कसे वाटतेय?' काका दोन मिनिटे स्क्रीनकडे बारीक डोळे करून बघत राहिले आणि म्हणाले, 'अरे अनिल, दिसायला तर लय छान आहे रे, पण याच्यात अर्ज कुठे दाबायचा तेच कळत नाहीये!'",
+                        "त्या एका साध्या वाक्याने माझे डोळे उघडले. त्या दिवशी मला आयुष्यातला सगळ्यात मोठा डिझाइनचा धडा मिळाला — तंत्रज्ञान हे स्वतःची हुशारी मिरवण्यासाठी नसते, ते समोरच्या माणसाचे काम सोपे करण्यासाठी असते. जर एखाद्या शेतकऱ्याला, गृहिणीला किंवा वयस्कर माणसाला तुमच्या पोर्टलवर हवे ते बटन पाच सेकंदांत सापडले नाही, तर ते डिझाइन कितीही महागडे किंवा आधुनिक असले तरी त्याचा काहीच उपयोग नाही.",
+                        "त्यानंतर मी माझा पूर्ण दृष्टिकोन बदलला. प्रत्येक प्रोजेक्टमध्ये मराठी भाषेला पहिला मान दिला आणि सोबत ज्यांना इंग्लिश हवे त्यांच्यासाठी एका क्लिकवर भाषा बदलण्याची सोय ठेवली. अक्षरे मोठी, वाचायला गोड आणि स्पष्ट ठेवली. मुख्य बटने ठळक रंगात दिली. अनावश्यक किचकट फॉर्म काढून टाकले. प्रत्येक नवीन बदल आधी मी स्वतःच्या साध्या मोबाईलवर उघडून पाहतो — 'मला जर कोडिंग येत नसते, तर मला हे समजले असते का?' हा प्रश्न स्वतःला विचारतो. साधेपणा आणणे हे खरं तर सगळ्यात अवघड काम असते, पण एकदा ते जमले की लोक तुमचे अ‍ॅप मनापासून वापरतात.",
+                        "## तिसरा धडा: पहिल्याच दिवशी परिपूर्ण होण्याची वाट पाहू नका — सुधारत जा!",
+                        "अनेक जण एक मोठी चूक करतात — 'सगळे १०० टक्के परिपूर्ण झाल्याशिवाय मी कोणालाच दाखवणार नाही.' असे म्हणता म्हणता महिने निघून जातात, उत्साह थंडावतो आणि प्रोजेक्ट कधीच लोकांपर्यंत पोहोचत नाही. मीसुद्धा सुरुवातीला खूप घाबरायचो की लोकांना आवडेल का? कोणी चुका काढल्या तर काय होईल? हसतील का?",
+                        "पण जेव्हा मी gpnipani.online ची पहिली साधी आवृत्ती धैर्य करून गावात शेअर केली, तेव्हा खरी जादू घडली. लोकांनी वापरले आणि स्वतःहून आपुलकीने सूचना दिल्या — 'भाऊ, यात पाणीपट्टीची माहिती जोड', 'अमूक दाखल्याचा अर्ज ठेव', 'बॅनर बनवायची सोय करता येईल का?', 'मराठी फॉन्ट अजून वाचायला छान कर'. लोकांच्या या छोट्या छोट्या अभिप्रायातूनच पोर्टल एका आवृत्तीतून दुसऱ्या आवृत्तीत घडत गेले आणि आज इतके प्रगत व उपयुक्त बनले आहे.",
+                        "तीच गोष्ट माझ्या वैयक्तिक पोर्टफोलिओची आणि इतर अ‍ॅप्सची! प्रत्येक वेळी स्वतः वापरून पाहिल्यावर जाणवते की इथे मेनू अजून चांगला करता येईल, इथे वेळ एका ओळीत बसवायला हवी, इथे फूटर अजून देखणा दिसेल. मग लगेच बदल करायचा आणि पुन्हा तपासून पाहायचे. या सतत सुधारणा करण्याच्या सवयीमुळेच आज मी कोणत्याही नवीन कामाची भीती न बाळगता आत्मविश्वासाने प्रोजेक्ट पूर्ण करू शकतो.",
+                        "## गावातील अनुभवातूनच मिळालेली खऱ्या डिझाइनची समज",
+                        "अजून एक गोष्ट मला या प्रवासात जाणवली — जेव्हा मी 'I Love Pimpalgaon Nipani' साठी गावचे फोटो, मंदिराची परंपरा आणि मराठी पोस्ट्स तयार करायचो, तेव्हा मला रंगसंगती, अक्षरांची मांडणी आणि लोकांना काय भावते याची नैसर्गिक समज आली. कोणतेही महागडे सॉफ्टवेअर नसतानाही मनापासून केलेले काम लोकांच्या पसंतीस उतरते, हे मी स्वतः पाहिले. तीच दृष्टी मला वेबसाईट आणि अ‍ॅप डिझाइन करताना खूप कामी आली.",
+                        "गावाकडे आपण एकमेकांना ओळखतो, एकमेकांच्या अडीअडचणीला धावून जातो. हीच आपुलकी जर आपल्या डिजिटल कामात आली, तर आपण फक्त 'क्लायंट' आणि 'डेव्हलपर' राहत नाही, तर गावाच्या विकासातील भागीदार बनतो. मला अनेकदा तालुक्यातून आणि जिल्ह्यातून फोन येतात — कोणी स्वतःच्या गावासाठी पोर्टल बनवायला विचारते, तर कोणी स्वतःच्या व्यवसायासाठी साधी वेबसाईट हवी म्हणते. तेव्हा जाणवते की गावात राहूनही आपण आपल्या कामाची वेगळी ओळख नक्की निर्माण करू शकतो.",
+                        "## गावातील इतर तरुणांसाठी मनापासून दोन शब्द",
+                        "जर तुम्हीही एखाद्या गावात राहता आणि तुम्हाला तंत्रज्ञानाची, मोबाईलची किंवा वेबसाईट बनवण्याची आवड आहे, तर स्वतःला कधीच कमी समजू नका. आज इंटरनेटने गाव आणि शहर यांच्यातली भिंत पूर्णपणे तोडून टाकली आहे. जे ज्ञान पुण्यात, मुंबईत किंवा बेंगळुरूमध्ये बसलेल्या तरुणाकडे आहे, तेच ज्ञान तुमच्या हातातल्या फोनवर आणि लॅपटॉपवर उपलब्ध आहे. फरक फक्त इतकाच आहे की तुम्ही त्याचा वापर वेळ घालवण्यासाठी करता की काहीतरी नवीन घडवण्यासाठी!",
+                        "सुरुवात लहान करा. पहिल्याच दिवशी मोठी वेबसाईट बनवायचा अट्टाहास धरू नका. तुमच्या गावातल्या एखाद्या दुकानासाठी, शाळेसाठी, मंदिरासाठी किंवा स्वतःच्या घरच्या खर्चाचा हिशेब ठेवण्यासाठी एखादे छोटेसे पान बनवून बघा. अडचणी येतील, कधी कंटाळा येईल, कधी रात्री जागून केलेले काम बिघडेल, काही लोक चेष्टाही करतील. पण हार मानू नका. ज्या दिवशी तुम्ही बनवलेले काम गावातल्या चार लोकांच्या प्रत्यक्ष उपयोगात येईल, त्या दिवशी तेच लोक तुमचे कौतुक करतील आणि तुमचा अभिमान बाळगतील.",
+                        "माझा प्रवास अजून संपलेला नाही — उलट आता कुठे खऱ्या अर्थाने सुरू झाला आहे. पिंपळगाव निपाणीतून सुरू झालेले हे काम अकोले तालुका आणि संपूर्ण महाराष्ट्रातील गावागावांपर्यंत पोहोचवायचे आहे. गावातल्या सामान्य माणसाच्या हातात साधे, सुंदर आणि खात्रीशीर तंत्रज्ञान देणे हेच माझे ध्येय आहे. जर तुमचेही असेच काही डिजिटल स्वप्न असेल, तर आपण एकत्र मिळून ते नक्की साकार करू!"
+                  ],
+                  "en": [
+                        "Growing up in Pimpalgaon Nipani in Akole taluka, it is easy to assume that real software development only happens inside glass towers in Pune or Mumbai. When I opened my very first HTML and CSS files in the village, there was no senior engineer next door to ask when something broke.",
+                        "Power cuts interrupted late-night coding sessions, mobile hotspots slowed down, and friends occasionally joked about staring at a screen all day. What I did have was curiosity and a front-row seat to real rural problems. Looking back after building live portals and apps from my village, three honest lessons stand out above everything else.",
+                        "## 1. Pick a Real Local Need Instead of a Giant Buzzword",
+                        "Every beginner dreams of building the next giant social network. I quickly realized there is far more meaning in solving everyday problems right outside your door — helping villagers find Gram Panchayat forms on gpnipani.online, tracking daily farming and household budgets offline, or bringing live temple darshan and Marathi Panchang together on darshansetu.live.",
+                        "## 2. Simplicity Beats Flashy Complexity Every Single Time",
+                        "Early on, I showed a colorful prototype to a village elder. He stared at it and said, 'It looks nice, Anil, but where do I tap for the form?' That single moment changed how I design forever. Clear Marathi labels, readable typography, and zero clutter matter infinitely more than fancy animations.",
+                        "## 3. Launch Simple and Improve with Real Feedback",
+                        "Waiting for 100% perfection means your project never leaves your laptop. Every major improvement in my portals came from real people using them and pointing out what would help them next. If you are a young person in a village with a phone and curiosity, start small — the internet has already erased the distance between villages and big cities."
+                  ]
+            }
       }
-    ];
+];
 
     const i18n = {
       mr: {
@@ -1084,11 +1181,16 @@
         navContact: 'संपर्क',
         headerCta: 'खर्च अंदाज',
         drawerElsewhere: 'इतरत्र • ELSEWHERE',
-        drawerThemes: 'थीम निवडा • THEME',
-        themeCrimson: 'क्रिमसन (डिफॉल्ट)',
-        themeSapphire: 'मिडनाईट सफायर',
-        themeEmerald: 'एमराल्ड डार्क',
-        themeAmber: 'अँबर गोल्ड',
+        footerBio: 'गावापासून डिजिटल जगापर्यंत — सोप्या मराठीत, सामान्य लोकांच्या खऱ्या उपयोगाची वेब पोर्टल्स आणि अ‍ॅप्स.',
+        footerExplore: 'विभाग • EXPLORE',
+        footerElsewhere: 'इतरत्र • ELSEWHERE',
+        footerAppTitle: 'वेब अ‍ॅप • THE APP',
+        footerInstallPwa: 'अ‍ॅप इन्स्टॉल करा (PWA)',
+        footerContactTitle: 'संपर्क • CONTACT',
+        footerWaLink: 'WhatsApp वर बोला',
+        footerCopyright: '© 2026 अनिल भाऊराव तोरमल. सर्व हक्क राखीव.',
+        footerMotto: 'पिंपळगाव निपाणी, ता. अकोले — गावाचा डिजिटल प्रवास.',
+        toastPwaHint: 'अ‍ॅप इन्स्टॉल करण्यासाठी ब्राउझर मेनू (⋮) मधून "Add to Home Screen" निवडा.',
         installApp: 'अ‍ॅप इन्स्टॉल करा',
         statusBadge: 'नवीन प्रोजेक्ट्ससाठी उपलब्ध',
         heroGreeting: 'नमस्कार, मी',
@@ -1201,11 +1303,16 @@
         navContact: 'Contact',
         headerCta: 'Get Quote',
         drawerElsewhere: 'ELSEWHERE',
-        drawerThemes: 'SELECT THEME',
-        themeCrimson: 'Crimson (Default)',
-        themeSapphire: 'Midnight Sapphire',
-        themeEmerald: 'Emerald Dark',
-        themeAmber: 'Amber Gold',
+        footerBio: 'From village roots to modern digital tools — fast, simple Marathi & English web portals built for real people.',
+        footerExplore: 'EXPLORE',
+        footerElsewhere: 'ELSEWHERE',
+        footerAppTitle: 'THE APP',
+        footerInstallPwa: 'Install Web App (PWA)',
+        footerContactTitle: 'CONTACT',
+        footerWaLink: 'Chat on WhatsApp',
+        footerCopyright: '© 2026 Anil Bhaurao Tormal. All rights reserved.',
+        footerMotto: 'Pimpalgaon Nipani, Akole — Building digital tools for rural Maharashtra.',
+        toastPwaHint: 'Open browser menu (⋮) and tap "Add to Home Screen" to install.',
         installApp: 'Install App',
         statusBadge: 'Available for work',
         heroGreeting: "Hello, I'm",
@@ -1441,7 +1548,14 @@
       document.getElementById('modalBlogMeta').textContent = `${post.tag[currentLang]} • ${post.date[currentLang]}`;
       document.getElementById('modalBlogTitle').textContent = post.title[currentLang];
       const bodyEl = document.getElementById('modalBlogBody');
-      bodyEl.innerHTML = post.body[currentLang].map(p => `<p>${p}</p>`).join('');
+      bodyEl.innerHTML = post.body[currentLang].map(p => {
+        if (p.startsWith('## ')) {
+          return `<h4 class="text-lg sm:text-xl font-bold text-white pt-3 pb-0.5">${p.slice(3)}</h4>`;
+        }
+        return `<p class="leading-7 sm:leading-8 text-zinc-300">${p}</p>`;
+      }).join('');
+      const modalCard = document.querySelector('#blogModal > div');
+      if (modalCard) modalCard.scrollTop = 0;
       const modal = document.getElementById('blogModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1460,24 +1574,6 @@
       unlockPageScroll();
     }
 
-    // 4-Theme Manager (Default: crimson)
-    const THEME_META_COLORS = {
-      crimson: '#0b0b0e',
-      sapphire: '#090b12',
-      emerald: '#080d0b',
-      amber: '#0d0b08'
-    };
-
-    function applyTheme(themeKey) {
-      const valid = THEME_META_COLORS[themeKey] ? themeKey : 'crimson';
-      document.documentElement.setAttribute('data-theme', valid);
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute('content', THEME_META_COLORS[valid]);
-      document.querySelectorAll('[data-theme-pick]').forEach(btn => {
-        btn.classList.toggle('is-active', btn.dataset.themePick === valid);
-      });
-      try { localStorage.setItem('at_portfolio_theme', valid); } catch (e) {}
-    }
 
     function renderBlogs() {
       const grid = document.getElementById('blogsGrid');
@@ -1516,7 +1612,7 @@
           minute: '2-digit',
           hour12: true
         });
-        document.getElementById('liveDayTime').textContent = `${dayStr} · ${timeStr} IST`;
+        document.getElementById('liveDayTime').textContent = `${dayStr} · ${timeStr}`;
       } catch (e) {
         document.getElementById('liveDayTime').textContent = now.toTimeString().slice(0, 5) + ' IST';
       }
@@ -1678,10 +1774,6 @@
           closeDrawer(false);
         }
       });
-    });
-
-    document.querySelectorAll('[data-theme-pick]').forEach(btn => {
-      btn.addEventListener('click', () => applyTheme(btn.dataset.themePick));
     });
 
     // Content & Media Protection (Disable Right-Click, Copy, Long-Press, Drag, DevTools Shortcuts)
@@ -1848,6 +1940,23 @@
       });
     }
 
+    const footerInstallBtn = document.getElementById('footerInstallBtn');
+    if (footerInstallBtn) {
+      footerInstallBtn.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          try { await deferredInstallPrompt.userChoice; } catch (err) {}
+          deferredInstallPrompt = null;
+          if (pwaInstallBtn) {
+            pwaInstallBtn.classList.add('hidden');
+            pwaInstallBtn.classList.remove('inline-flex');
+          }
+        } else {
+          showToast(i18n[currentLang].toastPwaHint);
+        }
+      });
+    }
+
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
       if (pwaInstallBtn) {
@@ -1858,12 +1967,9 @@
 
     (function init() {
       let savedLang = 'mr';
-      let savedTheme = 'crimson';
       try {
         savedLang = localStorage.getItem('at_portfolio_lang') || 'mr';
-        savedTheme = localStorage.getItem('at_portfolio_theme') || 'crimson';
       } catch (e) {}
-      applyTheme(savedTheme);
       applyLanguage(savedLang === 'en' ? 'en' : 'mr');
       updateClock();
       updateScrollProgress();

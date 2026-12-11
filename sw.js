@@ -1,17 +1,14 @@
-const CACHE_NAME = 'anil-tormal-portfolio-v2';
+const CACHE_NAME = 'anil-tormal-portfolio-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
       await cache.addAll(CORE_ASSETS);
-      // Optionally cache profile.jpg if present without failing install
       try {
         const res = await fetch('./profile.jpg');
         if (res && res.ok) await cache.put('./profile.jpg', res);
@@ -36,7 +33,6 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Network-first for page navigations so updates appear immediately when online
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
@@ -50,7 +46,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin assets: stale-while-revalidate
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req).then((cached) => {
