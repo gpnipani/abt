@@ -10,6 +10,35 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="अनिल तोरमल" />
+    <!-- SEO, Open Graph (WhatsApp/Social Preview) & Blog Schema -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Anil Bhaurao Tormal" />
+  <link rel="canonical" href="https://gpnipani.github.io/abt/blogs.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="अनिल भाऊराव तोरमल | Anil Tormal" />
+  <meta property="og:title" content="ब्लॉग्स व लेख | अनिल भाऊराव तोरमल" />
+  <meta property="og:description" content="गावातील डिजिटल प्रवास, ग्रामपंचायत वेब पोर्टल, मोबाईल अ‍ॅप्स आणि ग्रामीण तंत्रज्ञानावरील सविस्तर मराठी व इंग्रजी लेख." />
+  <meta property="og:url" content="https://gpnipani.github.io/abt/blogs.html" />
+  <meta property="og:image" content="https://gpnipani.github.io/abt/profile.jpg" />
+  <meta property="og:locale" content="mr_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@anilbtormal" />
+  <meta name="twitter:title" content="ब्लॉग्स व लेख | अनिल भाऊराव तोरमल" />
+  <meta name="twitter:description" content="गावातील डिजिटल प्रवास, ग्रामपंचायत वेब पोर्टल व ग्रामीण तंत्रज्ञानावरील सविस्तर लेख." />
+  <meta name="twitter:image" content="https://gpnipani.github.io/abt/profile.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "अनिल भाऊराव तोरमल — ब्लॉग्स व लेख",
+    "url": "https://gpnipani.github.io/abt/blogs.html",
+    "author": {
+      "@type": "Person",
+      "name": "Anil Bhaurao Tormal",
+      "url": "https://gpnipani.github.io/abt/"
+    }
+  }
+  </script>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/jpeg" href="./profile.jpg" />
   <link rel="apple-touch-icon" href="./profile.jpg" />
@@ -31,6 +60,11 @@
         if (saved === 'en') {
           document.documentElement.lang = 'en';
           document.documentElement.classList.add('lang-pending');
+        }
+        var apRaw = localStorage.getItem('at_live_appearance_v1');
+        if (apRaw) {
+          var ap = JSON.parse(apRaw);
+          if (ap && ap.theme && ap.theme !== 'crimson') document.documentElement.setAttribute('data-theme', ap.theme);
         }
       } catch (e) {}
     })();
@@ -254,6 +288,51 @@
     ::-webkit-scrollbar-track { background: #0c0c0e; }
     ::-webkit-scrollbar-thumb { background: #272730; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #3f3f4e; }
+
+    /* 4 Additional Admin-Selectable Dark Themes (Pure CSS Variables — Zero Lag) */
+    :root {
+      --font-mr-body: 'Kalam', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mr-heading: 'Kalam', 'Space Grotesk', sans-serif;
+      --font-en-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-en-heading: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    }
+    html[data-theme="indigo"] {
+      --accent: #6366f1;
+      --accent-hover: #7578f6;
+      --accent-glow: rgba(99, 102, 241, 0.28);
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-border: rgba(99, 102, 241, 0.35);
+      --accent-text: #c7d2fe;
+    }
+    html[data-theme="emerald"] {
+      --accent: #10b981;
+      --accent-hover: #22c991;
+      --accent-glow: rgba(16, 185, 129, 0.28);
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.35);
+      --accent-text: #a7f3d0;
+    }
+    html[data-theme="amber"] {
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-glow: rgba(245, 158, 11, 0.28);
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-border: rgba(245, 158, 11, 0.35);
+      --accent-text: #fde68a;
+    }
+    html[data-theme="violet"] {
+      --accent: #a855f7;
+      --accent-hover: #b86ef9;
+      --accent-glow: rgba(168, 85, 247, 0.28);
+      --accent-soft: rgba(168, 85, 247, 0.14);
+      --accent-border: rgba(168, 85, 247, 0.35);
+      --accent-text: #e9d5ff;
+    }
+    html[lang="mr"] body { font-family: var(--font-mr-body) !important; }
+    html[lang="mr"] h1, html[lang="mr"] h2, html[lang="mr"] h3, html[lang="mr"] h4 { font-family: var(--font-mr-heading) !important; }
+    html[lang="en"] body { font-family: var(--font-en-body) !important; }
+    html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] h4 { font-family: var(--font-en-heading) !important; }
+
   </style>
 </head>
 <body class="antialiased selection:bg-[#e8453c]/30 selection:text-white">
@@ -324,6 +403,18 @@
   <div id="scrollProgress"></div>
 
   <!-- Sticky Header (Identical to index.html) -->
+    <!-- Admin-Controlled Top Announcement Bar -->
+  <div id="announcementBar" class="hidden bg-[#14141a] border-b border-[#262632] text-zinc-100">
+    <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-2 flex items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <span class="w-2 h-2 rounded-full accent-bg shrink-0"></span>
+        <span id="announcementText" class="font-semibold text-zinc-100"></span>
+        <a id="announcementLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden font-bold accent-text hover:underline shrink-0">पहा →</a>
+      </div>
+      <button id="dismissAnnouncementBtn" type="button" class="w-6 h-6 rounded-full hover:bg-zinc-800 text-zinc-400 hover:text-white inline-flex items-center justify-center shrink-0 cursor-pointer" aria-label="Close announcement">×</button>
+    </div>
+  </div>
+
   <header class="sticky top-0 z-40 bg-[#0d0d10] border-b border-[#222229] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.9)]">
     <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 h-[68px] flex items-center justify-between gap-3">
       <!-- Left: Circular Avatar + Larger Two-Tone Brand Name -->
@@ -962,6 +1053,7 @@
       if (drawerLangBtn) drawerLangBtn.textContent = currentLang === 'mr' ? 'Switch to English' : 'मराठीत पहा';
       document.title = currentLang === 'mr' ? 'ब्लॉग्स व लेख | अनिल भाऊराव तोरमल' : 'Blogs & Articles | Anil Bhaurao Tormal';
       document.documentElement.classList.remove('lang-pending');
+      if (window.PORTFOLIO_FIREBASE) { const cachedAp = liveAppearanceData || window.PORTFOLIO_FIREBASE.readCache('at_live_appearance_v1'); if (cachedAp) window.PORTFOLIO_FIREBASE.applyAppearance(cachedAp, currentLang); }
       try { localStorage.setItem('at_portfolio_lang', currentLang); } catch (e) {}
       renderBlogList();
     }
@@ -1057,6 +1149,7 @@
             window.PORTFOLIO_FIREBASE.loadLiveSiteConfig(),
             window.PORTFOLIO_FIREBASE.loadLiveBlogs()
           ]);
+          if (cfg && cfg.appearance) { liveAppearanceData = cfg.appearance; window.PORTFOLIO_FIREBASE.applyAppearance(cfg.appearance, currentLang); }
           if (cfg && cfg.profilePhotoUrl && safeLink(cfg.profilePhotoUrl) !== '#') {
             document.querySelectorAll('.profile-img-sync').forEach(img => {
               img.src = cfg.profilePhotoUrl;

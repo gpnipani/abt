@@ -253,6 +253,7 @@
         <button type="button" class="tab-btn is-active" data-tab="blogsTab">ब्लॉग्स मॅनेजर</button>
         <button type="button" class="tab-btn" data-tab="siteTab">प्रोफाईल व मुख्य सेटिंग्ज</button>
         <button type="button" class="tab-btn" data-tab="projectsTab">प्रोजेक्ट्स</button>
+        <button type="button" class="tab-btn" data-tab="appearanceTab">डिझाईन व थीम</button>
         <button type="button" class="tab-btn" data-tab="cloudinaryTab">Cloudinary व Security Rules</button>
       </div>
 
@@ -452,7 +453,121 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 4: CLOUDINARY & SECURITY RULES ==================== -->
+      <!-- ==================== TAB 4: APPEARANCE (5 THEMES + 5-5 FONTS + ANNOUNCEMENT + SECTIONS) ==================== -->
+      <div id="appearanceTab" class="tab-panel hidden space-y-6 max-w-4xl">
+        <div class="bento-tile p-5 sm:p-7 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-extrabold text-white">थीम, फॉन्ट्स आणि पोर्टल डिझाईन</h3>
+              <p class="text-xs sm:text-sm text-zinc-400">येथून बदल केल्यावर संपूर्ण वेब पोर्टल लगेच नवीन थीम व फॉन्टमध्ये दिसेल — व्हिजिटर्सना कोणतेही स्विच दिसणार नाही आणि साईट तितकीच हलकी राहील.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-semibold">झिरो-लॅग सेटिंग्ज</span>
+          </div>
+
+          <!-- 5 Theme Cards -->
+          <div class="space-y-3">
+            <label class="field-label">१. कलर थीम निवडा (१ डीफॉल्ट + ४ नवीन डार्क पॅलेट्स)</label>
+            <div id="themePickerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <button type="button" data-theme-opt="crimson" class="theme-card p-3.5 rounded-2xl border border-[#e8453c] bg-[#161216] text-left flex items-center gap-3 transition cursor-pointer">
+                <span class="w-9 h-9 rounded-xl shrink-0 border border-white/15" style="background: linear-gradient(135deg, #e8453c 55%, #2f6bff 100%);"></span>
+                <div>
+                  <p class="text-sm font-bold text-white">क्रिमझन डार्क (Default)</p>
+                  <p class="text-[11px] text-zinc-400">मूळ कोरल रेड + मरून ग्लो</p>
+                </div>
+              </button>
+              <button type="button" data-theme-opt="indigo" class="theme-card p-3.5 rounded-2xl border border-[#2a2a34] bg-[#12131c] text-left flex items-center gap-3 transition cursor-pointer">
+                <span class="w-9 h-9 rounded-xl shrink-0 border border-white/15" style="background: linear-gradient(135deg, #6366f1 55%, #0ea5e9 100%);"></span>
+                <div>
+                  <p class="text-sm font-bold text-white">रॉयल इंडिगो</p>
+                  <p class="text-[11px] text-zinc-400">टेक मॉडर्न इंडिगो + सायन</p>
+                </div>
+              </button>
+              <button type="button" data-theme-opt="emerald" class="theme-card p-3.5 rounded-2xl border border-[#2a2a34] bg-[#101815] text-left flex items-center gap-3 transition cursor-pointer">
+                <span class="w-9 h-9 rounded-xl shrink-0 border border-white/15" style="background: linear-gradient(135deg, #10b981 55%, #059669 100%);"></span>
+                <div>
+                  <p class="text-sm font-bold text-white">एमराल्ड फॉरेस्ट</p>
+                  <p class="text-[11px] text-zinc-400">ग्रामीण व निसर्ग पाचू हिरवा</p>
+                </div>
+              </button>
+              <button type="button" data-theme-opt="amber" class="theme-card p-3.5 rounded-2xl border border-[#2a2a34] bg-[#19150f] text-left flex items-center gap-3 transition cursor-pointer">
+                <span class="w-9 h-9 rounded-xl shrink-0 border border-white/15" style="background: linear-gradient(135deg, #f59e0b 55%, #d97706 100%);"></span>
+                <div>
+                  <p class="text-sm font-bold text-white">रॉयल गोल्ड / अँबर</p>
+                  <p class="text-[11px] text-zinc-400">प्रीमियम व उत्सवी सॅफरन गोल्ड</p>
+                </div>
+              </button>
+              <button type="button" data-theme-opt="violet" class="theme-card p-3.5 rounded-2xl border border-[#2a2a34] bg-[#16111c] text-left flex items-center gap-3 transition cursor-pointer">
+                <span class="w-9 h-9 rounded-xl shrink-0 border border-white/15" style="background: linear-gradient(135deg, #a855f7 55%, #3b82f6 100%);"></span>
+                <div>
+                  <p class="text-sm font-bold text-white">मिडनाईट व्हायोलेट</p>
+                  <p class="text-[11px] text-zinc-400">क्रिएटिव्ह रॉयल पर्पल ग्लो</p>
+                </div>
+              </button>
+            </div>
+            <input type="hidden" id="selectedThemeInput" value="crimson" />
+          </div>
+
+          <!-- 5 Marathi + 5 English Fonts -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#252530]">
+            <div>
+              <label class="field-label" for="fontMrSelect">२. मराठी फॉन्ट निवडा (५ पर्याय)</label>
+              <select id="fontMrSelect" class="field-input">
+                <option value="kalam">Kalam — मूळ हस्तलिखित आपुलकीचा लूक (Default)</option>
+                <option value="noto">Noto Sans Devanagari — सर्वात स्वच्छ व आधुनिक</option>
+                <option value="mukta">Mukta — प्रोफेशनल व समतोल</option>
+                <option value="tiro">Tiro Devanagari Marathi — क्लासिक ब्लॉग लूक</option>
+                <option value="yatra">Yatra One + Noto — ठळक आकर्षक हेडिंग्ज</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="fontEnSelect">३. इंग्रजी फॉन्ट निवडा (५ पर्याय)</label>
+              <select id="fontEnSelect" class="field-input font-sans-clean">
+                <option value="space">Space Grotesk + Plus Jakarta (Default)</option>
+                <option value="inter">Inter — Clean & Minimal</option>
+                <option value="poppins">Poppins — Modern Rounded</option>
+                <option value="outfit">Outfit — Premium Portfolio</option>
+                <option value="editorial">Merriweather + DM Sans — Editorial Blog</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Top Announcement Bar (ON/OFF + Marathi Auto-Translate) -->
+          <div class="p-4 rounded-2xl bg-[#101015] border border-[#252530] space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <p class="text-sm font-bold text-white">४. टॉप सूचना पट्टी (Announcement Bar)</p>
+                <p class="text-xs text-zinc-400">सण-शुभेच्छा किंवा महत्त्वाची सूचना हेडरच्या वर दाखवा (मराठीत लिहा — इंग्रजीत ऑटो-ट्रान्सलेट होईल).</p>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-zinc-200 cursor-pointer shrink-0">
+                <input id="announceEnabled" type="checkbox" class="w-4 h-4 accent-[#e8453c]" />
+                <span>चालू करा</span>
+              </label>
+            </div>
+            <input id="announceTextMr" type="text" placeholder="उदा. नवीन ग्रामपंचायत वेब पोर्टल डेमो आता उपलब्ध आहे!" class="field-input" />
+            <input id="announceLinkUrl" type="url" placeholder="पर्यायी लिंक URL (उदा. https://gpnipani.online — रिकामे ठेवता येते)" class="field-input font-mono-keep text-xs" />
+          </div>
+
+          <!-- Section Visibility Toggles -->
+          <div class="p-4 rounded-2xl bg-[#101015] border border-[#252530] space-y-3">
+            <p class="text-sm font-bold text-white">५. मुख्य पेजवरील विभाग दाखवा / लपवा</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-zinc-200">
+              <label class="flex items-center gap-2 cursor-pointer"><input id="secAbout" type="checkbox" checked class="w-4 h-4 accent-[#e8453c]" /><span>माझ्याबद्दल</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input id="secProjects" type="checkbox" checked class="w-4 h-4 accent-[#e8453c]" /><span>प्रोजेक्ट्स</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input id="secStory" type="checkbox" checked class="w-4 h-4 accent-[#e8453c]" /><span>माझा प्रवास</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input id="secBlogs" type="checkbox" checked class="w-4 h-4 accent-[#e8453c]" /><span>ब्लॉग्स</span></label>
+              <label class="flex items-center gap-2 cursor-pointer"><input id="secEstimator" type="checkbox" checked class="w-4 h-4 accent-[#e8453c]" /><span>खर्च अंदाजक</span></label>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button id="saveAppearanceBtn" type="button" class="btn-coral px-6 py-3 rounded-xl text-sm font-bold cursor-pointer">डिझाईन व थीम सेव्ह करा</button>
+            <button id="resetAppearanceBtn" type="button" class="px-5 py-3 rounded-xl border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-xs sm:text-sm font-bold text-zinc-200 cursor-pointer">मूळ डीफॉल्ट रिसेट करा</button>
+            <span id="appearanceSaveStatus" class="text-xs text-zinc-400"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 5: CLOUDINARY & SECURITY RULES ==================== -->
       <div id="cloudinaryTab" class="tab-panel hidden space-y-6 max-w-4xl">
         <!-- Cloudinary Setup Card -->
         <div class="bento-tile p-5 sm:p-7 space-y-4">
@@ -804,6 +919,7 @@ service cloud.firestore {
       document.getElementById('cloudNameInput').value = cld.cloudName || '';
       document.getElementById('cloudPresetInput').value = cld.uploadPreset || '';
       updateCloudinaryBadge();
+      populateAppearanceForm(c.appearance);
     }
 
     function updateCloudinaryBadge() {
@@ -1299,6 +1415,100 @@ service cloud.firestore {
         btn.disabled = false;
       }
     });
+
+    // ---------------- APPEARANCE (THEMES, FONTS, ANNOUNCEMENT, SECTIONS) ----------------
+    function highlightThemeCard(themeKey) {
+      document.getElementById('selectedThemeInput').value = themeKey || 'crimson';
+      document.querySelectorAll('.theme-card').forEach(card => {
+        const active = card.dataset.themeOpt === (themeKey || 'crimson');
+        card.style.borderColor = active ? '#e8453c' : '#2a2a34';
+        card.style.boxShadow = active ? '0 0 0 1px rgba(232,69,60,0.5)' : 'none';
+      });
+    }
+    document.querySelectorAll('.theme-card').forEach(card => {
+      card.addEventListener('click', () => highlightThemeCard(card.dataset.themeOpt));
+    });
+
+    function populateAppearanceForm(apRaw) {
+      const def = fb.DEFAULT_APPEARANCE;
+      const ap = Object.assign({}, def, apRaw || {});
+      ap.announcement = Object.assign({}, def.announcement, (apRaw && apRaw.announcement) || {});
+      ap.sections = Object.assign({}, def.sections, (apRaw && apRaw.sections) || {});
+      highlightThemeCard(ap.theme);
+      document.getElementById('fontMrSelect').value = ap.fontMr || 'kalam';
+      document.getElementById('fontEnSelect').value = ap.fontEn || 'space';
+      document.getElementById('announceEnabled').checked = !!ap.announcement.enabled;
+      document.getElementById('announceTextMr').value = ap.announcement.mr || '';
+      document.getElementById('announceLinkUrl').value = ap.announcement.linkUrl || '';
+      document.getElementById('secAbout').checked = ap.sections.about !== false;
+      document.getElementById('secProjects').checked = ap.sections.projects !== false;
+      document.getElementById('secStory').checked = ap.sections.story !== false;
+      document.getElementById('secBlogs').checked = ap.sections.blogs !== false;
+      document.getElementById('secEstimator').checked = ap.sections.estimator !== false;
+    }
+
+    document.getElementById('saveAppearanceBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('saveAppearanceBtn');
+      const statusEl = document.getElementById('appearanceSaveStatus');
+      const annMr = document.getElementById('announceTextMr').value.trim();
+      btn.disabled = true;
+      statusEl.textContent = annMr ? 'सूचना पट्टीचा इंग्रजी अनुवाद होत आहे...' : 'डिझाईन सेव्ह होत आहे...';
+      try {
+        const annEn = annMr ? await translateTextMrToEn(annMr) : '';
+        const appearance = {
+          theme: document.getElementById('selectedThemeInput').value || 'crimson',
+          fontMr: document.getElementById('fontMrSelect').value || 'kalam',
+          fontEn: document.getElementById('fontEnSelect').value || 'space',
+          announcement: {
+            enabled: document.getElementById('announceEnabled').checked,
+            mr: annMr,
+            en: annEn,
+            linkUrl: document.getElementById('announceLinkUrl').value.trim()
+          },
+          sections: {
+            about: document.getElementById('secAbout').checked,
+            projects: document.getElementById('secProjects').checked,
+            story: document.getElementById('secStory').checked,
+            blogs: document.getElementById('secBlogs').checked,
+            estimator: document.getElementById('secEstimator').checked
+          }
+        };
+        await fb.withTimeout(
+          db.collection('site_config').doc('main').set({ appearance, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }),
+          15000,
+          'Appearance Save'
+        );
+        currentSiteConfig.appearance = appearance;
+        hidePermAlert();
+        statusEl.textContent = 'नवीन थीम व फॉन्ट लाईव्ह सेव्ह झाले!';
+        showToast('थीम, फॉन्ट्स व डिझाईन सेटिंग्ज सेव्ह झाल्या!');
+      } catch (err) {
+        showPermAlert(err);
+        statusEl.textContent = 'त्रुटी आली.';
+        showToast('त्रुटी: ' + (err.message || err));
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('resetAppearanceBtn').addEventListener('click', async () => {
+      if (!confirm('मूळ डीफॉल्ट क्रिमझन थीम, Kalam फॉन्ट आणि सर्व विभाग सुरू करायचे का?')) return;
+      const def = JSON.parse(JSON.stringify(fb.DEFAULT_APPEARANCE));
+      populateAppearanceForm(def);
+      try {
+        await fb.withTimeout(
+          db.collection('site_config').doc('main').set({ appearance: def, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }),
+          15000,
+          'Appearance Reset'
+        );
+        currentSiteConfig.appearance = def;
+        showToast('मूळ डीफॉल्ट थीम व फॉन्ट रिसेट झाले!');
+      } catch (err) {
+        showPermAlert(err);
+        showToast('त्रुटी: ' + (err.message || err));
+      }
+    });
+
   </script>
 </body>
 </html>

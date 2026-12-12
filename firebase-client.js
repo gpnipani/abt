@@ -92,6 +92,107 @@
     } catch (e) {}
   }
 
+  const APPEARANCE_CACHE_KEY = "at_live_appearance_v1";
+  const DEFAULT_APPEARANCE = {
+    theme: "crimson",
+    fontMr: "kalam",
+    fontEn: "space",
+    announcement: { enabled: false, mr: "", en: "", linkUrl: "" },
+    sections: { about: true, projects: true, story: true, blogs: true, estimator: true }
+  };
+
+  const FONT_CATALOG = {
+    mr: {
+      kalam: { body: "'Kalam', 'Plus Jakarta Sans', system-ui, sans-serif", heading: "'Kalam', 'Space Grotesk', sans-serif", href: "" },
+      noto: { body: "'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif", heading: "'Noto Sans Devanagari', sans-serif", href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" },
+      mukta: { body: "'Mukta', 'Plus Jakarta Sans', system-ui, sans-serif", heading: "'Mukta', sans-serif", href: "https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" },
+      tiro: { body: "'Tiro Devanagari Marathi', 'Noto Sans Devanagari', serif", heading: "'Tiro Devanagari Marathi', serif", href: "https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" },
+      yatra: { body: "'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif", heading: "'Yatra One', 'Noto Sans Devanagari', sans-serif", href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Yatra+One&display=swap" }
+    },
+    en: {
+      space: { body: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif", heading: "'Space Grotesk', 'Plus Jakarta Sans', sans-serif", href: "" },
+      inter: { body: "'Inter', system-ui, sans-serif", heading: "'Inter', system-ui, sans-serif", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" },
+      poppins: { body: "'Poppins', system-ui, sans-serif", heading: "'Poppins', system-ui, sans-serif", href: "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" },
+      outfit: { body: "'Outfit', system-ui, sans-serif", heading: "'Outfit', system-ui, sans-serif", href: "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" },
+      editorial: { body: "'DM Sans', system-ui, sans-serif", heading: "'Merriweather', Georgia, serif", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Merriweather:wght@700;900&display=swap" }
+    }
+  };
+
+  function loadFontStylesheet(id, href) {
+    if (!href) return;
+    if (document.getElementById(id)) return;
+    const link = document.createElement("link");
+    link.id = id;
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.appendChild(link);
+  }
+
+  function applyAppearance(rawAppearance, lang) {
+    const ap = Object.assign({}, DEFAULT_APPEARANCE, rawAppearance || {});
+    ap.announcement = Object.assign({}, DEFAULT_APPEARANCE.announcement, (rawAppearance && rawAppearance.announcement) || {});
+    ap.sections = Object.assign({}, DEFAULT_APPEARANCE.sections, (rawAppearance && rawAppearance.sections) || {});
+
+    const root = document.documentElement;
+    const validThemes = ["crimson", "indigo", "emerald", "amber", "violet"];
+    const theme = validThemes.includes(ap.theme) ? ap.theme : "crimson";
+    if (theme === "crimson") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", theme);
+
+    const mrFont = FONT_CATALOG.mr[ap.fontMr] || FONT_CATALOG.mr.kalam;
+    const enFont = FONT_CATALOG.en[ap.fontEn] || FONT_CATALOG.en.space;
+    loadFontStylesheet("dyn-font-mr-" + ap.fontMr, mrFont.href);
+    loadFontStylesheet("dyn-font-en-" + ap.fontEn, enFont.href);
+
+    root.style.setProperty("--font-mr-body", mrFont.body);
+    root.style.setProperty("--font-mr-heading", mrFont.heading);
+    root.style.setProperty("--font-en-body", enFont.body);
+    root.style.setProperty("--font-en-heading", enFont.heading);
+
+    // Announcement Bar
+    const bar = document.getElementById("announcementBar");
+    const barText = document.getElementById("announcementText");
+    const barLink = document.getElementById("announcementLink");
+    if (bar && barText) {
+      const dismissed = sessionStorage.getItem("at_announce_dismissed") === "1";
+      const useLang = lang === "en" ? "en" : "mr";
+      const msg = (useLang === "en" ? (ap.announcement.en || ap.announcement.mr) : ap.announcement.mr) || "";
+      if (ap.announcement.enabled && msg.trim() && !dismissed) {
+        barText.textContent = msg.trim();
+        const url = safeUrl(ap.announcement.linkUrl, "");
+        if (barLink) {
+          if (url) {
+            barLink.href = url;
+            barLink.textContent = useLang === "en" ? "View →" : "पहा →";
+            barLink.classList.remove("hidden");
+          } else {
+            barLink.classList.add("hidden");
+          }
+        }
+        bar.classList.remove("hidden");
+      } else {
+        bar.classList.add("hidden");
+      }
+    }
+
+    // Section Visibility Toggles (on index.html)
+    ["about", "projects", "story", "blogs"].forEach(secId => {
+      const secEl = document.getElementById(secId);
+      if (secEl) secEl.classList.toggle("hidden", ap.sections[secId] === false);
+      document.querySelectorAll(`a[href="#${secId}"]`).forEach(a => {
+        a.classList.toggle("hidden", ap.sections[secId] === false);
+      });
+    });
+    if (ap.sections.estimator === false) {
+      document.querySelectorAll('a[href="#estimator"], [data-open-estimator]').forEach(el => el.classList.add("hidden"));
+    } else {
+      document.querySelectorAll('a[href="#estimator"], [data-open-estimator]').forEach(el => el.classList.remove("hidden"));
+    }
+
+    writeCache(APPEARANCE_CACHE_KEY, ap);
+    return ap;
+  }
+
   function normalizeBlog(docId, data) {
     const d = data || {};
     const titleMr = (d.title && d.title.mr) || d.titleMr || "";
@@ -194,6 +295,8 @@
     withTimeout,
     escapeHtml,
     safeUrl,
+    DEFAULT_APPEARANCE,
+    applyAppearance,
     normalizeBlog,
     loadLiveSiteConfig,
     loadLiveBlogs,

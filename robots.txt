@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /abt/admin.html
+Disallow: /admin.html
+
+Sitemap: https://gpnipani.github.io/abt/sitemap.xml

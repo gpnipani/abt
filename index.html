@@ -10,6 +10,48 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Anil Tormal" />
+    <!-- SEO, Open Graph (WhatsApp/Social Preview) & JSON-LD Schema -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Anil Bhaurao Tormal" />
+  <meta name="keywords" content="Anil Tormal, Anil Bhaurao Tormal, अनिल तोरमल, अनिल भाऊराव तोरमल, Pimpalgaon Nipani, Akole, Ahilyanagar, Digital Gram Panchayat, Marathi Web Developer, PWA" />
+  <link rel="canonical" href="https://gpnipani.github.io/abt/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="अनिल भाऊराव तोरमल | Anil Tormal" />
+  <meta property="og:title" content="अनिल भाऊराव तोरमल | हायपरलोकल वेब अ‍ॅप व डिजिटल ग्रामपंचायत डेव्हलपर" />
+  <meta property="og:description" content="पिंपळगाव निपाणी, ता. अकोले, जि. अहिल्यानगर — सामान्य लोकांसाठी सोपे, वेगवान आणि उपयुक्त डिजिटल प्लॅटफॉर्म, ग्रामपंचायत पोर्टल व वेब अ‍ॅप्स." />
+  <meta property="og:url" content="https://gpnipani.github.io/abt/" />
+  <meta property="og:image" content="https://gpnipani.github.io/abt/profile.jpg" />
+  <meta property="og:locale" content="mr_IN" />
+  <meta property="og:locale:alternate" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@anilbtormal" />
+  <meta name="twitter:title" content="अनिल भाऊराव तोरमल | Anil Bhaurao Tormal" />
+  <meta name="twitter:description" content="हायपरलोकल वेब अ‍ॅप आणि डिजिटल ग्रामपंचायत सोल्युशन्स डेव्हलपर — पिंपळगाव निपाणी, अकोले." />
+  <meta name="twitter:image" content="https://gpnipani.github.io/abt/profile.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Anil Bhaurao Tormal",
+    "alternateName": "अनिल भाऊराव तोरमल",
+    "url": "https://gpnipani.github.io/abt/",
+    "image": "https://gpnipani.github.io/abt/profile.jpg",
+    "jobTitle": "Hyperlocal Web App & Digital Gram Panchayat Solutions Developer",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Pimpalgaon Nipani, Akole",
+      "addressRegion": "Maharashtra",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://www.instagram.com/anil_tormal",
+      "https://www.facebook.com/anilbtormal",
+      "https://x.com/anilbtormal",
+      "https://gpnipani.online",
+      "https://darshansetu.live/"
+    ]
+  }
+  </script>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/jpeg" href="./profile.jpg" />
   <link rel="apple-touch-icon" href="./profile.jpg" />
@@ -40,6 +82,11 @@
         if (saved === 'en') {
           document.documentElement.lang = 'en';
           document.documentElement.classList.add('lang-pending');
+        }
+        var apRaw = localStorage.getItem('at_live_appearance_v1');
+        if (apRaw) {
+          var ap = JSON.parse(apRaw);
+          if (ap && ap.theme && ap.theme !== 'crimson') document.documentElement.setAttribute('data-theme', ap.theme);
         }
       } catch (e) {}
     })();
@@ -362,6 +409,83 @@
       visibility: hidden;
       pointer-events: none;
     }
+
+    /* 4 Additional Admin-Selectable Dark Themes (Pure CSS Variables — Zero Lag) */
+    :root {
+      --font-mr-body: 'Kalam', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mr-heading: 'Kalam', 'Space Grotesk', sans-serif;
+      --font-en-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-en-heading: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    }
+    html[data-theme="indigo"] {
+      --card-border-hover: #2e346b;
+      --glow-top: rgba(99, 102, 241, 0.24);
+      --glow-bottom: rgba(56, 189, 248, 0.14);
+      --accent-coral: #6366f1;
+      --accent-coral-hover: #7578f6;
+      --accent-coral-rgb: 99, 102, 241;
+      --accent-pill-text: #c7d2fe;
+      --accent-blue: #0ea5e9;
+      --accent-blue-hover: #38bdf8;
+      --accent-blue-rgb: 14, 165, 233;
+      --highlight-g1: #17193c;
+      --highlight-g2: #0d0f22;
+      --highlight-border: #31387a;
+      --highlight-border-hover: #4f57b8;
+    }
+    html[data-theme="emerald"] {
+      --card-border-hover: #1f5443;
+      --glow-top: rgba(16, 185, 129, 0.22);
+      --glow-bottom: rgba(5, 150, 105, 0.14);
+      --accent-coral: #10b981;
+      --accent-coral-hover: #22c991;
+      --accent-coral-rgb: 16, 185, 129;
+      --accent-pill-text: #a7f3d0;
+      --accent-blue: #2f6bff;
+      --accent-blue-hover: #477dff;
+      --accent-blue-rgb: 47, 107, 255;
+      --highlight-g1: #0c2c22;
+      --highlight-g2: #081a15;
+      --highlight-border: #1b5c47;
+      --highlight-border-hover: #248063;
+    }
+    html[data-theme="amber"] {
+      --card-border-hover: #61441b;
+      --glow-top: rgba(245, 158, 11, 0.22);
+      --glow-bottom: rgba(217, 119, 6, 0.14);
+      --accent-coral: #f59e0b;
+      --accent-coral-hover: #fbbf24;
+      --accent-coral-rgb: 245, 158, 11;
+      --accent-pill-text: #fde68a;
+      --accent-blue: #2f6bff;
+      --accent-blue-hover: #477dff;
+      --accent-blue-rgb: 47, 107, 255;
+      --highlight-g1: #36240a;
+      --highlight-g2: #1c1306;
+      --highlight-border: #6e4a14;
+      --highlight-border-hover: #9e6a1d;
+    }
+    html[data-theme="violet"] {
+      --card-border-hover: #4e2b6b;
+      --glow-top: rgba(168, 85, 247, 0.24);
+      --glow-bottom: rgba(192, 38, 211, 0.14);
+      --accent-coral: #a855f7;
+      --accent-coral-hover: #b86ef9;
+      --accent-coral-rgb: 168, 85, 247;
+      --accent-pill-text: #e9d5ff;
+      --accent-blue: #3b82f6;
+      --accent-blue-hover: #60a5fa;
+      --accent-blue-rgb: 59, 130, 246;
+      --highlight-g1: #2a123d;
+      --highlight-g2: #150920;
+      --highlight-border: #5a2682;
+      --highlight-border-hover: #7e3ab3;
+    }
+    html[lang="mr"] body { font-family: var(--font-mr-body) !important; }
+    html[lang="mr"] h1, html[lang="mr"] h2, html[lang="mr"] h3, html[lang="mr"] h4 { font-family: var(--font-mr-heading) !important; }
+    html[lang="en"] body { font-family: var(--font-en-body) !important; }
+    html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] h4 { font-family: var(--font-en-heading) !important; }
+
   </style>
 </head>
 <body class="text-zinc-100 antialiased selection:accent-bg selection:text-white overflow-x-hidden">
@@ -449,6 +573,18 @@
   <div id="scrollProgressBar" aria-hidden="true"></div>
 
   <!-- Full-Width Sticky Dark Header (Clean Brand + Equal Soft-Square EN/मराठी & Menu Buttons) -->
+    <!-- Admin-Controlled Top Announcement Bar -->
+  <div id="announcementBar" class="hidden bg-[#14141a] border-b border-[#262632] text-zinc-100">
+    <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-2 flex items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <span class="w-2 h-2 rounded-full accent-bg shrink-0"></span>
+        <span id="announcementText" class="font-semibold text-zinc-100"></span>
+        <a id="announcementLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden font-bold accent-text hover:underline shrink-0">पहा →</a>
+      </div>
+      <button id="dismissAnnouncementBtn" type="button" class="w-6 h-6 rounded-full hover:bg-zinc-800 text-zinc-400 hover:text-white inline-flex items-center justify-center shrink-0 cursor-pointer" aria-label="Close announcement">×</button>
+    </div>
+  </div>
+
   <header class="sticky top-0 z-40 bg-[#0d0d10] border-b border-[#222229] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.9)]">
     <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 h-[68px] flex items-center justify-between gap-3">
       <!-- Left: Circular Avatar + Larger Two-Tone Brand Name -->
@@ -1818,6 +1954,7 @@
 
       renderBlogs();
       document.documentElement.classList.remove('lang-pending');
+      if (window.PORTFOLIO_FIREBASE) { const cachedAp = liveAppearanceData || window.PORTFOLIO_FIREBASE.readCache('at_live_appearance_v1'); if (cachedAp) window.PORTFOLIO_FIREBASE.applyAppearance(cachedAp, currentLang); }
       try { localStorage.setItem('at_portfolio_lang', lang); } catch (e) {}
       updateEstimator();
     }
@@ -2147,6 +2284,7 @@
         ]);
 
         if (cfg) {
+          if (cfg.appearance) { liveAppearanceData = cfg.appearance; window.PORTFOLIO_FIREBASE.applyAppearance(cfg.appearance, currentLang); }
           if (cfg.profilePhotoUrl && safeLink(cfg.profilePhotoUrl) !== '#') {
             document.querySelectorAll('.profile-img-sync').forEach(img => {
               img.src = cfg.profilePhotoUrl;
