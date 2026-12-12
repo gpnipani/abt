@@ -20,6 +20,7 @@
   let app = null;
   let db = null;
   let auth = null;
+  let dbConfigured = false;
 
   function initFirebase() {
     if (typeof window.firebase === "undefined") return null;
@@ -29,6 +30,12 @@
         : window.firebase.initializeApp(FIREBASE_CONFIG);
       if (typeof window.firebase.firestore === "function") {
         db = window.firebase.firestore();
+        if (!dbConfigured) {
+          try {
+            db.settings({ experimentalAutoDetectLongPolling: true, merge: true });
+          } catch (e) {}
+          dbConfigured = true;
+        }
       }
       if (typeof window.firebase.auth === "function") {
         auth = window.firebase.auth();
@@ -38,6 +45,20 @@
       console.warn("Firebase init skipped:", err);
       return null;
     }
+  }
+
+  function withTimeout(promise, ms, label) {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        const err = new Error((label || "Firestore") + " कनेक्शनला खूप वेळ लागला (Timeout). कृपया इंटरनेट किंवा Firebase Firestore Database तयार आहे का ते तपासा.");
+        err.code = "timeout";
+        reject(err);
+      }, ms || 15000);
+      Promise.resolve(promise).then(
+        (val) => { clearTimeout(timer); resolve(val); },
+        (err) => { clearTimeout(timer); reject(err); }
+      );
+    });
   }
 
   function readCache(key) {
@@ -88,7 +109,7 @@
     initFirebase();
     if (!db) return readCache(CACHE_KEYS.site);
     try {
-      const snap = await db.collection("site_config").doc("main").get();
+      const snap = await withTimeout(db.collection("site_config").doc("main").get(), 10000, "Site Config");
       if (snap.exists) {
         const data = snap.data();
         writeCache(CACHE_KEYS.site, data);
@@ -102,7 +123,7 @@
     initFirebase();
     if (!db) return readCache(CACHE_KEYS.blogs);
     try {
-      const snap = await db.collection("blogs").get();
+      const snap = await withTimeout(db.collection("blogs").get(), 10000, "Blogs");
       if (!snap.empty) {
         const list = snap.docs
           .map(doc => normalizeBlog(doc.id, doc.data()))
@@ -118,7 +139,7 @@
     initFirebase();
     if (!db) return readCache(CACHE_KEYS.projects);
     try {
-      const snap = await db.collection("projects").get();
+      const snap = await withTimeout(db.collection("projects").get(), 10000, "Projects");
       if (!snap.empty) {
         const list = snap.docs
           .map(doc => ({ id: doc.id, ...doc.data() }))
@@ -154,6 +175,7 @@
     init: initFirebase,
     getDb: () => { initFirebase(); return db; },
     getAuth: () => { initFirebase(); return auth; },
+    withTimeout,
     normalizeBlog,
     loadLiveSiteConfig,
     loadLiveBlogs,

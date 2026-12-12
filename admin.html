@@ -195,7 +195,7 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-8">
 
-    <!-- Login Card (Shown when signed out) -->
+    <!-- Login Card -->
     <section id="loginSection" class="max-w-md mx-auto mt-8 bento-tile p-7 sm:p-9 text-center space-y-5">
       <div class="w-20 h-20 rounded-full mx-auto overflow-hidden border-2 border-[#e8453c]/60 shadow-lg">
         <img src="profile.jpg" alt="Anil Tormal" class="w-full h-full object-cover" />
@@ -220,13 +220,16 @@
       <p class="font-mono-keep text-[11px] text-zinc-500">फक्त अधिकृत ईमेलसाठी प्रवेश • Firebase Auth</p>
     </section>
 
-    <!-- Admin Dashboard (Shown ONLY when verified admin is signed in) -->
+    <!-- Admin Dashboard -->
     <section id="dashboardSection" class="hidden space-y-6">
       <!-- Top Admin Info Bar -->
       <div class="bento-tile p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p class="text-xs font-mono-keep text-emerald-400 uppercase tracking-wider">● लॉगिन यशस्वी • LIVE FIREBASE CONNECTED</p>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white">स्वागत आहे, अनिल तोरमल</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono-keep text-emerald-400 uppercase tracking-wider">● लॉगिन यशस्वी</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-semibold">मराठी → English ऑटो-ट्रान्सलेट सर्वत्र सक्रिय</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">स्वागत आहे, अनिल तोरमल</h2>
           <p id="adminEmailLabel" class="font-mono-keep text-xs text-zinc-400"></p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -235,9 +238,9 @@
         </div>
       </div>
 
-      <!-- Firestore Permission Error Alert (Shown clearly if Rules are not published) -->
+      <!-- Firestore Diagnostic Alert Box -->
       <div id="firestorePermAlert" class="hidden p-4 rounded-2xl bg-red-500/15 border border-red-500/40 text-sm text-red-200 space-y-2">
-        <p class="font-bold text-red-300">Firebase Firestore परवानगी (Rules) त्रुटी आढळली!</p>
+        <p id="firestorePermTitle" class="font-bold text-red-300">Firebase Firestore त्रुटी आढळली!</p>
         <p id="firestorePermMsg" class="text-xs sm:text-sm text-red-200/90"></p>
         <button id="goToRulesTabBtn" type="button" class="px-4 py-1.5 rounded-xl bg-red-500/25 hover:bg-red-500/35 border border-red-400/40 text-xs font-bold text-white cursor-pointer">
           Security Rules टॅब उघडा →
@@ -252,15 +255,18 @@
         <button type="button" class="tab-btn" data-tab="cloudinaryTab">Cloudinary व Security Rules</button>
       </div>
 
-      <!-- ==================== TAB 1: BLOGS MANAGER (100% MARATHI INPUT + AUTO-ENGLISH TRANSLATION) ==================== -->
+      <!-- ==================== TAB 1: BLOGS MANAGER ==================== -->
       <div id="blogsTab" class="tab-panel space-y-6">
-        <!-- One-Click Seed Banner (Shown if Firestore has 0 blogs) -->
-        <div id="seedBlogsBanner" class="hidden bento-tile p-5 border-[#e8453c]/40 bg-[#1b1216] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 class="text-base sm:text-lg font-bold text-white">सध्याचे ३ ब्लॉग्स Firebase मध्ये इम्पोर्ट करा</h3>
-            <p class="text-xs sm:text-sm text-zinc-400">तुमच्या वेबसाईटवरील सध्याचे तिन्ही ग्रामीण मराठी ब्लॉग्स एका क्लिकवर Firestore मध्ये सेव्ह होतील आणि लगेच उजव्या यादीत दिसतील.</p>
+        <!-- One-Click Seed Banner (Shown whenever any starter blog is missing from Firestore) -->
+        <div id="seedBlogsBanner" class="hidden bento-tile p-5 border-[#e8453c]/40 bg-[#1b1216] space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-white">मूळ ३ ब्लॉग्स Firebase मध्ये इम्पोर्ट करा</h3>
+              <p class="text-xs sm:text-sm text-zinc-400">तुमच्या वेबसाईटवरील तिन्ही ग्रामीण मराठी ब्लॉग्स एका क्लिकवर Firestore मध्ये सेव्ह होतील आणि लगेच उजव्या यादीत दिसतील.</p>
+            </div>
+            <button id="seedBlogsBtn" type="button" class="btn-coral px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0 cursor-pointer">३ ब्लॉग्स इम्पोर्ट करा</button>
           </div>
-          <button id="seedBlogsBtn" type="button" class="btn-coral px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0 cursor-pointer">३ ब्लॉग्स इम्पोर्ट करा</button>
+          <p id="seedProgressText" class="hidden text-xs font-mono-keep text-amber-300"></p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -273,15 +279,13 @@
             <input type="hidden" id="blogDocId" />
             <input type="hidden" id="blogExistingPublishedAt" />
 
-            <!-- Auto Date/Time & Auto-Translate Info Strip -->
+            <!-- Auto Date/Time Info Strip -->
             <div class="p-3.5 rounded-2xl bg-[#111117] border border-[#262632] flex flex-wrap items-center justify-between gap-2 text-xs">
               <div class="text-zinc-300">
                 <span class="text-zinc-500">प्रकाशन दिनांक व वेळ:</span>
                 <strong id="autoDatePreview" class="text-white ml-1">आपोआप निवडले जाईल</strong>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-semibold">
-                मराठी → English ऑटो-ट्रान्सलेट सक्रिय
-              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-semibold">ऑटो-ट्रान्सलेट</span>
             </div>
 
             <div>
@@ -340,10 +344,13 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 2: SITE & ESTIMATOR SETTINGS ==================== -->
+      <!-- ==================== TAB 2: SITE & ESTIMATOR SETTINGS (100% MARATHI + AUTO-TRANSLATE) ==================== -->
       <div id="siteTab" class="tab-panel hidden">
-        <div class="bento-tile p-5 sm:p-7 max-w-4xl space-y-6">
-          <h3 class="text-xl font-extrabold text-white">प्रोफाईल, मुख्य मजकूर व खर्च अंदाजक सेटिंग्ज</h3>
+        <div class="bento-tile p-5 sm:p-7 max-w-3xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xl font-extrabold text-white">प्रोफाईल, मुख्य मजकूर व खर्च अंदाजक (फक्त मराठीत भरा)</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-semibold">ऑटो-ट्रान्सलेट</span>
+          </div>
 
           <!-- Profile Photo Upload -->
           <div class="p-4 rounded-2xl bg-[#101015] border border-[#252530] flex flex-col sm:flex-row sm:items-center gap-4">
@@ -358,37 +365,19 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="field-label" for="siteAvailMr">उपलब्धता बॅज (मराठी)</label>
-              <input id="siteAvailMr" type="text" placeholder="नवीन प्रोजेक्ट्ससाठी उपलब्ध" class="field-input" />
-            </div>
-            <div>
-              <label class="field-label" for="siteAvailEn">Availability Badge (English)</label>
-              <input id="siteAvailEn" type="text" placeholder="Available for new projects" class="field-input font-sans-clean" />
-            </div>
+          <div>
+            <label class="field-label" for="siteAvailMr">उपलब्धता बॅज (मराठी — इंग्रजीत आपोआप भाषांतर होईल)</label>
+            <input id="siteAvailMr" type="text" placeholder="नवीन प्रोजेक्ट्ससाठी उपलब्ध" class="field-input" />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="field-label" for="siteRoleMr">मुख्य ओळख / भूमिका (मराठी)</label>
-              <input id="siteRoleMr" type="text" placeholder="हायपरलोकल वेब अ‍ॅप आणि डिजिटल ग्रामपंचायत सोल्युशन्स डेव्हलपर" class="field-input" />
-            </div>
-            <div>
-              <label class="field-label" for="siteRoleEn">Hero Role (English)</label>
-              <input id="siteRoleEn" type="text" placeholder="Hyperlocal Web App & Digital Gram Panchayat Solutions Developer" class="field-input font-sans-clean" />
-            </div>
+          <div>
+            <label class="field-label" for="siteRoleMr">मुख्य ओळख / भूमिका (मराठी)</label>
+            <input id="siteRoleMr" type="text" placeholder="हायपरलोकल वेब अ‍ॅप आणि डिजिटल ग्रामपंचायत सोल्युशन्स डेव्हलपर" class="field-input" />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="field-label" for="siteBioMr">थोडक्यात परिचय (मराठी)</label>
-              <textarea id="siteBioMr" rows="3" placeholder="गावापासून शहरापर्यंत — सामान्य लोकांसाठी सोपे, वेगवान आणि उपयुक्त डिजिटल प्लॅटफॉर्म घडवतो." class="field-input"></textarea>
-            </div>
-            <div>
-              <label class="field-label" for="siteBioEn">Short Bio (English)</label>
-              <textarea id="siteBioEn" rows="3" placeholder="Building fast, simple, and useful digital platforms from villages to cities." class="field-input font-sans-clean"></textarea>
-            </div>
+          <div>
+            <label class="field-label" for="siteBioMr">थोडक्यात परिचय (मराठी)</label>
+            <textarea id="siteBioMr" rows="3" placeholder="गावापासून शहरापर्यंत — सामान्य लोकांसाठी सोपे, वेगवान आणि उपयुक्त डिजिटल प्लॅटफॉर्म घडवतो." class="field-input"></textarea>
           </div>
 
           <!-- Estimator Rates -->
@@ -410,56 +399,53 @@
             </div>
           </div>
 
-          <button id="saveSiteBtn" type="button" class="btn-coral px-6 py-3 rounded-xl text-sm font-bold cursor-pointer">सेटिंग्ज सेव्ह करा</button>
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="saveSiteBtn" type="button" class="btn-coral px-6 py-3 rounded-xl text-sm font-bold cursor-pointer">सेटिंग्ज सेव्ह करा</button>
+            <span id="siteSaveStatus" class="text-xs text-zinc-400"></span>
+          </div>
         </div>
       </div>
 
-      <!-- ==================== TAB 3: PROJECTS MANAGER ==================== -->
+      <!-- ==================== TAB 3: PROJECTS MANAGER (100% MARATHI + AUTO-TRANSLATE) ==================== -->
       <div id="projectsTab" class="tab-panel hidden">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-6 bento-tile p-5 sm:p-6 space-y-4">
-            <h3 class="text-lg sm:text-xl font-extrabold text-white">नवीन प्रोजेक्ट जोडा</h3>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="projFormHeading" class="text-lg sm:text-xl font-extrabold text-white">नवीन प्रोजेक्ट जोडा (फक्त मराठीत)</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-semibold">ऑटो-ट्रान्सलेट</span>
+            </div>
             <input type="hidden" id="projDocId" />
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="field-label" for="projTagMr">प्रकार / टॅग (मराठी)</label>
-                <input id="projTagMr" type="text" placeholder="उदा. वेब पोर्टल" class="field-input" />
-              </div>
-              <div>
-                <label class="field-label" for="projTagEn">Category Tag (English)</label>
-                <input id="projTagEn" type="text" placeholder="e.g. Web Portal" class="field-input font-sans-clean" />
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="field-label" for="projTitleMr">प्रोजेक्टचे नाव (मराठी) *</label>
-                <input id="projTitleMr" type="text" placeholder="प्रोजेक्टचे नाव..." class="field-input" />
-              </div>
-              <div>
-                <label class="field-label" for="projTitleEn">Project Title (English)</label>
-                <input id="projTitleEn" type="text" placeholder="Project name..." class="field-input font-sans-clean" />
-              </div>
-            </div>
+
             <div>
-              <label class="field-label" for="projDescMr">वर्णन (मराठी) *</label>
-              <textarea id="projDescMr" rows="3" placeholder="या प्रोजेक्टबद्दल थोडक्यात माहिती..." class="field-input"></textarea>
+              <label class="field-label" for="projTagMr">प्रकार / कॅटेगरी (मराठी)</label>
+              <input id="projTagMr" type="text" placeholder="उदा. वेब पोर्टल, मोबाईल अ‍ॅप, डिजिटल सेवा" class="field-input" />
             </div>
+
             <div>
-              <label class="field-label" for="projDescEn">Description (English - ऐच्छिक)</label>
-              <textarea id="projDescEn" rows="2" placeholder="Short description in English..." class="field-input font-sans-clean"></textarea>
+              <label class="field-label" for="projTitleMr">प्रोजेक्टचे नाव (मराठी) *</label>
+              <input id="projTitleMr" type="text" placeholder="प्रोजेक्टचे नाव मराठीत लिहा..." class="field-input" />
             </div>
+
+            <div>
+              <label class="field-label" for="projDescMr">वर्णन (मराठी — इंग्रजीत आपोआप भाषांतर होईल) *</label>
+              <textarea id="projDescMr" rows="3" placeholder="या प्रोजेक्टबद्दल थोडक्यात माहिती मराठीत लिहा..." class="field-input"></textarea>
+            </div>
+
             <div>
               <label class="field-label" for="projUrl">लाईव्ह लिंक (URL) *</label>
               <input id="projUrl" type="url" placeholder="https://..." class="field-input font-mono-keep" />
             </div>
-            <div class="flex items-center gap-3">
+
+            <div class="flex flex-wrap items-center gap-3">
               <button id="saveProjBtn" type="button" class="btn-coral px-6 py-2.5 rounded-xl text-sm font-bold cursor-pointer">प्रोजेक्ट सेव्ह करा</button>
+              <button id="resetProjBtn" type="button" class="hidden px-4 py-2.5 rounded-xl border border-zinc-700 text-xs font-bold text-zinc-300 cursor-pointer">रद्द करा</button>
+              <span id="projSaveStatus" class="text-xs text-zinc-400"></span>
             </div>
           </div>
 
           <div class="lg:col-span-6 bento-tile p-5 sm:p-6 space-y-4">
             <h3 class="text-lg font-extrabold text-white">अ‍ॅडमिनमधून जोडलेले प्रोजेक्ट्स</h3>
-            <p class="text-xs text-zinc-400">तुमचे मूळ ४ प्रोजेक्ट्स वेबसाईटवर कायम राहतील; इथे जोडलेले नवीन प्रोजेक्ट्स त्यांच्यासोबत आपोआप दिसतील.</p>
+            <p class="text-xs text-zinc-400">तुमचे मूळ ४ प्रोजेक्ट्स वेबसाईटवर कायम राहतील; इथे जोडलेले नवीन प्रोजेक्ट्स मराठी व इंग्रजी दोन्ही भाषांत आपोआप दिसतील.</p>
             <div id="adminProjectsList" class="space-y-3"></div>
           </div>
         </div>
@@ -510,7 +496,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-lg sm:text-xl font-extrabold text-white">Firebase Firestore Security Rules</h3>
-              <p class="text-xs sm:text-sm text-zinc-400">Firebase Console → Firestore Database → Rules मध्ये हे नियम पेस्ट करून <strong>Publish</strong> करा. यामुळे वेबसाईट सगळ्यांना वाचता येईल, पण बदल फक्त <strong>Aniltormal2@gmail.com</strong> लाच करता येतील.</p>
+              <p class="text-xs sm:text-sm text-zinc-400">Firebase Console → <strong>Firestore Database → Rules</strong> मध्ये हे नियम पेस्ट करून <strong>Publish</strong> करा. (जर अजून Firestore Database तयार केलेला नसेल, तर आधी <strong>Create database</strong> वर क्लिक करून तो सुरू करा.)</p>
             </div>
             <button id="copyRulesBtn" type="button" class="px-4 py-2 rounded-xl border border-[#e8453c]/40 bg-[#e8453c]/15 hover:bg-[#e8453c]/25 text-xs font-bold text-[#ff8b85] cursor-pointer">Rules कॉपी करा</button>
           </div>
@@ -564,15 +550,30 @@ service cloud.firestore {
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 3400);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
     }
 
     function showPermAlert(err) {
       const box = document.getElementById('firestorePermAlert');
+      const titleEl = document.getElementById('firestorePermTitle');
       const msg = document.getElementById('firestorePermMsg');
       if (!box || !msg) return;
-      const errText = (err && (err.code || err.message)) ? `${err.code || ''} ${err.message || ''}`.trim() : 'Permission denied';
-      msg.textContent = `Firebase त्रुटी: ${errText}. कृपया खालील "Cloudinary व Security Rules" टॅबमधून Rules कॉपी करून Firebase Console → Firestore Database → Rules मध्ये Publish करा.`;
+      const code = (err && err.code) ? String(err.code) : '';
+      const rawMsg = (err && err.message) ? String(err.message) : 'Unknown error';
+
+      if (code === 'permission-denied') {
+        titleEl.textContent = 'Firestore Security Rules Publish केलेले नाहीत (permission-denied)';
+        msg.textContent = 'कृपया खालील "Cloudinary व Security Rules" टॅबमधून Rules कॉपी करून Firebase Console → Firestore Database → Rules मध्ये पेस्ट करून Publish करा.';
+      } else if (code === 'not-found' || code === 'failed-precondition' || rawMsg.toLowerCase().includes('database')) {
+        titleEl.textContent = 'Firebase मध्ये Firestore Database अजून तयार केलेला नाही!';
+        msg.textContent = 'कृपया Firebase Console → Build → Firestore Database → Create database (Location: asia-south1 Mumbai) वर क्लिक करून डेटाबेस तयार करा आणि मग Rules Publish करा.';
+      } else if (code === 'timeout' || code === 'unavailable') {
+        titleEl.textContent = 'Firestore सर्व्हरशी संपर्क होऊ शकला नाही (Timeout / Offline)';
+        msg.textContent = rawMsg + ' — Firebase Console मध्ये Firestore Database तयार (Created) आहे का ते तपासा.';
+      } else {
+        titleEl.textContent = 'Firebase Firestore त्रुटी आढळली';
+        msg.textContent = `${code ? '[' + code + '] ' : ''}${rawMsg}`;
+      }
       box.classList.remove('hidden');
     }
 
@@ -647,11 +648,10 @@ service cloud.firestore {
     }
     blogBodyMrEl.addEventListener('input', updateWordCount);
 
-    // ---------------- AUTO MARATHI -> ENGLISH TRANSLATOR (CHUNKED, FREE, ZERO API KEY) ----------------
+    // ---------------- AUTO MARATHI -> ENGLISH TRANSLATOR (SHARED FOR BLOGS, SITE SETTINGS & PROJECTS) ----------------
     async function translateTextMrToEn(text) {
       const clean = String(text || '').trim();
       if (!clean) return '';
-      // Primary: Google Translate GTX endpoint (CORS-friendly, fast, accurate for Marathi)
       try {
         const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=mr&tl=en&dt=t&q=${encodeURIComponent(clean)}`;
         const res = await fetch(url);
@@ -664,7 +664,6 @@ service cloud.firestore {
         }
       } catch (e) {}
 
-      // Fallback: MyMemory Free API (for shorter chunks <= 480 chars)
       if (clean.length <= 480) {
         try {
           const res2 = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=mr|en`);
@@ -685,7 +684,6 @@ service cloud.firestore {
         const isHeading = p.startsWith('## ');
         const raw = isHeading ? p.slice(3).trim() : p.trim();
         if (!raw) continue;
-        // Split very long paragraphs into <= 900 char chunks so URL never overflows
         if (raw.length <= 900) {
           const tr = await translateTextMrToEn(raw);
           result.push(isHeading ? `## ${tr}` : tr);
@@ -765,13 +763,14 @@ service cloud.firestore {
       await Promise.all([loadSiteSettings(), loadAdminBlogs(), loadAdminProjects()]);
     }
 
+    // ---------------- SITE & ESTIMATOR SETTINGS (AUTO-TRANSLATE) ----------------
     async function loadSiteSettings() {
       try {
-        const snap = await db.collection('site_config').doc('main').get();
+        const snap = await fb.withTimeout(db.collection('site_config').doc('main').get(), 12000, 'Site Config');
         currentSiteConfig = snap.exists ? snap.data() : {};
       } catch (e) {
         currentSiteConfig = {};
-        if (e && e.code === 'permission-denied') showPermAlert(e);
+        showPermAlert(e);
       }
       const c = currentSiteConfig;
       document.getElementById('sitePhotoUrl').value = c.profilePhotoUrl || '';
@@ -780,11 +779,8 @@ service cloud.firestore {
         document.getElementById('adminHeaderAvatar').src = c.profilePhotoUrl;
       }
       document.getElementById('siteAvailMr').value = c.availabilityMr || '';
-      document.getElementById('siteAvailEn').value = c.availabilityEn || '';
       document.getElementById('siteRoleMr').value = c.heroRoleMr || '';
-      document.getElementById('siteRoleEn').value = c.heroRoleEn || '';
       document.getElementById('siteBioMr').value = c.heroBioMr || '';
-      document.getElementById('siteBioEn').value = c.heroBioEn || '';
 
       const rates = c.estimatorRates || {};
       document.getElementById('rateGp').value = rates.gp || 15000;
@@ -809,36 +805,55 @@ service cloud.firestore {
       }
     }
 
-    // Save Site Settings
     document.getElementById('saveSiteBtn').addEventListener('click', async () => {
-      const payload = {
-        ...currentSiteConfig,
-        profilePhotoUrl: document.getElementById('sitePhotoUrl').value.trim(),
-        availabilityMr: document.getElementById('siteAvailMr').value.trim(),
-        availabilityEn: document.getElementById('siteAvailEn').value.trim(),
-        heroRoleMr: document.getElementById('siteRoleMr').value.trim(),
-        heroRoleEn: document.getElementById('siteRoleEn').value.trim(),
-        heroBioMr: document.getElementById('siteBioMr').value.trim(),
-        heroBioEn: document.getElementById('siteBioEn').value.trim(),
-        estimatorRates: {
-          gp: Number(document.getElementById('rateGp').value) || 15000,
-          biz: Number(document.getElementById('rateBiz').value) || 8000,
-          app: Number(document.getElementById('rateApp').value) || 12000
-        },
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      };
+      const btn = document.getElementById('saveSiteBtn');
+      const statusEl = document.getElementById('siteSaveStatus');
+      const availMr = document.getElementById('siteAvailMr').value.trim();
+      const roleMr = document.getElementById('siteRoleMr').value.trim();
+      const bioMr = document.getElementById('siteBioMr').value.trim();
+
+      btn.disabled = true;
+      statusEl.textContent = 'मराठीतून इंग्रजी अनुवाद होत आहे...';
       try {
-        await db.collection('site_config').doc('main').set(payload, { merge: true });
+        const [availEn, roleEn, bioEn] = await Promise.all([
+          availMr ? translateTextMrToEn(availMr) : Promise.resolve(''),
+          roleMr ? translateTextMrToEn(roleMr) : Promise.resolve(''),
+          bioMr ? translateTextMrToEn(bioMr) : Promise.resolve('')
+        ]);
+
+        statusEl.textContent = 'Firebase मध्ये सेव्ह होत आहे...';
+        const payload = {
+          ...currentSiteConfig,
+          profilePhotoUrl: document.getElementById('sitePhotoUrl').value.trim(),
+          availabilityMr: availMr,
+          availabilityEn: availEn,
+          heroRoleMr: roleMr,
+          heroRoleEn: roleEn,
+          heroBioMr: bioMr,
+          heroBioEn: bioEn,
+          estimatorRates: {
+            gp: Number(document.getElementById('rateGp').value) || 15000,
+            biz: Number(document.getElementById('rateBiz').value) || 8000,
+            app: Number(document.getElementById('rateApp').value) || 12000
+          },
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        await fb.withTimeout(db.collection('site_config').doc('main').set(payload, { merge: true }), 15000, 'Site Settings');
         currentSiteConfig = payload;
         if (payload.profilePhotoUrl) {
           document.getElementById('sitePhotoPreview').src = payload.profilePhotoUrl;
           document.getElementById('adminHeaderAvatar').src = payload.profilePhotoUrl;
         }
         hidePermAlert();
-        showToast('मुख्य सेटिंग्ज Firebase मध्ये सेव्ह झाल्या!');
+        statusEl.textContent = 'सेव्ह झाले (मराठी + इंग्रजी दोन्हीत)!';
+        showToast('मुख्य सेटिंग्ज मराठी व इंग्रजी दोन्हीत सेव्ह झाल्या!');
       } catch (err) {
-        if (err && err.code === 'permission-denied') showPermAlert(err);
-        showToast('त्रुटी: ' + err.message);
+        showPermAlert(err);
+        statusEl.textContent = 'त्रुटी आली.';
+        showToast('त्रुटी: ' + (err.message || err));
+      } finally {
+        btn.disabled = false;
       }
     });
 
@@ -852,14 +867,18 @@ service cloud.firestore {
       }
       try {
         const cld = { cloudName, uploadPreset };
-        await db.collection('site_config').doc('main').set({ cloudinary: cld, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+        await fb.withTimeout(
+          db.collection('site_config').doc('main').set({ cloudinary: cld, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }),
+          15000,
+          'Cloudinary Settings'
+        );
         currentSiteConfig.cloudinary = cld;
         updateCloudinaryBadge();
         hidePermAlert();
         showToast('Cloudinary सेटिंग्ज सेव्ह झाल्या!');
       } catch (err) {
-        if (err && err.code === 'permission-denied') showPermAlert(err);
-        showToast('त्रुटी: ' + err.message);
+        showPermAlert(err);
+        showToast('त्रुटी: ' + (err.message || err));
       }
     });
 
@@ -921,13 +940,13 @@ service cloud.firestore {
       }
     });
 
-    // ---------------- BLOGS CRUD ----------------
+    // ---------------- BLOGS CRUD + BULLETPROOF IMPORT ----------------
     async function loadAdminBlogs() {
       const listEl = document.getElementById('adminBlogsList');
       const seedBanner = document.getElementById('seedBlogsBanner');
       listEl.innerHTML = '<p class="text-xs text-zinc-400">ब्लॉग्स लोड होत आहेत...</p>';
       try {
-        const snap = await db.collection('blogs').get({ source: 'server' }).catch(() => db.collection('blogs').get());
+        const snap = await fb.withTimeout(db.collection('blogs').get(), 12000, 'Blogs List');
         currentBlogs = snap.docs
           .map(doc => fb.normalizeBlog(doc.id, doc.data()))
           .sort((a, b) => new Date(b.publishedAt || '2026-01-01') - new Date(a.publishedAt || '2026-01-01'));
@@ -935,18 +954,28 @@ service cloud.firestore {
       } catch (e) {
         currentBlogs = [];
         showPermAlert(e);
-        listEl.innerHTML = `<p class="text-sm text-red-300">Firestore मधून ब्लॉग्स वाचता आले नाहीत (${e.code || e.message}). कृपया Security Rules Publish करा.</p>`;
+        seedBanner.classList.remove('hidden');
+        listEl.innerHTML = `<p class="text-sm text-red-300">Firestore मधून ब्लॉग्स वाचता आले नाहीत (${e.code || e.message}). कृपया वरील लाल सूचनेप्रमाणे तपासा.</p>`;
         document.getElementById('adminBlogsCount').textContent = '0 लेख';
         return;
       }
 
       document.getElementById('adminBlogsCount').textContent = `${currentBlogs.length} लेख`;
-      if (currentBlogs.length === 0) {
+
+      // Show import banner whenever any of the 3 starter blogs are not yet in Firestore
+      const localBlogs = window.PORTFOLIO_BLOGS || [];
+      const existingIds = new Set(currentBlogs.map(b => b.id));
+      const missingStarterCount = localBlogs.filter(b => !existingIds.has(b.id)).length;
+      if (missingStarterCount > 0) {
         seedBanner.classList.remove('hidden');
-        listEl.innerHTML = '<p class="text-sm text-zinc-500">अजून Firestore मध्ये कोणताही ब्लॉग नाही. वरच्या बटनाने सध्याचे ३ ब्लॉग्स इम्पोर्ट करा किंवा नवीन लिहा.</p>';
+      } else {
+        seedBanner.classList.add('hidden');
+      }
+
+      if (currentBlogs.length === 0) {
+        listEl.innerHTML = '<p class="text-sm text-zinc-500">अजून Firestore मध्ये कोणताही ब्लॉग नाही. वरच्या बटनाने मूळ ३ ब्लॉग्स इम्पोर्ट करा किंवा नवीन लिहा.</p>';
         return;
       }
-      seedBanner.classList.add('hidden');
 
       listEl.innerHTML = currentBlogs.map(post => `
         <div class="p-4 rounded-2xl bg-[#111116] border border-[#252530] space-y-2">
@@ -1061,19 +1090,19 @@ service cloud.firestore {
         };
 
         if (existingId) {
-          await db.collection('blogs').doc(existingId).set(docData, { merge: true });
+          await fb.withTimeout(db.collection('blogs').doc(existingId).set(docData, { merge: true }), 15000, 'Blog Update');
           showToast('ब्लॉग मराठी व इंग्रजी दोन्हीत अपडेट झाला!');
         } else {
           const slug = 'blog-' + Date.now();
-          await db.collection('blogs').doc(slug).set(docData);
+          await fb.withTimeout(db.collection('blogs').doc(slug).set(docData), 15000, 'Blog Publish');
           showToast('नवीन ब्लॉग मराठी व इंग्रजी दोन्हीत लाईव्ह पब्लिश झाला!');
         }
         resetBlogForm();
         await loadAdminBlogs();
       } catch (err) {
-        if (err && err.code === 'permission-denied') showPermAlert(err);
+        showPermAlert(err);
         showToast('सेव्ह त्रुटी: ' + (err.message || err));
-        statusEl.textContent = 'त्रुटी आली — पुन्हा प्रयत्न करा.';
+        statusEl.textContent = 'त्रुटी आली — वरील लाल सूचना पहा.';
       } finally {
         btn.disabled = false;
       }
@@ -1082,18 +1111,19 @@ service cloud.firestore {
     async function deleteBlog(id) {
       if (!confirm('हा ब्लॉग कायमचा डिलीट करायचा का?')) return;
       try {
-        await db.collection('blogs').doc(id).delete();
+        await fb.withTimeout(db.collection('blogs').doc(id).delete(), 12000, 'Delete Blog');
         showToast('ब्लॉग डिलीट झाला.');
         await loadAdminBlogs();
       } catch (err) {
-        if (err && err.code === 'permission-denied') showPermAlert(err);
-        showToast('त्रुटी: ' + err.message);
+        showPermAlert(err);
+        showToast('त्रुटी: ' + (err.message || err));
       }
     }
 
-    // One-Click Seed Existing 3 Blogs (with clear progress & error reporting)
+    // Bulletproof One-Click Seed Existing 3 Blogs
     document.getElementById('seedBlogsBtn').addEventListener('click', async () => {
       const seedBtn = document.getElementById('seedBlogsBtn');
+      const progressEl = document.getElementById('seedProgressText');
       const localBlogs = window.PORTFOLIO_BLOGS || [];
       if (!localBlogs.length) {
         showToast('blogs-data.js मध्ये कोणतेही ब्लॉग्स सापडले नाहीत.');
@@ -1101,24 +1131,34 @@ service cloud.firestore {
       }
       seedBtn.disabled = true;
       seedBtn.textContent = 'इम्पोर्ट होत आहे...';
+      progressEl.classList.remove('hidden');
+      progressEl.textContent = 'Firebase Firestore शी जोडले जात आहे...';
       try {
-        for (const post of localBlogs) {
-          await db.collection('blogs').doc(post.id).set({
-            publishedAt: post.publishedAt || '2026-12-01T10:00:00.000Z',
-            coverUrl: '',
-            tag: post.tag,
-            date: post.date,
-            title: post.title,
-            excerpt: post.excerpt,
-            body: post.body,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
+        for (let i = 0; i < localBlogs.length; i++) {
+          const post = localBlogs[i];
+          progressEl.textContent = `ब्लॉग ${i + 1}/${localBlogs.length} सेव्ह होत आहे (${post.id})...`;
+          await fb.withTimeout(
+            db.collection('blogs').doc(post.id).set({
+              publishedAt: post.publishedAt || '2026-12-01T10:00:00.000Z',
+              coverUrl: '',
+              tag: post.tag,
+              date: post.date,
+              title: post.title,
+              excerpt: post.excerpt,
+              body: post.body,
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }),
+            15000,
+            `Blog ${i + 1} Import`
+          );
         }
         hidePermAlert();
+        progressEl.textContent = `सर्व ${localBlogs.length} ब्लॉग्स यशस्वीरित्या इम्पोर्ट झाले!`;
         showToast(`सर्व ${localBlogs.length} ब्लॉग्स यशस्वीरित्या इम्पोर्ट झाले!`);
         await loadAdminBlogs();
       } catch (err) {
-        if (err && err.code === 'permission-denied') showPermAlert(err);
+        showPermAlert(err);
+        progressEl.textContent = `इम्पोर्ट थांबले: ${err.code || ''} ${err.message || err}`;
         showToast('इम्पोर्ट त्रुटी: ' + (err.message || err));
       } finally {
         seedBtn.disabled = false;
@@ -1126,15 +1166,15 @@ service cloud.firestore {
       }
     });
 
-    // ---------------- PROJECTS CRUD ----------------
+    // ---------------- PROJECTS CRUD (100% MARATHI + AUTO-TRANSLATE) ----------------
     async function loadAdminProjects() {
       const listEl = document.getElementById('adminProjectsList');
       try {
-        const snap = await db.collection('projects').get();
+        const snap = await fb.withTimeout(db.collection('projects').get(), 12000, 'Projects');
         currentProjects = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order || 0) - (a.order || 0));
       } catch (e) {
         currentProjects = [];
-        if (e && e.code === 'permission-denied') showPermAlert(e);
+        showPermAlert(e);
       }
       if (!currentProjects.length) {
         listEl.innerHTML = '<p class="text-sm text-zinc-500">अजून कोणताही अतिरिक्त प्रोजेक्ट जोडलेला नाही.</p>';
@@ -1147,28 +1187,59 @@ service cloud.firestore {
             <a href="${p.url}" target="_blank" class="font-mono-keep text-[11px] text-zinc-400 hover:text-white truncate max-w-[180px]">${p.url}</a>
           </div>
           <h4 class="text-sm font-bold text-white">${p.titleMr}</h4>
+          <p class="text-[11px] text-zinc-400 font-sans-clean truncate">EN: ${p.titleEn || p.titleMr}</p>
           <p class="text-xs text-zinc-400">${p.descMr}</p>
           <div class="pt-1 flex gap-2">
+            <button type="button" data-edit-proj="${p.id}" class="px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-200 cursor-pointer">एडिट</button>
             <button type="button" data-del-proj="${p.id}" class="px-3 py-1 rounded-lg bg-red-500/15 border border-red-500/30 text-xs font-bold text-red-300 cursor-pointer">डिलीट</button>
           </div>
         </div>
       `).join('');
 
+      listEl.querySelectorAll('[data-edit-proj]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = currentProjects.find(x => x.id === btn.dataset.editProj);
+          if (!p) return;
+          document.getElementById('projDocId').value = p.id;
+          document.getElementById('projFormHeading').textContent = 'प्रोजेक्ट एडिट करा (फक्त मराठीत)';
+          document.getElementById('resetProjBtn').classList.remove('hidden');
+          document.getElementById('projTagMr').value = p.tagMr || '';
+          document.getElementById('projTitleMr').value = p.titleMr || '';
+          document.getElementById('projDescMr').value = p.descMr || '';
+          document.getElementById('projUrl').value = p.url || '';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
       listEl.querySelectorAll('[data-del-proj]').forEach(btn => {
         btn.addEventListener('click', async () => {
           if (!confirm('हा प्रोजेक्ट डिलीट करायचा का?')) return;
           try {
-            await db.collection('projects').doc(btn.dataset.delProj).delete();
+            await fb.withTimeout(db.collection('projects').doc(btn.dataset.delProj).delete(), 12000, 'Delete Project');
             showToast('प्रोजेक्ट डिलीट झाला.');
             await loadAdminProjects();
           } catch (err) {
-            showToast('त्रुटी: ' + err.message);
+            showPermAlert(err);
+            showToast('त्रुटी: ' + (err.message || err));
           }
         });
       });
     }
 
+    function resetProjForm() {
+      document.getElementById('projDocId').value = '';
+      document.getElementById('projFormHeading').textContent = 'नवीन प्रोजेक्ट जोडा (फक्त मराठीत)';
+      document.getElementById('resetProjBtn').classList.add('hidden');
+      ['projTagMr','projTitleMr','projDescMr','projUrl'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('projSaveStatus').textContent = '';
+    }
+    document.getElementById('resetProjBtn').addEventListener('click', resetProjForm);
+
     document.getElementById('saveProjBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('saveProjBtn');
+      const statusEl = document.getElementById('projSaveStatus');
       const titleMr = document.getElementById('projTitleMr').value.trim();
       const descMr = document.getElementById('projDescMr').value.trim();
       const url = document.getElementById('projUrl').value.trim();
@@ -1177,27 +1248,41 @@ service cloud.firestore {
         return;
       }
       const tagMr = document.getElementById('projTagMr').value.trim() || 'वेब प्रोजेक्ट';
-      const data = {
-        tagMr,
-        tagEn: document.getElementById('projTagEn').value.trim() || await translateTextMrToEn(tagMr),
-        titleMr,
-        titleEn: document.getElementById('projTitleEn').value.trim() || await translateTextMrToEn(titleMr),
-        descMr,
-        descEn: document.getElementById('projDescEn').value.trim() || await translateTextMrToEn(descMr),
-        url,
-        order: Date.now(),
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      };
+      btn.disabled = true;
+      statusEl.textContent = 'मराठीतून इंग्रजी अनुवाद होत आहे...';
+
       try {
-        await db.collection('projects').doc('proj-' + Date.now()).set(data);
-        ['projTagMr','projTagEn','projTitleMr','projTitleEn','projDescMr','projDescEn','projUrl'].forEach(id => {
-          document.getElementById(id).value = '';
-        });
-        showToast('नवीन प्रोजेक्ट वेबसाईटवर जोडला गेला!');
+        const [tagEn, titleEn, descEn] = await Promise.all([
+          translateTextMrToEn(tagMr),
+          translateTextMrToEn(titleMr),
+          translateTextMrToEn(descMr)
+        ]);
+        statusEl.textContent = 'Firebase मध्ये सेव्ह होत आहे...';
+
+        const existingId = document.getElementById('projDocId').value.trim();
+        const data = {
+          tagMr,
+          tagEn: tagEn || tagMr,
+          titleMr,
+          titleEn: titleEn || titleMr,
+          descMr,
+          descEn: descEn || descMr,
+          url,
+          order: Date.now(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        const docId = existingId || ('proj-' + Date.now());
+        await fb.withTimeout(db.collection('projects').doc(docId).set(data, { merge: true }), 15000, 'Save Project');
+        resetProjForm();
+        hidePermAlert();
+        showToast('प्रोजेक्ट मराठी व इंग्रजी दोन्हीत सेव्ह झाला!');
         await loadAdminProjects();
       } catch (err) {
-        if (err && err.code === 'permission-denied') showPermAlert(err);
-        showToast('त्रुटी: ' + err.message);
+        showPermAlert(err);
+        statusEl.textContent = 'त्रुटी आली.';
+        showToast('त्रुटी: ' + (err.message || err));
+      } finally {
+        btn.disabled = false;
       }
     });
   </script>

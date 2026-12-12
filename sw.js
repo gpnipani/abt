@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anil-tormal-portfolio-v11';
+const CACHE_NAME = 'anil-tormal-portfolio-v12';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -38,12 +38,21 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  if (req.mode === 'navigate') {
+  // Always network-first for HTML navigation & live JS files so admin updates appear immediately
+  const isLiveAsset =
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('admin.html') ||
+    url.pathname.endsWith('firebase-client.js') ||
+    url.pathname.endsWith('blogs-data.js');
+
+  if (url.origin === self.location.origin && isLiveAsset) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
           return res;
         })
         .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
