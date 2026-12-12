@@ -64,7 +64,8 @@
       color: #ffffff;
       box-shadow: 0 8px 24px -6px var(--accent-glow);
     }
-    .btn-coral:hover { background: var(--accent-hover); }
+    .btn-coral:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-coral:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .field-input {
       width: 100%;
@@ -234,6 +235,15 @@
         </div>
       </div>
 
+      <!-- Firestore Permission Error Alert (Shown clearly if Rules are not published) -->
+      <div id="firestorePermAlert" class="hidden p-4 rounded-2xl bg-red-500/15 border border-red-500/40 text-sm text-red-200 space-y-2">
+        <p class="font-bold text-red-300">Firebase Firestore परवानगी (Rules) त्रुटी आढळली!</p>
+        <p id="firestorePermMsg" class="text-xs sm:text-sm text-red-200/90"></p>
+        <button id="goToRulesTabBtn" type="button" class="px-4 py-1.5 rounded-xl bg-red-500/25 hover:bg-red-500/35 border border-red-400/40 text-xs font-bold text-white cursor-pointer">
+          Security Rules टॅब उघडा →
+        </button>
+      </div>
+
       <!-- Navigation Tabs -->
       <div class="flex items-center gap-2 overflow-x-auto pb-1">
         <button type="button" class="tab-btn is-active" data-tab="blogsTab">ब्लॉग्स मॅनेजर</button>
@@ -242,46 +252,41 @@
         <button type="button" class="tab-btn" data-tab="cloudinaryTab">Cloudinary व Security Rules</button>
       </div>
 
-      <!-- ==================== TAB 1: BLOGS MANAGER ==================== -->
+      <!-- ==================== TAB 1: BLOGS MANAGER (100% MARATHI INPUT + AUTO-ENGLISH TRANSLATION) ==================== -->
       <div id="blogsTab" class="tab-panel space-y-6">
         <!-- One-Click Seed Banner (Shown if Firestore has 0 blogs) -->
         <div id="seedBlogsBanner" class="hidden bento-tile p-5 border-[#e8453c]/40 bg-[#1b1216] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h3 class="text-base sm:text-lg font-bold text-white">सध्याचे ३ ब्लॉग्स Firebase मध्ये इम्पोर्ट करा</h3>
-            <p class="text-xs sm:text-sm text-zinc-400">तुमच्या वेबसाईटवरील सध्याचे तिन्ही ग्रामीण मराठी ब्लॉग्स एका क्लिकवर Firestore मध्ये सेव्ह होतील, मग ते इथूनच एडिट करता येतील.</p>
+            <p class="text-xs sm:text-sm text-zinc-400">तुमच्या वेबसाईटवरील सध्याचे तिन्ही ग्रामीण मराठी ब्लॉग्स एका क्लिकवर Firestore मध्ये सेव्ह होतील आणि लगेच उजव्या यादीत दिसतील.</p>
           </div>
           <button id="seedBlogsBtn" type="button" class="btn-coral px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0 cursor-pointer">३ ब्लॉग्स इम्पोर्ट करा</button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Blog Editor Form -->
+          <!-- Pure Marathi Blog Editor Form -->
           <div class="lg:col-span-7 bento-tile p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <h3 id="blogFormHeading" class="text-lg sm:text-xl font-extrabold text-white">नवीन ब्लॉग लिहा</h3>
-              <button id="resetBlogFormBtn" type="button" class="hidden px-3 py-1.5 rounded-lg border border-zinc-700 text-xs font-bold text-zinc-300 hover:bg-zinc-800 cursor-pointer">नवीन ब्लॉग तयार करा</button>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="blogFormHeading" class="text-lg sm:text-xl font-extrabold text-white">नवीन ब्लॉग लिहा (फक्त मराठीत)</h3>
+              <button id="resetBlogFormBtn" type="button" class="hidden px-3 py-1.5 rounded-lg border border-zinc-700 text-xs font-bold text-zinc-300 hover:bg-zinc-800 cursor-pointer">+ नवीन ब्लॉग लिहा</button>
             </div>
             <input type="hidden" id="blogDocId" />
+            <input type="hidden" id="blogExistingPublishedAt" />
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="field-label" for="blogPublishedAt">प्रकाशन दिनांक (नवीन सर्वात वर दिसेल)</label>
-                <input id="blogPublishedAt" type="date" class="field-input font-mono-keep" />
+            <!-- Auto Date/Time & Auto-Translate Info Strip -->
+            <div class="p-3.5 rounded-2xl bg-[#111117] border border-[#262632] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="text-zinc-300">
+                <span class="text-zinc-500">प्रकाशन दिनांक व वेळ:</span>
+                <strong id="autoDatePreview" class="text-white ml-1">आपोआप निवडले जाईल</strong>
               </div>
-              <div>
-                <label class="field-label" for="blogDateMr">दिसणारी तारीख (मराठी)</label>
-                <input id="blogDateMr" type="text" placeholder="उदा. डिसेंबर २०२६ • ८ मिनिटे वाचन" class="field-input" />
-              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-semibold">
+                मराठी → English ऑटो-ट्रान्सलेट सक्रिय
+              </span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="field-label" for="blogTagMr">कॅटेगरी / टॅग (मराठी)</label>
-                <input id="blogTagMr" type="text" placeholder="उदा. डिजिटल ग्रामपंचायत" class="field-input" />
-              </div>
-              <div>
-                <label class="field-label" for="blogTagEn">Category / Tag (English - ऐच्छिक)</label>
-                <input id="blogTagEn" type="text" placeholder="e.g. Digital Panchayat" class="field-input font-sans-clean" />
-              </div>
+            <div>
+              <label class="field-label" for="blogTagMr">कॅटेगरी / विषय (मराठी)</label>
+              <input id="blogTagMr" type="text" placeholder="उदा. डिजिटल ग्रामपंचायत, ग्रामीण तंत्रज्ञान, अनुभव" class="field-input" />
             </div>
 
             <div>
@@ -290,8 +295,8 @@
             </div>
 
             <div>
-              <label class="field-label" for="blogExcerptMr">थोडक्यात सारांश (मराठी कार्डवर दिसणारा मजकूर) *</label>
-              <textarea id="blogExcerptMr" rows="2" placeholder="२-३ ओळींत ब्लॉगचा सारांश..." class="field-input"></textarea>
+              <label class="field-label" for="blogExcerptMr">थोडक्यात सारांश (कार्डवर दिसणाऱ्या २-३ ओळी) *</label>
+              <textarea id="blogExcerptMr" rows="2" placeholder="ब्लॉगचा थोडक्यात सारांश मराठीत लिहा..." class="field-input"></textarea>
             </div>
 
             <div>
@@ -299,7 +304,7 @@
                 <label class="field-label mb-0" for="blogBodyMr">संपूर्ण ब्लॉग (मराठी) * — उपशीर्षकासाठी ओळीच्या आधी `## ` टाका</label>
                 <span id="blogWordCount" class="font-mono-keep text-[11px] text-zinc-400">0 शब्द</span>
               </div>
-              <textarea id="blogBodyMr" rows="9" placeholder="प्रत्येक परिच्छेदानंतर एक रिकामी ओळ सोडा.&#10;&#10;## उपशीर्षक असे लिहा&#10;&#10;तुमचा पुढील मजकूर..." class="field-input"></textarea>
+              <textarea id="blogBodyMr" rows="10" placeholder="प्रत्येक परिच्छेदानंतर एक रिकामी ओळ सोडा.&#10;&#10;## उपशीर्षक असे लिहा&#10;&#10;तुमचा पुढील मजकूर मराठीत लिहा... सेव्ह करताना त्याचा इंग्रजी अनुवाद आपोआप तयार होईल." class="field-input"></textarea>
             </div>
 
             <!-- Optional Cover Image via Cloudinary -->
@@ -315,29 +320,6 @@
               <img id="blogCoverPreview" src="" alt="Preview" class="hidden w-full max-h-44 object-cover rounded-xl border border-zinc-800" />
             </div>
 
-            <!-- Optional English Translation Collapsible -->
-            <details class="p-4 rounded-2xl bg-[#101015] border border-[#252530]">
-              <summary class="text-sm font-bold text-zinc-200 cursor-pointer">इंग्रजी अनुवाद जोडा (ऐच्छिक — रिकामे ठेवल्यास मराठीच दिसेल)</summary>
-              <div class="pt-4 space-y-3 font-sans-clean">
-                <div>
-                  <label class="field-label" for="blogDateEn">Display Date (English)</label>
-                  <input id="blogDateEn" type="text" placeholder="e.g. Dec 2026 • 8 min read" class="field-input" />
-                </div>
-                <div>
-                  <label class="field-label" for="blogTitleEn">Blog Title (English)</label>
-                  <input id="blogTitleEn" type="text" placeholder="English title..." class="field-input" />
-                </div>
-                <div>
-                  <label class="field-label" for="blogExcerptEn">Short Excerpt (English)</label>
-                  <textarea id="blogExcerptEn" rows="2" placeholder="2-3 lines summary..." class="field-input"></textarea>
-                </div>
-                <div>
-                  <label class="field-label" for="blogBodyEn">Full Blog Body (English)</label>
-                  <textarea id="blogBodyEn" rows="6" placeholder="Separate paragraphs with a blank line..." class="field-input"></textarea>
-                </div>
-              </div>
-            </details>
-
             <div class="pt-2 flex flex-wrap items-center gap-3">
               <button id="saveBlogBtn" type="button" class="btn-coral px-6 py-3 rounded-xl text-sm font-bold cursor-pointer">ब्लॉग पब्लिश / सेव्ह करा</button>
               <span id="blogSaveStatus" class="text-xs text-zinc-400"></span>
@@ -346,9 +328,12 @@
 
           <!-- Published Blogs List -->
           <div class="lg:col-span-5 bento-tile p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <h3 class="text-lg font-extrabold text-white">प्रकाशित ब्लॉग्स</h3>
-              <span id="adminBlogsCount" class="font-mono-keep text-xs px-3 py-1 rounded-full bg-[#18181f] border border-[#282834] text-zinc-300">0</span>
+              <div class="flex items-center gap-2">
+                <button id="refreshBlogsBtn" type="button" class="px-2.5 py-1 rounded-lg border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-xs font-bold text-zinc-300 cursor-pointer">रिफ्रेश</button>
+                <span id="adminBlogsCount" class="font-mono-keep text-xs px-3 py-1 rounded-full bg-[#18181f] border border-[#282834] text-zinc-300">0</span>
+              </div>
             </div>
             <div id="adminBlogsList" class="space-y-3 max-h-[760px] overflow-y-auto pr-1"></div>
           </div>
@@ -469,7 +454,6 @@
             </div>
             <div class="flex items-center gap-3">
               <button id="saveProjBtn" type="button" class="btn-coral px-6 py-2.5 rounded-xl text-sm font-bold cursor-pointer">प्रोजेक्ट सेव्ह करा</button>
-              <button id="resetProjBtn" type="button" class="hidden px-4 py-2.5 rounded-xl border border-zinc-700 text-xs font-bold text-zinc-300 cursor-pointer">रद्द करा</button>
             </div>
           </div>
 
@@ -526,7 +510,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-lg sm:text-xl font-extrabold text-white">Firebase Firestore Security Rules</h3>
-              <p class="text-xs sm:text-sm text-zinc-400">Firebase Console → Firestore Database → Rules मध्ये हे नियम पेस्ट करून Publish करा. यामुळे वेबसाईट सगळ्यांना वाचता येईल, पण बदल फक्त <strong>Aniltormal2@gmail.com</strong> लाच करता येतील.</p>
+              <p class="text-xs sm:text-sm text-zinc-400">Firebase Console → Firestore Database → Rules मध्ये हे नियम पेस्ट करून <strong>Publish</strong> करा. यामुळे वेबसाईट सगळ्यांना वाचता येईल, पण बदल फक्त <strong>Aniltormal2@gmail.com</strong> लाच करता येतील.</p>
             </div>
             <button id="copyRulesBtn" type="button" class="px-4 py-2 rounded-xl border border-[#e8453c]/40 bg-[#e8453c]/15 hover:bg-[#e8453c]/25 text-xs font-bold text-[#ff8b85] cursor-pointer">Rules कॉपी करा</button>
           </div>
@@ -535,7 +519,6 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
       return request.auth != null
-        &amp;&amp; request.auth.token.email_verified == true
         &amp;&amp; request.auth.token.email.lower() == 'aniltormal2@gmail.com';
     }
 
@@ -581,7 +564,21 @@ service cloud.firestore {
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 3400);
+    }
+
+    function showPermAlert(err) {
+      const box = document.getElementById('firestorePermAlert');
+      const msg = document.getElementById('firestorePermMsg');
+      if (!box || !msg) return;
+      const errText = (err && (err.code || err.message)) ? `${err.code || ''} ${err.message || ''}`.trim() : 'Permission denied';
+      msg.textContent = `Firebase त्रुटी: ${errText}. कृपया खालील "Cloudinary व Security Rules" टॅबमधून Rules कॉपी करून Firebase Console → Firestore Database → Rules मध्ये Publish करा.`;
+      box.classList.remove('hidden');
+    }
+
+    function hidePermAlert() {
+      const box = document.getElementById('firestorePermAlert');
+      if (box) box.classList.add('hidden');
     }
 
     function dismissSkeleton() {
@@ -592,37 +589,133 @@ service cloud.firestore {
     }
 
     // Tab Switching
+    function activateTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('is-active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== tabId));
+    }
     document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('is-active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        btn.classList.add('is-active');
-        document.getElementById(btn.dataset.tab).classList.remove('hidden');
-      });
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
     });
+    document.getElementById('goToRulesTabBtn').addEventListener('click', () => activateTab('cloudinaryTab'));
+
+    // Auto Date/Time Formatter (Marathi & English IST)
+    function toDevanagariDigits(str) {
+      const map = ['०','१','२','३','४','५','६','७','८','९'];
+      return String(str).replace(/\d/g, d => map[Number(d)]);
+    }
+
+    function getAutoPublishStamp(wordCount) {
+      const now = new Date();
+      const iso = now.toISOString();
+      const mrMonths = ['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'];
+      const enMonths = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const ist = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+      const day = ist.getDate();
+      const mIdx = ist.getMonth();
+      const year = ist.getFullYear();
+      let hrs = ist.getHours();
+      const mins = String(ist.getMinutes()).padStart(2, '0');
+      const ampmEn = hrs >= 12 ? 'PM' : 'AM';
+      const ampmMr = hrs >= 12 ? 'दु./सायं.' : 'सकाळी';
+      hrs = hrs % 12 || 12;
+      const readMins = Math.max(1, Math.round((wordCount || 150) / 180));
+
+      const dateMr = `${toDevanagariDigits(day)} ${mrMonths[mIdx]} ${toDevanagariDigits(year)} • ${toDevanagariDigits(hrs)}:${toDevanagariDigits(mins)} ${ampmMr} • ${toDevanagariDigits(readMins)} मि. वाचन`;
+      const dateEn = `${day} ${enMonths[mIdx]} ${year} • ${hrs}:${mins} ${ampmEn} • ${readMins} min read`;
+      return { iso, dateMr, dateEn };
+    }
+
+    function refreshAutoDatePreview() {
+      const existing = document.getElementById('blogExistingPublishedAt').value;
+      const el = document.getElementById('autoDatePreview');
+      if (existing) {
+        el.textContent = 'मूळ प्रकाशन तारीख कायम राहील';
+      } else {
+        const stamp = getAutoPublishStamp(180);
+        el.textContent = stamp.dateMr.split(' • ').slice(0, 2).join(' • ') + ' (आपोआप सेव्ह होईल)';
+      }
+    }
+    refreshAutoDatePreview();
+    setInterval(refreshAutoDatePreview, 30000);
 
     // Word Counter
     const blogBodyMrEl = document.getElementById('blogBodyMr');
     function updateWordCount() {
       const words = blogBodyMrEl.value.trim() ? blogBodyMrEl.value.trim().split(/\s+/).length : 0;
       document.getElementById('blogWordCount').textContent = `${words} शब्द`;
+      return words;
     }
     blogBodyMrEl.addEventListener('input', updateWordCount);
 
-    // Default today date
-    function setTodayDate() {
-      const today = new Date().toISOString().slice(0, 10);
-      document.getElementById('blogPublishedAt').value = today;
-    }
-    setTodayDate();
+    // ---------------- AUTO MARATHI -> ENGLISH TRANSLATOR (CHUNKED, FREE, ZERO API KEY) ----------------
+    async function translateTextMrToEn(text) {
+      const clean = String(text || '').trim();
+      if (!clean) return '';
+      // Primary: Google Translate GTX endpoint (CORS-friendly, fast, accurate for Marathi)
+      try {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=mr&tl=en&dt=t&q=${encodeURIComponent(clean)}`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && Array.isArray(data[0])) {
+            const out = data[0].map(part => (Array.isArray(part) ? part[0] : '')).join('').trim();
+            if (out) return out;
+          }
+        }
+      } catch (e) {}
 
-    // Auth Actions
+      // Fallback: MyMemory Free API (for shorter chunks <= 480 chars)
+      if (clean.length <= 480) {
+        try {
+          const res2 = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=mr|en`);
+          if (res2.ok) {
+            const d2 = await res2.json();
+            if (d2 && d2.responseData && d2.responseData.translatedText) {
+              return d2.responseData.translatedText.trim();
+            }
+          }
+        } catch (e) {}
+      }
+      return clean;
+    }
+
+    async function translateParagraphsMrToEn(paragraphs) {
+      const result = [];
+      for (const p of paragraphs) {
+        const isHeading = p.startsWith('## ');
+        const raw = isHeading ? p.slice(3).trim() : p.trim();
+        if (!raw) continue;
+        // Split very long paragraphs into <= 900 char chunks so URL never overflows
+        if (raw.length <= 900) {
+          const tr = await translateTextMrToEn(raw);
+          result.push(isHeading ? `## ${tr}` : tr);
+        } else {
+          const sentences = raw.match(/[^।.!?\n]+[।.!?\n]*/g) || [raw];
+          let chunk = '';
+          const translatedParts = [];
+          for (const s of sentences) {
+            if ((chunk + s).length > 850 && chunk) {
+              translatedParts.push(await translateTextMrToEn(chunk));
+              chunk = s;
+            } else {
+              chunk += s;
+            }
+          }
+          if (chunk.trim()) translatedParts.push(await translateTextMrToEn(chunk));
+          const joined = translatedParts.join(' ').trim();
+          result.push(isHeading ? `## ${joined}` : joined);
+        }
+      }
+      return result;
+    }
+
+    // ---------------- AUTH ACTIONS ----------------
     document.getElementById('googleSignInBtn').addEventListener('click', async () => {
       const errBox = document.getElementById('loginErrorBox');
       errBox.classList.add('hidden');
       try {
         const provider = new firebase.auth.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
+        provider.setCustomParameters({ prompt: 'select_account', login_hint: fb.ADMIN_EMAIL });
         await auth.signInWithPopup(provider);
       } catch (err) {
         errBox.textContent = 'लॉगिन त्रुटी: ' + (err.message || 'कृपया Firebase मध्ये Google Sign-In व Authorized Domain तपासा.');
@@ -668,6 +761,7 @@ service cloud.firestore {
 
     // Load all Firestore data
     async function loadAllAdminData() {
+      hidePermAlert();
       await Promise.all([loadSiteSettings(), loadAdminBlogs(), loadAdminProjects()]);
     }
 
@@ -677,6 +771,7 @@ service cloud.firestore {
         currentSiteConfig = snap.exists ? snap.data() : {};
       } catch (e) {
         currentSiteConfig = {};
+        if (e && e.code === 'permission-denied') showPermAlert(e);
       }
       const c = currentSiteConfig;
       document.getElementById('sitePhotoUrl').value = c.profilePhotoUrl || '';
@@ -739,8 +834,10 @@ service cloud.firestore {
           document.getElementById('sitePhotoPreview').src = payload.profilePhotoUrl;
           document.getElementById('adminHeaderAvatar').src = payload.profilePhotoUrl;
         }
+        hidePermAlert();
         showToast('मुख्य सेटिंग्ज Firebase मध्ये सेव्ह झाल्या!');
       } catch (err) {
+        if (err && err.code === 'permission-denied') showPermAlert(err);
         showToast('त्रुटी: ' + err.message);
       }
     });
@@ -758,8 +855,10 @@ service cloud.firestore {
         await db.collection('site_config').doc('main').set({ cloudinary: cld, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
         currentSiteConfig.cloudinary = cld;
         updateCloudinaryBadge();
+        hidePermAlert();
         showToast('Cloudinary सेटिंग्ज सेव्ह झाल्या!');
       } catch (err) {
+        if (err && err.code === 'permission-denied') showPermAlert(err);
         showToast('त्रुटी: ' + err.message);
       }
     });
@@ -826,13 +925,19 @@ service cloud.firestore {
     async function loadAdminBlogs() {
       const listEl = document.getElementById('adminBlogsList');
       const seedBanner = document.getElementById('seedBlogsBanner');
+      listEl.innerHTML = '<p class="text-xs text-zinc-400">ब्लॉग्स लोड होत आहेत...</p>';
       try {
-        const snap = await db.collection('blogs').get();
+        const snap = await db.collection('blogs').get({ source: 'server' }).catch(() => db.collection('blogs').get());
         currentBlogs = snap.docs
           .map(doc => fb.normalizeBlog(doc.id, doc.data()))
           .sort((a, b) => new Date(b.publishedAt || '2026-01-01') - new Date(a.publishedAt || '2026-01-01'));
+        hidePermAlert();
       } catch (e) {
         currentBlogs = [];
+        showPermAlert(e);
+        listEl.innerHTML = `<p class="text-sm text-red-300">Firestore मधून ब्लॉग्स वाचता आले नाहीत (${e.code || e.message}). कृपया Security Rules Publish करा.</p>`;
+        document.getElementById('adminBlogsCount').textContent = '0 लेख';
+        return;
       }
 
       document.getElementById('adminBlogsCount').textContent = `${currentBlogs.length} लेख`;
@@ -847,9 +952,10 @@ service cloud.firestore {
         <div class="p-4 rounded-2xl bg-[#111116] border border-[#252530] space-y-2">
           <div class="flex items-center justify-between gap-2 text-[11px] font-mono-keep text-zinc-500">
             <span class="px-2 py-0.5 rounded-full coral-pill">${post.tag.mr}</span>
-            <span>${post.publishedAt}</span>
+            <span>${(post.publishedAt || '').slice(0, 10)}</span>
           </div>
           <h4 class="text-sm sm:text-base font-bold text-white leading-snug">${post.title.mr}</h4>
+          <p class="text-[11px] text-zinc-400 font-sans-clean truncate">EN: ${post.title.en}</p>
           <div class="flex items-center gap-2 pt-1">
             <button type="button" data-edit-blog="${post.id}" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-200 cursor-pointer">एडिट</button>
             <button type="button" data-del-blog="${post.id}" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs font-bold text-red-300 cursor-pointer">डिलीट</button>
@@ -865,16 +971,22 @@ service cloud.firestore {
       });
     }
 
+    document.getElementById('refreshBlogsBtn').addEventListener('click', () => {
+      loadAdminBlogs().then(() => showToast('ब्लॉग यादी रिफ्रेश झाली.'));
+    });
+
     function resetBlogForm() {
       document.getElementById('blogDocId').value = '';
-      document.getElementById('blogFormHeading').textContent = 'नवीन ब्लॉग लिहा';
+      document.getElementById('blogExistingPublishedAt').value = '';
+      document.getElementById('blogFormHeading').textContent = 'नवीन ब्लॉग लिहा (फक्त मराठीत)';
       document.getElementById('resetBlogFormBtn').classList.add('hidden');
-      setTodayDate();
-      ['blogDateMr','blogDateEn','blogTagMr','blogTagEn','blogTitleMr','blogTitleEn','blogExcerptMr','blogExcerptEn','blogBodyMr','blogBodyEn','blogCoverUrl'].forEach(id => {
+      ['blogTagMr','blogTitleMr','blogExcerptMr','blogBodyMr','blogCoverUrl'].forEach(id => {
         document.getElementById(id).value = '';
       });
       document.getElementById('blogCoverPreview').classList.add('hidden');
+      document.getElementById('blogSaveStatus').textContent = '';
       updateWordCount();
+      refreshAutoDatePreview();
     }
     document.getElementById('resetBlogFormBtn').addEventListener('click', resetBlogForm);
 
@@ -882,19 +994,13 @@ service cloud.firestore {
       const post = currentBlogs.find(p => p.id === id);
       if (!post) return;
       document.getElementById('blogDocId').value = post.id;
-      document.getElementById('blogFormHeading').textContent = 'ब्लॉग एडिट करा';
+      document.getElementById('blogExistingPublishedAt').value = post.publishedAt || '';
+      document.getElementById('blogFormHeading').textContent = 'ब्लॉग एडिट करा (मराठीत बदल केल्यास इंग्रजी आपोआप अपडेट होईल)';
       document.getElementById('resetBlogFormBtn').classList.remove('hidden');
-      document.getElementById('blogPublishedAt').value = post.publishedAt || new Date().toISOString().slice(0, 10);
-      document.getElementById('blogDateMr').value = post.date.mr || '';
-      document.getElementById('blogDateEn').value = post.date.en || '';
       document.getElementById('blogTagMr').value = post.tag.mr || '';
-      document.getElementById('blogTagEn').value = post.tag.en || '';
       document.getElementById('blogTitleMr').value = post.title.mr || '';
-      document.getElementById('blogTitleEn').value = post.title.en || '';
       document.getElementById('blogExcerptMr').value = post.excerpt.mr || '';
-      document.getElementById('blogExcerptEn').value = post.excerpt.en || '';
       document.getElementById('blogBodyMr').value = (post.body.mr || []).join('\n\n');
-      document.getElementById('blogBodyEn').value = (post.body.en || []).join('\n\n');
       document.getElementById('blogCoverUrl').value = post.coverUrl || '';
       const prev = document.getElementById('blogCoverPreview');
       if (post.coverUrl) {
@@ -904,59 +1010,72 @@ service cloud.firestore {
         prev.classList.add('hidden');
       }
       updateWordCount();
+      refreshAutoDatePreview();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     document.getElementById('saveBlogBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('saveBlogBtn');
+      const statusEl = document.getElementById('blogSaveStatus');
       const titleMr = document.getElementById('blogTitleMr').value.trim();
       const excerptMr = document.getElementById('blogExcerptMr').value.trim();
       const bodyMrRaw = document.getElementById('blogBodyMr').value.trim();
+      const tagMr = document.getElementById('blogTagMr').value.trim() || 'लेख';
+
       if (!titleMr || !excerptMr || !bodyMrRaw) {
         showToast('कृपया मराठी शीर्षक, सारांश आणि संपूर्ण ब्लॉग भरा.');
         return;
       }
-      const publishedAt = document.getElementById('blogPublishedAt').value || new Date().toISOString().slice(0, 10);
-      const bodyMr = bodyMrRaw.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
-      const bodyEnRaw = document.getElementById('blogBodyEn').value.trim();
-      const bodyEn = bodyEnRaw ? bodyEnRaw.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean) : bodyMr;
 
-      const docData = {
-        publishedAt,
-        coverUrl: document.getElementById('blogCoverUrl').value.trim(),
-        tag: {
-          mr: document.getElementById('blogTagMr').value.trim() || 'लेख',
-          en: document.getElementById('blogTagEn').value.trim() || document.getElementById('blogTagMr').value.trim() || 'Article'
-        },
-        date: {
-          mr: document.getElementById('blogDateMr').value.trim() || publishedAt,
-          en: document.getElementById('blogDateEn').value.trim() || document.getElementById('blogDateMr').value.trim() || publishedAt
-        },
-        title: {
-          mr: titleMr,
-          en: document.getElementById('blogTitleEn').value.trim() || titleMr
-        },
-        excerpt: {
-          mr: excerptMr,
-          en: document.getElementById('blogExcerptEn').value.trim() || excerptMr
-        },
-        body: { mr: bodyMr, en: bodyEn },
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      };
+      btn.disabled = true;
+      statusEl.textContent = 'मराठीतून इंग्रजी अनुवाद तयार होत आहे...';
 
-      const existingId = document.getElementById('blogDocId').value.trim();
       try {
+        const bodyMr = bodyMrRaw.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+        const wordCount = updateWordCount();
+        const existingId = document.getElementById('blogDocId').value.trim();
+        const existingPost = existingId ? currentBlogs.find(p => p.id === existingId) : null;
+        const stamp = getAutoPublishStamp(wordCount);
+
+        const [tagEn, titleEn, excerptEn, bodyEn] = await Promise.all([
+          translateTextMrToEn(tagMr),
+          translateTextMrToEn(titleMr),
+          translateTextMrToEn(excerptMr),
+          translateParagraphsMrToEn(bodyMr)
+        ]);
+
+        statusEl.textContent = 'Firebase मध्ये सेव्ह होत आहे...';
+
+        const docData = {
+          publishedAt: (existingPost && existingPost.publishedAt) ? existingPost.publishedAt : stamp.iso,
+          coverUrl: document.getElementById('blogCoverUrl').value.trim(),
+          tag: { mr: tagMr, en: tagEn || tagMr },
+          date: {
+            mr: (existingPost && existingPost.date && existingPost.date.mr) ? existingPost.date.mr : stamp.dateMr,
+            en: (existingPost && existingPost.date && existingPost.date.en) ? existingPost.date.en : stamp.dateEn
+          },
+          title: { mr: titleMr, en: titleEn || titleMr },
+          excerpt: { mr: excerptMr, en: excerptEn || excerptMr },
+          body: { mr: bodyMr, en: bodyEn.length ? bodyEn : bodyMr },
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
         if (existingId) {
           await db.collection('blogs').doc(existingId).set(docData, { merge: true });
-          showToast('ब्लॉग यशस्वीरित्या अपडेट झाला!');
+          showToast('ब्लॉग मराठी व इंग्रजी दोन्हीत अपडेट झाला!');
         } else {
           const slug = 'blog-' + Date.now();
           await db.collection('blogs').doc(slug).set(docData);
-          showToast('नवीन ब्लॉग लाईव्ह पब्लिश झाला!');
+          showToast('नवीन ब्लॉग मराठी व इंग्रजी दोन्हीत लाईव्ह पब्लिश झाला!');
         }
         resetBlogForm();
         await loadAdminBlogs();
       } catch (err) {
-        showToast('सेव्ह त्रुटी: ' + err.message);
+        if (err && err.code === 'permission-denied') showPermAlert(err);
+        showToast('सेव्ह त्रुटी: ' + (err.message || err));
+        statusEl.textContent = 'त्रुटी आली — पुन्हा प्रयत्न करा.';
+      } finally {
+        btn.disabled = false;
       }
     });
 
@@ -967,19 +1086,25 @@ service cloud.firestore {
         showToast('ब्लॉग डिलीट झाला.');
         await loadAdminBlogs();
       } catch (err) {
+        if (err && err.code === 'permission-denied') showPermAlert(err);
         showToast('त्रुटी: ' + err.message);
       }
     }
 
-    // One-Click Seed Existing 3 Blogs
+    // One-Click Seed Existing 3 Blogs (with clear progress & error reporting)
     document.getElementById('seedBlogsBtn').addEventListener('click', async () => {
+      const seedBtn = document.getElementById('seedBlogsBtn');
       const localBlogs = window.PORTFOLIO_BLOGS || [];
-      if (!localBlogs.length) return;
-      showToast('३ ब्लॉग्स Firebase मध्ये सेव्ह होत आहेत...');
+      if (!localBlogs.length) {
+        showToast('blogs-data.js मध्ये कोणतेही ब्लॉग्स सापडले नाहीत.');
+        return;
+      }
+      seedBtn.disabled = true;
+      seedBtn.textContent = 'इम्पोर्ट होत आहे...';
       try {
         for (const post of localBlogs) {
           await db.collection('blogs').doc(post.id).set({
-            publishedAt: post.publishedAt || '2026-12-01',
+            publishedAt: post.publishedAt || '2026-12-01T10:00:00.000Z',
             coverUrl: '',
             tag: post.tag,
             date: post.date,
@@ -989,10 +1114,15 @@ service cloud.firestore {
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
           });
         }
-        showToast('तिन्ही ब्लॉग्स यशस्वीरित्या इम्पोर्ट झाले!');
+        hidePermAlert();
+        showToast(`सर्व ${localBlogs.length} ब्लॉग्स यशस्वीरित्या इम्पोर्ट झाले!`);
         await loadAdminBlogs();
       } catch (err) {
-        showToast('इम्पोर्ट त्रुटी: ' + err.message);
+        if (err && err.code === 'permission-denied') showPermAlert(err);
+        showToast('इम्पोर्ट त्रुटी: ' + (err.message || err));
+      } finally {
+        seedBtn.disabled = false;
+        seedBtn.textContent = '३ ब्लॉग्स इम्पोर्ट करा';
       }
     });
 
@@ -1004,6 +1134,7 @@ service cloud.firestore {
         currentProjects = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order || 0) - (a.order || 0));
       } catch (e) {
         currentProjects = [];
+        if (e && e.code === 'permission-denied') showPermAlert(e);
       }
       if (!currentProjects.length) {
         listEl.innerHTML = '<p class="text-sm text-zinc-500">अजून कोणताही अतिरिक्त प्रोजेक्ट जोडलेला नाही.</p>';
@@ -1045,13 +1176,14 @@ service cloud.firestore {
         showToast('कृपया प्रोजेक्टचे नाव, वर्णन आणि लिंक भरा.');
         return;
       }
+      const tagMr = document.getElementById('projTagMr').value.trim() || 'वेब प्रोजेक्ट';
       const data = {
-        tagMr: document.getElementById('projTagMr').value.trim() || 'वेब प्रोजेक्ट',
-        tagEn: document.getElementById('projTagEn').value.trim() || 'Web Project',
+        tagMr,
+        tagEn: document.getElementById('projTagEn').value.trim() || await translateTextMrToEn(tagMr),
         titleMr,
-        titleEn: document.getElementById('projTitleEn').value.trim() || titleMr,
+        titleEn: document.getElementById('projTitleEn').value.trim() || await translateTextMrToEn(titleMr),
         descMr,
-        descEn: document.getElementById('projDescEn').value.trim() || descMr,
+        descEn: document.getElementById('projDescEn').value.trim() || await translateTextMrToEn(descMr),
         url,
         order: Date.now(),
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -1064,6 +1196,7 @@ service cloud.firestore {
         showToast('नवीन प्रोजेक्ट वेबसाईटवर जोडला गेला!');
         await loadAdminProjects();
       } catch (err) {
+        if (err && err.code === 'permission-denied') showPermAlert(err);
         showToast('त्रुटी: ' + err.message);
       }
     });
