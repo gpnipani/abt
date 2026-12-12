@@ -154,7 +154,7 @@
     const barText = document.getElementById("announcementText");
     const barLink = document.getElementById("announcementLink");
     if (bar && barText) {
-      const dismissed = sessionStorage.getItem("at_announce_dismissed") === "1";
+      let dismissed = false; try { dismissed = sessionStorage.getItem("at_announce_dismissed") === "1"; } catch (e) {}
       const useLang = lang === "en" ? "en" : "mr";
       const msg = (useLang === "en" ? (ap.announcement.en || ap.announcement.mr) : ap.announcement.mr) || "";
       if (ap.announcement.enabled && msg.trim() && !dismissed) {

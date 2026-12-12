@@ -399,6 +399,21 @@
     </div>
   </div>
 
+  <script>
+    /* Independent Skeleton Failsafe (never leaves screen stuck even if a script fails) */
+    (function(){
+      function forceClearSkeleton(){
+        document.documentElement.classList.remove('lang-pending');
+        var sk = document.getElementById('pageSkeleton');
+        if (sk && !sk.classList.contains('skel-hidden')) {
+          sk.classList.add('skel-hidden');
+          setTimeout(function(){ if (sk && sk.parentNode) sk.remove(); }, 420);
+        }
+      }
+      setTimeout(forceClearSkeleton, 1400);
+      window.addEventListener('error', function(){ setTimeout(forceClearSkeleton, 120); });
+    })();
+  </script>
   <!-- Top Scroll Progress Bar -->
   <div id="scrollProgress"></div>
 
@@ -678,6 +693,17 @@
   <script>
     const PER_PAGE = 5;
     let currentLang = 'mr';
+    let liveAppearanceData = null;
+    (function bindAnnouncementDismiss(){
+      const btn = document.getElementById('dismissAnnouncementBtn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const bar = document.getElementById('announcementBar');
+          if (bar) bar.classList.add('hidden');
+          try { sessionStorage.setItem('at_announce_dismissed', '1'); } catch (e) {}
+        });
+      }
+    })();
     const escHtml = (s) => (window.PORTFOLIO_FIREBASE ? window.PORTFOLIO_FIREBASE.escapeHtml(s) : String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
     const safeLink = (u) => (window.PORTFOLIO_FIREBASE ? window.PORTFOLIO_FIREBASE.safeUrl(u, '#') : (String(u || '').match(/^(https?:\/\/|\.\/|\/)/i) ? u : '#'));
     let currentPage = 1;
@@ -889,7 +915,7 @@
     function openBlogModal(postId) {
       const post = allBlogs.find(p => p.id === postId);
       if (!post) return;
-      document.getElementById('modalBlogMeta').textContent = `${escHtml(post.tag[currentLang])} • ${escHtml(post.date[currentLang])}`;
+      document.getElementById('modalBlogMeta').textContent = `${post.tag[currentLang]} • ${post.date[currentLang]}`;
       document.getElementById('modalBlogTitle').textContent = post.title[currentLang];
       const bodyEl = document.getElementById('modalBlogBody');
       bodyEl.innerHTML = post.body[currentLang].map(p => {

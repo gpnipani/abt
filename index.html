@@ -572,6 +572,21 @@
   <!-- Top Reading / Scroll Progress Line -->
   <div id="scrollProgressBar" aria-hidden="true"></div>
 
+  <script>
+    /* Independent Skeleton Failsafe (never leaves screen stuck even if a script fails) */
+    (function(){
+      function forceClearSkeleton(){
+        document.documentElement.classList.remove('lang-pending');
+        var sk = document.getElementById('pageSkeleton');
+        if (sk && !sk.classList.contains('skel-hidden')) {
+          sk.classList.add('skel-hidden');
+          setTimeout(function(){ if (sk && sk.parentNode) sk.remove(); }, 420);
+        }
+      }
+      setTimeout(forceClearSkeleton, 1400);
+      window.addEventListener('error', function(){ setTimeout(forceClearSkeleton, 120); });
+    })();
+  </script>
   <!-- Full-Width Sticky Dark Header (Clean Brand + Equal Soft-Square EN/मराठी & Menu Buttons) -->
     <!-- Admin-Controlled Top Announcement Bar -->
   <div id="announcementBar" class="hidden bg-[#14141a] border-b border-[#262632] text-zinc-100">
@@ -1604,6 +1619,17 @@
 
     const fmtINR = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
     let currentLang = 'mr';
+    let liveAppearanceData = null;
+    (function bindAnnouncementDismiss(){
+      const btn = document.getElementById('dismissAnnouncementBtn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const bar = document.getElementById('announcementBar');
+          if (bar) bar.classList.add('hidden');
+          try { sessionStorage.setItem('at_announce_dismissed', '1'); } catch (e) {}
+        });
+      }
+    })();
     const escHtml = (s) => (window.PORTFOLIO_FIREBASE ? window.PORTFOLIO_FIREBASE.escapeHtml(s) : String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
     const safeLink = (u) => (window.PORTFOLIO_FIREBASE ? window.PORTFOLIO_FIREBASE.safeUrl(u, '#') : (String(u || '').match(/^(https?:\/\/|\.\/|\/)/i) ? u : '#'));
     let currentType = 'gp';
@@ -1728,14 +1754,14 @@
     function openBlogModal(postId) {
       const post = blogPosts.find(p => p.id === postId);
       if (!post) return;
-      document.getElementById('modalBlogMeta').textContent = `${escHtml(post.tag[currentLang])} • ${escHtml(post.date[currentLang])}`;
+      document.getElementById('modalBlogMeta').textContent = `${post.tag[currentLang]} • ${post.date[currentLang]}`;
       document.getElementById('modalBlogTitle').textContent = post.title[currentLang];
       const bodyEl = document.getElementById('modalBlogBody');
       bodyEl.innerHTML = post.body[currentLang].map(p => {
         if (p.startsWith('## ')) {
-          return `<h4 class="text-lg sm:text-xl font-bold text-white pt-3 pb-0.5">${p.slice(3)}</h4>`;
+          return `<h4 class="text-lg sm:text-xl font-bold text-white pt-3 pb-0.5">${escHtml(p.slice(3))}</h4>`;
         }
-        return `<p class="leading-7 sm:leading-8 text-zinc-300">${p}</p>`;
+        return `<p class="leading-7 sm:leading-8 text-zinc-300">${escHtml(p)}</p>`;
       }).join('');
       const modal = document.getElementById('blogModal');
       const modalCard = document.getElementById('blogModalCard');
