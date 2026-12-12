@@ -17,6 +17,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kalam:wght@300;400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
+  <script>
+    (function(){
+      try {
+        var raw = localStorage.getItem('at_live_appearance_v1');
+        if (raw) {
+          var ap = JSON.parse(raw);
+          if (ap && ap.theme === 'amber') document.documentElement.setAttribute('data-theme', 'amber');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg-base: #0c0c0e;
@@ -27,6 +38,20 @@
       --accent-soft: rgba(232, 69, 60, 0.14);
       --accent-border: rgba(232, 69, 60, 0.35);
       --accent-text: #ff7b74;
+      --accent-on: #ffffff;
+      --glow-top: rgba(165, 28, 36, 0.22);
+      --font-mr-body: 'Kalam', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mr-heading: 'Kalam', 'Space Grotesk', sans-serif;
+    }
+    html[data-theme="amber"] {
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-glow: rgba(245, 158, 11, 0.30);
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-border: rgba(245, 158, 11, 0.38);
+      --accent-text: #fde68a;
+      --accent-on: #18181b;
+      --glow-top: rgba(217, 119, 6, 0.22);
     }
 
     html {
@@ -40,10 +65,10 @@
 
     body {
       background-color: var(--bg-base);
-      background-image: radial-gradient(ellipse 80% 42% at 50% -10%, rgba(165, 28, 36, 0.22), transparent 72%);
+      background-image: radial-gradient(ellipse 80% 42% at 50% -10%, var(--glow-top), transparent 72%);
       background-repeat: no-repeat;
       color: #f4f4f5;
-      font-family: 'Kalam', 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: var(--font-mr-body);
       line-height: 1.65;
       overflow-x: hidden;
     }
@@ -62,7 +87,7 @@
     }
     .btn-coral {
       background: var(--accent);
-      color: #ffffff;
+      color: var(--accent-on);
       box-shadow: 0 8px 24px -6px var(--accent-glow);
     }
     .btn-coral:hover:not(:disabled) { background: var(--accent-hover); }
@@ -80,7 +105,7 @@
     }
     .field-input:focus {
       outline: none;
-      border-color: #e8453c;
+      border-color: var(--accent);
     }
     .field-label {
       display: block;
@@ -105,8 +130,8 @@
     .tab-btn:hover { color: #ffffff; border-color: #3f3f4e; }
     .tab-btn.is-active {
       background: var(--accent);
-      color: #ffffff;
-      border-color: rgba(255, 160, 155, 0.4);
+      color: var(--accent-on);
+      border-color: var(--accent-border);
       box-shadow: 0 6px 18px -6px var(--accent-glow);
     }
 
@@ -184,7 +209,7 @@
     }
     .ui-switch input:checked + .ui-switch-track {
       background: #e8453c;
-      border-color: #e8453c;
+      border-color: var(--accent);
     }
     .ui-switch input:checked + .ui-switch-track::after {
       transform: translateX(20px);
@@ -218,8 +243,8 @@
       background: #1e1e28;
     }
     .inapp-dd-opt.is-selected {
-      background: rgba(232, 69, 60, 0.12);
-      border: 1px solid rgba(232, 69, 60, 0.35);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
     }
     .theme-showcase-card {
       position: relative;
@@ -236,13 +261,71 @@
       border-color: #3a3a4a;
     }
     .theme-showcase-card.is-active-crimson {
-      border-color: #e8453c;
+      border-color: var(--accent);
       box-shadow: 0 0 0 1px rgba(232, 69, 60, 0.45), 0 14px 32px rgba(232, 69, 60, 0.14);
     }
     .theme-showcase-card.is-active-amber {
       border-color: #f59e0b;
       box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45), 0 14px 32px rgba(245, 158, 11, 0.14);
     }
+
+    /* Desktop Segmented Tabs & Mobile Bottom Navigation Bar */
+    .desk-tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #a1a1aa;
+      border: 1px solid transparent;
+      background: transparent;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .desk-tab-btn:hover {
+      color: #ffffff;
+      background: #1a1a22;
+    }
+    .desk-tab-btn.is-active {
+      background: var(--accent);
+      color: var(--accent-on);
+      box-shadow: 0 6px 18px -6px var(--accent-glow);
+    }
+    .bottom-nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 2px 5px;
+      border-radius: 14px;
+      color: #8e8e9b;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+    .bottom-nav-btn.is-active {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+    .bottom-nav-btn.is-active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    h1, h2, h3, h4 { font-family: var(--font-mr-heading); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -281,32 +364,33 @@
       window.addEventListener('error', function(){ setTimeout(forceClearSkeleton, 120); });
     })();
   </script>
-  <!-- Solid Sticky Header -->
+  <!-- Solid Sticky Icon-First Compact Header -->
   <header class="sticky top-0 z-40 bg-[#0d0d10] border-b border-[#222229] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.9)]">
-    <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 h-[68px] flex items-center justify-between gap-3">
-      <a href="./index.html" class="flex items-center gap-3 min-w-0">
-        <span class="w-10 h-10 rounded-full bg-[#e8453c] text-white font-mono-keep font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-zinc-700/80">
+    <div class="max-w-[1440px] w-full mx-auto px-3.5 sm:px-6 lg:px-10 h-[64px] flex items-center justify-between gap-2">
+      <a href="./index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full text-white font-mono-keep font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-zinc-700/80" style="background:var(--accent)">
           <img id="adminHeaderAvatar" src="profile.jpg" alt="Anil Tormal" class="w-full h-full object-cover" />
         </span>
-        <span class="text-lg sm:text-xl font-extrabold tracking-tight leading-[1.45] py-1 whitespace-nowrap">
-          <span class="text-white">अनिल तोरमल</span>
-          <span class="text-[#ff7b74] text-xs sm:text-sm font-mono-keep ml-1.5 px-2 py-0.5 rounded-full bg-[#e8453c]/15 border border-[#e8453c]/35">ADMIN</span>
-        </span>
+        <div class="min-w-0 flex flex-col sm:flex-row sm:items-center sm:gap-2">
+          <span class="text-base sm:text-xl font-extrabold tracking-tight leading-tight text-white truncate">अनिल तोरमल</span>
+          <span class="font-mono-keep text-[9px] sm:text-[11px] font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-md sm:rounded-full w-fit leading-none" style="color:var(--accent-text);background:var(--accent-soft);border:1px solid var(--accent-border)">ADMIN</span>
+        </div>
       </a>
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="./index.html" class="h-10 px-3.5 rounded-xl border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-xs sm:text-sm font-bold text-zinc-200 inline-flex items-center gap-1.5 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-          <span>पोर्टफोलिओ</span>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="./index.html" title="पोर्टफोलिओ पहा" aria-label="पोर्टफोलिओ पहा" class="h-9 w-9 sm:w-auto sm:px-3.5 rounded-xl border border-[#2a2a36] bg-[#16161d] hover:bg-[#20202a] text-xs sm:text-sm font-bold text-zinc-200 inline-flex items-center justify-center gap-1.5 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span class="hidden sm:inline">पोर्टफोलिओ</span>
         </a>
-        <button id="signOutBtn" type="button" class="hidden h-10 px-3.5 rounded-xl border border-[#e8453c]/40 bg-[#e8453c]/15 hover:bg-[#e8453c]/25 text-xs sm:text-sm font-bold text-[#ff8b85] transition cursor-pointer">
-          लॉगआउट
+        <button id="signOutBtn" type="button" title="लॉगआउट करा" aria-label="लॉगआउट करा" class="hidden h-9 w-9 sm:w-auto sm:px-3.5 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer" style="color:var(--accent-text);background:var(--accent-soft);border:1px solid var(--accent-border)">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <span class="hidden sm:inline">लॉगआउट</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-8">
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3.5 sm:px-6 lg:px-10 pt-6 pb-24 md:py-8">
 
     <!-- Login Card -->
     <section id="loginSection" class="max-w-md mx-auto mt-8 bento-tile p-7 sm:p-9 text-center space-y-5">
@@ -360,14 +444,55 @@
         </button>
       </div>
 
-      <!-- Navigation Tabs -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-1">
-        <button type="button" class="tab-btn is-active" data-tab="blogsTab">ब्लॉग्स मॅनेजर</button>
-        <button type="button" class="tab-btn" data-tab="siteTab">प्रोफाईल व मुख्य सेटिंग्ज</button>
-        <button type="button" class="tab-btn" data-tab="projectsTab">प्रोजेक्ट्स</button>
-        <button type="button" class="tab-btn" data-tab="appearanceTab">डिझाईन व थीम</button>
-        <button type="button" class="tab-btn" data-tab="cloudinaryTab">Cloudinary व Security Rules</button>
-      </div>
+      <!-- Desktop Segmented Navigation Bar (Hidden on Mobile; Mobile uses Fixed Bottom Bar) -->
+      <nav aria-label="अ‍ॅडमिन विभाग" class="hidden md:grid md:grid-cols-5 gap-1.5 p-1.5 rounded-2xl bg-[#111116] border border-[#23232c]">
+        <button type="button" class="tab-btn desk-tab-btn is-active" data-tab="blogsTab">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+          <span>ब्लॉग्स</span>
+        </button>
+        <button type="button" class="tab-btn desk-tab-btn" data-tab="siteTab">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          <span>प्रोफाईल</span>
+        </button>
+        <button type="button" class="tab-btn desk-tab-btn" data-tab="projectsTab">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          <span>प्रोजेक्ट्स</span>
+        </button>
+        <button type="button" class="tab-btn desk-tab-btn" data-tab="appearanceTab">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+          <span>डिझाईन व थीम</span>
+        </button>
+        <button type="button" class="tab-btn desk-tab-btn" data-tab="cloudinaryTab">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+          <span>क्लाऊड व नियम</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Fixed Bottom Navigation Bar (Hidden on Desktop md+) -->
+      <nav aria-label="मोबाईल अ‍ॅडमिन मेनू" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0d0d10] border-t border-[#23232c] shadow-[0_-10px_28px_-10px_rgba(0,0,0,0.95)] px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+        <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+          <button type="button" class="tab-btn bottom-nav-btn is-active" data-tab="blogsTab">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+            <span>ब्लॉग्स</span>
+          </button>
+          <button type="button" class="tab-btn bottom-nav-btn" data-tab="siteTab">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <span>प्रोफाईल</span>
+          </button>
+          <button type="button" class="tab-btn bottom-nav-btn" data-tab="projectsTab">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            <span>प्रोजेक्ट्स</span>
+          </button>
+          <button type="button" class="tab-btn bottom-nav-btn" data-tab="appearanceTab">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+            <span>थीम</span>
+          </button>
+          <button type="button" class="tab-btn bottom-nav-btn" data-tab="cloudinaryTab">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+            <span>क्लाऊड</span>
+          </button>
+        </div>
+      </nav>
 
       <!-- ==================== TAB 1: BLOGS MANAGER ==================== -->
       <div id="blogsTab" class="tab-panel space-y-6">
@@ -728,21 +853,21 @@
                       <p class="text-sm font-bold text-white">Kalam <span class="text-[10px] font-semibold text-zinc-400 ml-1">Default</span></p>
                       <p class="text-[11px] text-zinc-400">हस्तलिखित व आपुलकीचा लूक</p>
                     </div>
-                    <span class="dd-check text-[#e8453c] text-xs font-bold">✓</span>
+                    <span class="dd-check text-xs font-bold" style="color:var(--accent)">✓</span>
                   </button>
                   <button type="button" class="inapp-dd-opt" data-dd-target="fontMr" data-val="noto" data-title="Noto Sans Devanagari" data-sub="सर्वात स्वच्छ, आधुनिक व व्यावसायिक">
                     <div>
                       <p class="text-sm font-bold text-white">Noto Sans Devanagari</p>
                       <p class="text-[11px] text-zinc-400">सर्वात स्वच्छ, आधुनिक व व्यावसायिक</p>
                     </div>
-                    <span class="dd-check hidden text-[#e8453c] text-xs font-bold">✓</span>
+                    <span class="dd-check hidden text-xs font-bold" style="color:var(--accent)">✓</span>
                   </button>
                   <button type="button" class="inapp-dd-opt" data-dd-target="fontMr" data-val="mukta" data-title="Mukta" data-sub="समतोल, संपादकीय व वाचनास सोपा">
                     <div>
                       <p class="text-sm font-bold text-white">Mukta</p>
                       <p class="text-[11px] text-zinc-400">समतोल, संपादकीय व वाचनास सोपा</p>
                     </div>
-                    <span class="dd-check hidden text-[#e8453c] text-xs font-bold">✓</span>
+                    <span class="dd-check hidden text-xs font-bold" style="color:var(--accent)">✓</span>
                   </button>
                 </div>
               </div>
@@ -766,21 +891,21 @@
                       <p class="text-sm font-bold text-white">Space Grotesk + Plus Jakarta <span class="text-[10px] font-semibold text-zinc-400 ml-1">Default</span></p>
                       <p class="text-[11px] text-zinc-400">Modern Tech Portfolio</p>
                     </div>
-                    <span class="dd-check text-[#e8453c] text-xs font-bold">✓</span>
+                    <span class="dd-check text-xs font-bold" style="color:var(--accent)">✓</span>
                   </button>
                   <button type="button" class="inapp-dd-opt" data-dd-target="fontEn" data-val="inter" data-title="Inter" data-sub="Ultra-Clean Global Professional UI">
                     <div>
                       <p class="text-sm font-bold text-white">Inter</p>
                       <p class="text-[11px] text-zinc-400">Ultra-Clean Global Professional UI</p>
                     </div>
-                    <span class="dd-check hidden text-[#e8453c] text-xs font-bold">✓</span>
+                    <span class="dd-check hidden text-xs font-bold" style="color:var(--accent)">✓</span>
                   </button>
                   <button type="button" class="inapp-dd-opt" data-dd-target="fontEn" data-val="outfit" data-title="Outfit" data-sub="Sharp Geometric Corporate Brand">
                     <div>
                       <p class="text-sm font-bold text-white">Outfit</p>
                       <p class="text-[11px] text-zinc-400">Sharp Geometric Corporate Brand</p>
                     </div>
-                    <span class="dd-check hidden text-[#e8453c] text-xs font-bold">✓</span>
+                    <span class="dd-check hidden text-xs font-bold" style="color:var(--accent)">✓</span>
                   </button>
                 </div>
               </div>
@@ -1002,6 +1127,9 @@ service cloud.firestore {
     function activateTab(tabId) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('is-active', b.dataset.tab === tabId));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== tabId));
+      if (window.innerWidth < 768) {
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+      }
     }
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => activateTab(btn.dataset.tab));
@@ -1704,6 +1832,18 @@ service cloud.firestore {
     });
 
     // ---------------- APPEARANCE (MODERN 2 THEMES + IN-APP FONT DROPDOWNS + ANNOUNCEMENT + SECTIONS) ----------------
+    function applyAdminLiveAppearance(themeKey, fontMr, fontEn) {
+      if (!fb || typeof fb.applyAppearance !== 'function') return;
+      const base = (typeof currentSiteConfig !== 'undefined' && currentSiteConfig && currentSiteConfig.appearance)
+        ? currentSiteConfig.appearance
+        : (fb.readCache('at_live_appearance_v1') || {});
+      fb.applyAppearance(Object.assign({}, base, {
+        theme: themeKey === 'amber' ? 'amber' : 'crimson',
+        fontMr: fontMr || 'kalam',
+        fontEn: fontEn || 'space'
+      }), 'mr');
+    }
+
     function updateAppearancePreviewStrip() {
       const themeKey = document.getElementById('selectedThemeInput').value || 'crimson';
       const fontMr = document.getElementById('fontMrSelect').value || 'kalam';
@@ -1714,7 +1854,16 @@ service cloud.firestore {
       if (dot) dot.style.backgroundColor = themeKey === 'amber' ? '#f59e0b' : '#e8453c';
       if (tName) tName.textContent = themeKey === 'amber' ? 'रॉयल गोल्ड / अँबर' : 'क्रिमझन डार्क (Default)';
       if (fSum) fSum.textContent = `MR: ${fontMr} • EN: ${fontEn}`;
+      applyAdminLiveAppearance(themeKey, fontMr, fontEn);
     }
+
+    // Apply cached appearance on Admin Panel initial load
+    (function initAdminAppearance() {
+      if (fb && typeof fb.readCache === 'function') {
+        const cached = fb.readCache('at_live_appearance_v1');
+        if (cached) applyAdminLiveAppearance(cached.theme, cached.fontMr, cached.fontEn);
+      }
+    })();
 
     function highlightThemeCard(themeKey) {
       const safeTheme = themeKey === 'amber' ? 'amber' : 'crimson';
