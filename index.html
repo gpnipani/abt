@@ -466,7 +466,7 @@
   <!-- Full-Page Skeleton Shimmer Overlay -->
   <div id="pageSkeleton" aria-hidden="true">
     <div class="border-b border-[#222229] bg-[#0d0d10]">
-      <div class="header-inner max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 flex items-center justify-between gap-3">
+      <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 h-[68px] flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-full skel-box shrink-0"></div>
           <div class="w-36 sm:w-44 h-6 rounded-lg skel-box"></div>
@@ -575,7 +575,7 @@
   </div>
 
   <header id="mainHeader" class="sticky top-0 z-40 bg-[#0d0d10] border-b border-[#222229] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.9)]">
-    <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 h-[68px] flex items-center justify-between gap-3">
+    <div class="header-inner max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 flex items-center justify-between gap-3">
       <!-- Left: Circular Avatar + Larger Two-Tone Brand Name -->
       <a href="#home" class="flex items-center gap-3 min-w-0">
         <span class="header-avatar w-10 h-10 rounded-full accent-bg text-white font-mono-keep font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-zinc-700/80">
@@ -672,7 +672,7 @@
         <a href="https://x.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">X</a>
       </div>
       <div class="pt-1.5 border-t border-[#22222a]">
-        <a href="./admin.html" class="w-full py-2 px-3 rounded-xl border border-[#24242d] bg-[#121216] hover:border-[#e8453c]/40 hover:text-zinc-200 text-zinc-500 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+        <a href="./admin.html" class="w-full py-2 px-3 rounded-xl border border-[#24242d] bg-[#121216] hover:border-[var(--accent-coral)] hover:text-zinc-200 text-zinc-500 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V7a4 4 0 118 0v4"/></svg>
           <span data-i18n="adminLogin">अ‍ॅडमिन लॉगिन</span>
         </a>
@@ -922,7 +922,7 @@
               पिंपळगाव निपाणीची संस्कृती, संतूआई देवी मंदिर परंपरा, निसर्ग आणि गावच्या गोष्टी आधुनिक डिजिटल पोस्ट्स व ग्राफिक्सच्या माध्यमातून जगासमोर आणणारे स्थानिक इंस्टाग्राम पेज.
             </p>
           </div>
-          <a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full coral-pill hover:bg-[#e8453c] hover:text-white text-xs sm:text-sm font-bold transition">
+          <a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full coral-pill hover:bg-[var(--accent-coral)] hover:text-white text-xs sm:text-sm font-bold transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             <span data-i18n="p4VisitBtn">@anil_tormal पहा</span>
             <span>↗</span>
@@ -1001,7 +1001,7 @@
     <!-- SECTION 5: BLOGS / ARTICLES SPOTLIGHT SECTION (Latest 3 + Link to blogs.html) -->
     <section id="blogs" class="relative overflow-hidden rounded-[32px] border border-[#442128] bg-gradient-to-b from-[#1c0e13]/95 via-[#131217] to-[#111116] p-5 sm:p-8 shadow-[0_18px_48px_-20px_rgba(232,69,60,0.28)] space-y-6">
       <!-- Subtle top coral highlight hairline -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#e8453c] to-transparent opacity-85" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--accent-coral)] to-transparent opacity-85" aria-hidden="true"></div>
 
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div class="space-y-2">
@@ -1012,7 +1012,7 @@
           <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug" data-i18n="blogHeading">ब्लॉग्स</h2>
           <p class="text-[15px] sm:text-base text-zinc-400 max-w-2xl" data-i18n="blogSub">डिजिटल ग्रामपंचायत, वेब अ‍ॅप्स आणि तंत्रज्ञानावरील उपयुक्त लेख</p>
         </div>
-        <a href="./blogs.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#52292d] bg-[#1a1114] hover:bg-[#e8453c] hover:border-[#e8453c] text-xs sm:text-sm font-bold text-zinc-100 transition whitespace-nowrap">
+        <a href="./blogs.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#52292d] bg-[#1a1114] hover:bg-[var(--accent-coral)] hover:border-[var(--accent-coral)] text-xs sm:text-sm font-bold text-zinc-100 transition whitespace-nowrap">
           <span data-i18n="blogViewAllBtn">सर्व ब्लॉग्स पहा</span>
           <span>→</span>
         </a>
@@ -1264,7 +1264,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-end pt-3 border-t border-zinc-800">
           <div class="lg:col-span-5">
             <label for="clientNameInput" class="block text-xs font-bold text-zinc-400 mb-1.5" data-i18n="clientNameLabel">तुमचे नाव किंवा गावाचे / संस्थेचे नाव (ऐच्छिक)</label>
-            <input id="clientNameInput" type="text" placeholder="उदा. ग्रामपंचायत अकोले / राजेश पाटील" class="w-full px-4 py-3 rounded-2xl border border-zinc-700 bg-zinc-800/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#e8453c]" />
+            <input id="clientNameInput" type="text" placeholder="उदा. ग्रामपंचायत अकोले / राजेश पाटील" class="w-full px-4 py-3 rounded-2xl border border-zinc-700 bg-zinc-800/80 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[var(--accent-coral)]" />
           </div>
           <div class="lg:col-span-7 flex flex-wrap gap-2.5">
             <a id="sendEstimateWa" href="https://wa.me/919975571585" target="_blank" rel="noopener noreferrer" class="btn-coral flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-bold transition">
@@ -1295,7 +1295,7 @@
 
 
   <!-- Compact Animated PWA Install Floating Pill with Shimmer, Arrow Bounce & Dismiss × -->
-  <div id="pwaInstallWrap" class="hidden fixed bottom-4 right-4 z-40 items-center rounded-full bg-[#e8453c] shadow-[0_8px_24px_-6px_rgba(232,69,60,0.75)] border border-white/20 overflow-hidden pwa-pop-in">
+  <div id="pwaInstallWrap" class="hidden fixed bottom-4 right-4 z-40 items-center rounded-full accent-bg shadow-[0_8px_24px_-6px_rgba(232,69,60,0.75)] border border-white/20 overflow-hidden pwa-pop-in">
     <button id="pwaInstallBtn" type="button" class="pwa-shimmer relative overflow-hidden inline-flex items-center gap-1.5 pl-3.5 pr-2.5 py-2 text-white text-xs font-bold active:scale-95 transition-transform cursor-pointer">
       <svg class="pwa-arrow-bounce w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 18h16"/></svg>
       <span data-i18n="installApp">अ‍ॅप इन्स्टॉल करा</span>
@@ -2267,7 +2267,7 @@
             <p class="text-[15px] text-zinc-400 leading-relaxed">${escHtml(isMr ? p.descMr : (p.descEn || p.descMr))}</p>
           </div>
           <div>
-            <a href="${escHtml(safeLink(p.url))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full coral-pill hover:bg-[#e8453c] hover:text-white text-xs sm:text-sm font-bold transition">
+            <a href="${escHtml(safeLink(p.url))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full coral-pill hover:bg-[var(--accent-coral)] hover:text-white text-xs sm:text-sm font-bold transition">
               <span>${visitText}</span>
               <span>↗</span>
             </a>

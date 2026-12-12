@@ -70,7 +70,7 @@
       color: #f4f4f5;
       font-family: var(--font-mr-body);
       line-height: 1.65;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     .font-mono-keep { font-family: 'JetBrains Mono', monospace !important; }
     .font-sans-clean { font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; }
@@ -434,7 +434,7 @@
 
     <!-- Login Card -->
     <section id="loginSection" class="max-w-md mx-auto mt-8 bento-tile p-7 sm:p-9 text-center space-y-5">
-      <div class="w-20 h-20 rounded-full mx-auto overflow-hidden border-2 border-[#e8453c]/60 shadow-lg">
+      <div class="w-20 h-20 rounded-full mx-auto overflow-hidden border-2 border-[var(--accent-border)] shadow-lg">
         <img src="profile.jpg" alt="Anil Tormal" class="w-full h-full object-cover" />
       </div>
       <div class="space-y-1.5">
@@ -538,7 +538,7 @@
       <!-- ==================== TAB 1: BLOGS MANAGER ==================== -->
       <div id="blogsTab" class="tab-panel space-y-6">
         <!-- One-Click Seed Banner (Shown whenever any starter blog is missing from Firestore) -->
-        <div id="seedBlogsBanner" class="hidden bento-tile p-5 border-[#e8453c]/40 bg-[#1b1216] space-y-3">
+        <div id="seedBlogsBanner" class="hidden bento-tile p-5 border-[var(--accent-border)] bg-[#1b1216] space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h3 class="text-base sm:text-lg font-bold text-white">मूळ ३ ब्लॉग्स Firebase मध्ये इम्पोर्ट करा</h3>
@@ -595,7 +595,7 @@
             <div class="p-4 rounded-2xl bg-[#101015] border border-[#252530] space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <label class="field-label mb-0" for="blogCoverUrl">ब्लॉग कव्हर फोटो (ऐच्छिक — Cloudinary अपलोड)</label>
-                <label class="px-3.5 py-1.5 rounded-xl border border-[#e8453c]/40 bg-[#e8453c]/15 hover:bg-[#e8453c]/25 text-xs font-bold text-[#ff8b85] cursor-pointer transition">
+                <label class="px-3.5 py-1.5 rounded-xl border coral-pill hover:opacity-90 text-xs font-bold text-[#ff8b85] cursor-pointer transition">
                   गॅलरीतून फोटो अपलोड करा
                   <input id="blogCoverFile" type="file" accept="image/*" class="hidden" />
                 </label>
@@ -638,7 +638,7 @@
             <div class="flex-1 space-y-2">
               <label class="field-label mb-0" for="sitePhotoUrl">प्रोफाईल फोटो लिंक (Cloudinary वरून थेट बदलता येईल)</label>
               <input id="sitePhotoUrl" type="url" placeholder="रिकामे ठेवल्यास मूळ profile.jpg दिसेल" class="field-input font-mono-keep text-xs" />
-              <label class="inline-block px-3.5 py-1.5 rounded-xl border border-[#e8453c]/40 bg-[#e8453c]/15 hover:bg-[#e8453c]/25 text-xs font-bold text-[#ff8b85] cursor-pointer transition">
+              <label class="inline-block px-3.5 py-1.5 rounded-xl border coral-pill hover:opacity-90 text-xs font-bold text-[#ff8b85] cursor-pointer transition">
                 नवीन प्रोफाईल फोटो अपलोड करा
                 <input id="sitePhotoFile" type="file" accept="image/*" class="hidden" />
               </label>
@@ -1067,7 +1067,7 @@
               <h3 class="text-lg sm:text-xl font-extrabold text-white">Firebase Firestore Security Rules</h3>
               <p class="text-xs sm:text-sm text-zinc-400">Firebase Console → <strong>Firestore Database → Rules</strong> मध्ये हे नियम पेस्ट करून <strong>Publish</strong> करा. (जर अजून Firestore Database तयार केलेला नसेल, तर आधी <strong>Create database</strong> वर क्लिक करून तो सुरू करा.)</p>
             </div>
-            <button id="copyRulesBtn" type="button" class="px-4 py-2 rounded-xl border border-[#e8453c]/40 bg-[#e8453c]/15 hover:bg-[#e8453c]/25 text-xs font-bold text-[#ff8b85] cursor-pointer">Rules कॉपी करा</button>
+            <button id="copyRulesBtn" type="button" class="px-4 py-2 rounded-xl border coral-pill hover:opacity-90 text-xs font-bold text-[#ff8b85] cursor-pointer">Rules कॉपी करा</button>
           </div>
           <pre id="firestoreRulesPre" class="p-4 rounded-2xl bg-[#0a0a0d] border border-[#252530] text-xs font-mono-keep text-zinc-300 overflow-x-auto leading-relaxed">rules_version = '2';
 service cloud.firestore {
@@ -1100,7 +1100,7 @@ service cloud.firestore {
     </section>
   </main>
 
-  <div id="toast" class="px-4 py-2.5 rounded-full bg-zinc-900 border border-[#e8453c]/40 text-xs sm:text-sm font-semibold text-white shadow-2xl"></div>
+  <div id="toast" class="px-4 py-2.5 rounded-full bg-zinc-900 border border-[var(--accent-border)] text-xs sm:text-sm font-semibold text-white shadow-2xl"></div>
 
   <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
