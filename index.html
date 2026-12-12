@@ -545,6 +545,12 @@
         <a href="https://www.facebook.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">Facebook</a>
         <a href="https://x.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">X</a>
       </div>
+      <div class="pt-1.5 border-t border-[#22222a]">
+        <a href="./admin.html" class="w-full py-2 px-3 rounded-xl border border-[#24242d] bg-[#121216] hover:border-[#e8453c]/40 hover:text-zinc-200 text-zinc-500 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V7a4 4 0 118 0v4"/></svg>
+          <span data-i18n="adminLogin">अ‍ॅडमिन लॉगिन</span>
+        </a>
+      </div>
     </div>
   </aside>
 
@@ -797,6 +803,7 @@
           </a>
         </article>
       </div>
+      <div id="liveProjectsGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-5 mt-5"></div>
     </section>
 
 
@@ -1172,6 +1179,10 @@
     </button>
   </div>
 
+    <!-- Firebase Compat SDKs + Shared Live Sync Client -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="./firebase-client.js"></script>
   <script src="./blogs-data.js"></script>
   <script>
     const PHONE_RAW = '919975571585';
@@ -1193,6 +1204,7 @@
         navContact: 'संपर्क',
         headerCta: 'खर्च अंदाज',
         drawerElsewhere: 'इतरत्र • ELSEWHERE',
+        adminLogin: 'अ‍ॅडमिन लॉगिन',
         footerBio: 'गावापासून डिजिटल जगापर्यंत — सोप्या मराठीत, सामान्य लोकांच्या खऱ्या उपयोगाची वेब पोर्टल्स आणि अ‍ॅप्स.',
         footerExplore: 'विभाग • EXPLORE',
         footerElsewhere: 'इतरत्र • ELSEWHERE',
@@ -1322,6 +1334,7 @@
         navContact: 'Contact',
         headerCta: 'Get Quote',
         drawerElsewhere: 'ELSEWHERE',
+        adminLogin: 'Admin Login',
         footerBio: 'From village roots to modern digital tools — fast, simple Marathi & English web portals built for real people.',
         footerExplore: 'EXPLORE',
         footerElsewhere: 'ELSEWHERE',
@@ -2089,6 +2102,79 @@
       setTimeout(dismissPageSkeleton, 280);
       window.addEventListener('load', () => setTimeout(dismissPageSkeleton, 120));
       setTimeout(dismissPageSkeleton, 1500);
+
+      
+    /* Live Firebase Hydration (Blogs, Site Settings, Custom Projects) */
+    let liveCustomProjects = [];
+    function renderLiveCustomProjects() {
+      const grid = document.getElementById('liveProjectsGrid');
+      if (!grid) return;
+      if (!liveCustomProjects.length) {
+        grid.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+      grid.classList.remove('hidden');
+      const isMr = currentLang === 'mr';
+      const visitText = isMr ? 'प्रोजेक्ट पहा' : 'View Project';
+      grid.innerHTML = liveCustomProjects.map(p => `
+        <article class="bento-tile p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <span class="font-mono-keep inline-block px-3 py-1 rounded-full coral-pill text-[11px] font-semibold">${isMr ? (p.tagMr || 'प्रोजेक्ट') : (p.tagEn || p.tagMr || 'Project')}</span>
+            <h3 class="text-xl font-bold text-white leading-snug">${isMr ? p.titleMr : (p.titleEn || p.titleMr)}</h3>
+            <p class="text-[15px] text-zinc-400 leading-relaxed">${isMr ? p.descMr : (p.descEn || p.descMr)}</p>
+          </div>
+          <div>
+            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full coral-pill hover:bg-[#e8453c] hover:text-white text-xs sm:text-sm font-bold transition">
+              <span>${visitText}</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function hydrateLivePortfolio() {
+      if (!window.PORTFOLIO_FIREBASE) return;
+      try {
+        const [cfg, liveBlogs, liveProjects] = await Promise.all([
+          window.PORTFOLIO_FIREBASE.loadLiveSiteConfig(),
+          window.PORTFOLIO_FIREBASE.loadLiveBlogs(),
+          window.PORTFOLIO_FIREBASE.loadLiveProjects()
+        ]);
+
+        if (cfg) {
+          if (cfg.profilePhotoUrl) {
+            document.querySelectorAll('.profile-img-sync').forEach(img => {
+              img.src = cfg.profilePhotoUrl;
+              img.classList.remove('hidden');
+            });
+          }
+          if (cfg.availabilityMr) i18n.mr.statusAvail = cfg.availabilityMr;
+          if (cfg.availabilityEn) i18n.en.statusAvail = cfg.availabilityEn;
+          if (cfg.heroRoleMr) i18n.mr.heroRole = cfg.heroRoleMr;
+          if (cfg.heroRoleEn) i18n.en.heroRole = cfg.heroRoleEn;
+          if (cfg.heroBioMr) i18n.mr.heroBio = cfg.heroBioMr;
+          if (cfg.heroBioEn) i18n.en.heroBio = cfg.heroBioEn;
+          if (cfg.estimatorRates && typeof projectCatalog !== 'undefined') {
+            if (cfg.estimatorRates.gp) projectCatalog.gp.base = Number(cfg.estimatorRates.gp);
+            if (cfg.estimatorRates.biz) projectCatalog.biz.base = Number(cfg.estimatorRates.biz);
+            if (cfg.estimatorRates.app) projectCatalog.app.base = Number(cfg.estimatorRates.app);
+            if (typeof updateEstimator === 'function') updateEstimator();
+          }
+        }
+
+        if (Array.isArray(liveBlogs) && liveBlogs.length > 0) {
+          blogPosts = liveBlogs;
+        }
+        if (Array.isArray(liveProjects) && liveProjects.length > 0) {
+          liveCustomProjects = liveProjects;
+        }
+        applyLanguage(currentLang);
+        renderLiveCustomProjects();
+      } catch (e) {}
+    }
+    hydrateLivePortfolio();
 
       if (window.location.hash === '#estimator') {
         setTimeout(() => openEstimatorModal(), 340);

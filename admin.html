@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="mr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>अ‍ॅडमिन पॅनेल | अनिल भाऊराव तोरमल</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0c0c0e" />
+  <link rel="icon" type="image/jpeg" href="./profile.jpg" />
+  <link rel="apple-touch-icon" href="./profile.jpg" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Kalam:wght@300;400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #0c0c0e;
+      --border-subtle: #23232a;
+      --accent: #e8453c;
+      --accent-hover: #f2554c;
+      --accent-glow: rgba(232, 69, 60, 0.28);
+      --accent-soft: rgba(232, 69, 60, 0.14);
+      --accent-border: rgba(232, 69, 60, 0.35);
+      --accent-text: #ff7b74;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg-base);
+      color: #f4f4f5;
+    }
+    @media (min-width: 1024px) {
+      html { font-size: 17px; }
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image: radial-gradient(ellipse 80% 42% at 50% -10%, rgba(165, 28, 36, 0.22), transparent 72%);
+      background-repeat: no-repeat;
+      color: #f4f4f5;
+      font-family: 'Kalam', 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    .font-mono-keep { font-family: 'JetBrains Mono', monospace !important; }
+    .font-sans-clean { font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; }
+
+    .bento-tile {
+      background: linear-gradient(180deg, rgba(24, 24, 30, 0.96) 0%, rgba(17, 17, 21, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+    }
+    .coral-pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-text);
+    }
+    .btn-coral {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 24px -6px var(--accent-glow);
+    }
+    .btn-coral:hover { background: var(--accent-hover); }
+
+    .field-input {
+      width: 100%;
+      border-radius: 14px;
+      background: #101015;
+      border: 1px solid #2a2a34;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      color: #f4f4f5;
+      transition: border-color 0.2s ease;
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: #e8453c;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #a1a1aa;
+      margin-bottom: 6px;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 9999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #a1a1aa;
+      border: 1px solid #262630;
+      background: #141419;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { color: #ffffff; border-color: #3f3f4e; }
+    .tab-btn.is-active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: rgba(255, 160, 155, 0.4);
+      box-shadow: 0 6px 18px -6px var(--accent-glow);
+    }
+
+    @keyframes skelShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skel-box {
+      background: linear-gradient(90deg, #17171d 25%, #24242f 50%, #17171d 75%);
+      background-size: 200% 100%;
+      animation: skelShimmer 1.35s ease-in-out infinite;
+    }
+    #pageSkeleton {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #0c0c0e;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    #pageSkeleton.skel-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Skeleton Overlay -->
+  <div id="pageSkeleton" aria-hidden="true">
+    <div class="border-b border-[#222229] bg-[#0d0d10]">
+      <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 h-[68px] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full skel-box"></div>
+          <div class="w-40 h-6 rounded-lg skel-box"></div>
+        </div>
+        <div class="w-28 h-10 rounded-xl skel-box"></div>
+      </div>
+    </div>
+    <div class="max-w-xl mx-auto px-4 pt-16">
+      <div class="rounded-[24px] border border-[#222229] bg-[#131317] p-8 space-y-5">
+        <div class="w-16 h-16 rounded-full skel-box mx-auto"></div>
+        <div class="w-48 h-7 rounded-lg skel-box mx-auto"></div>
+        <div class="w-full h-12 rounded-2xl skel-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Solid Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[#0d0d10] border-b border-[#222229] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.9)]">
+    <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 h-[68px] flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-3 min-w-0">
+        <span class="w-10 h-10 rounded-full bg-[#e8453c] text-white font-mono-keep font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-zinc-700/80">
+          <img id="adminHeaderAvatar" src="profile.jpg" alt="Anil Tormal" class="w-full h-full object-cover" />
+        </span>
+        <span class="text-lg sm:text-xl font-extrabold tracking-tight leading-[1.45] py-1 whitespace-nowrap">
+          <span class="text-white">अनिल तोरमल</span>
+          <span class="text-[#ff7b74] text-xs sm:text-sm font-mono-keep ml-1.5 px-2 py-0.5 rounded-full bg-[#e8453c]/15 border border-[#e8453c]/35">ADMIN</span>
+        </span>
+      </a>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="./index.html" class="h-10 px-3.5 rounded-xl border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-xs sm:text-sm font-bold text-zinc-200 inline-flex items-center gap-1.5 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span>पोर्टफोलिओ</span>
+        </a>
+        <button id="signOutBtn" type="button" class="hidden h-10 px-3.5 rounded-xl border border-[#e8453c]/40 bg-[#e8453c]/15 hover:bg-[#e8453c]/25 text-xs sm:text-sm font-bold text-[#ff8b85] transition cursor-pointer">
+          लॉगआउट
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-8">
+
+    <!-- Login Card (Shown when signed out) -->
+    <section id="loginSection" class="max-w-md mx-auto mt-8 bento-tile p-7 sm:p-9 text-center space-y-5">
+      <div class="w-20 h-20 rounded-full mx-auto overflow-hidden border-2 border-[#e8453c]/60 shadow-lg">
+        <img src="profile.jpg" alt="Anil Tormal" class="w-full h-full object-cover" />
+      </div>
+      <div class="space-y-1.5">
+        <span class="inline-block px-3 py-1 rounded-full coral-pill font-mono-keep text-[11px] font-semibold uppercase tracking-widest">SECURE ADMIN ACCESS</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white">अ‍ॅडमिन लॉगिन</h1>
+        <p class="text-sm text-zinc-400">ब्लॉग्स, प्रोजेक्ट्स, प्रोफाईल आणि Cloudinary सेटिंग्ज मॅनेज करण्यासाठी अधिकृत Google खात्याने लॉगिन करा.</p>
+      </div>
+
+      <button id="googleSignInBtn" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-900 font-sans-clean font-bold text-sm inline-flex items-center justify-center gap-3 shadow-lg transition cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+          <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <span>Google ने लॉगिन करा</span>
+      </button>
+
+      <div id="loginErrorBox" class="hidden p-3.5 rounded-xl bg-red-500/15 border border-red-500/40 text-xs sm:text-sm text-red-300 text-left"></div>
+      <p class="font-mono-keep text-[11px] text-zinc-500">फक्त अधिकृत ईमेलसाठी प्रवेश • Firebase Auth</p>
+    </section>
+
+    <!-- Admin Dashboard (Shown ONLY when verified admin is signed in) -->
+    <section id="dashboardSection" class="hidden space-y-6">
+      <!-- Top Admin Info Bar -->
+      <div class="bento-tile p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono-keep text-emerald-400 uppercase tracking-wider">● लॉगिन यशस्वी • LIVE FIREBASE CONNECTED</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white">स्वागत आहे, अनिल तोरमल</h2>
+          <p id="adminEmailLabel" class="font-mono-keep text-xs text-zinc-400"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="./blogs.html" target="_blank" class="px-4 py-2 rounded-xl border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-xs sm:text-sm font-bold text-zinc-200 transition">ब्लॉग पेज पहा ↗</a>
+          <a href="./index.html" target="_blank" class="btn-coral px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">लाईव्ह वेबसाईट पहा ↗</a>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button type="button" class="tab-btn is-active" data-tab="blogsTab">ब्लॉग्स मॅनेजर</button>
+        <button type="button" class="tab-btn" data-tab="siteTab">प्रोफाईल व मुख्य सेटिंग्ज</button>
+        <button type="button" class="tab-btn" data-tab="projectsTab">प्रोजेक्ट्स</button>
+        <button type="button" class="tab-btn" data-tab="cloudinaryTab">Cloudinary व Security Rules</button>
+      </div>
+
+      <!-- ==================== TAB 1: BLOGS MANAGER ==================== -->
+      <div id="blogsTab" class="tab-panel space-y-6">
+        <!-- One-Click Seed Banner (Shown if Firestore has 0 blogs) -->
+        <div id="seedBlogsBanner" class="hidden bento-tile p-5 border-[#e8453c]/40 bg-[#1b1216] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white">सध्याचे ३ ब्लॉग्स Firebase मध्ये इम्पोर्ट करा</h3>
+            <p class="text-xs sm:text-sm text-zinc-400">तुमच्या वेबसाईटवरील सध्याचे तिन्ही ग्रामीण मराठी ब्लॉग्स एका क्लिकवर Firestore मध्ये सेव्ह होतील, मग ते इथूनच एडिट करता येतील.</p>
+          </div>
+          <button id="seedBlogsBtn" type="button" class="btn-coral px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0 cursor-pointer">३ ब्लॉग्स इम्पोर्ट करा</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Blog Editor Form -->
+          <div class="lg:col-span-7 bento-tile p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="blogFormHeading" class="text-lg sm:text-xl font-extrabold text-white">नवीन ब्लॉग लिहा</h3>
+              <button id="resetBlogFormBtn" type="button" class="hidden px-3 py-1.5 rounded-lg border border-zinc-700 text-xs font-bold text-zinc-300 hover:bg-zinc-800 cursor-pointer">नवीन ब्लॉग तयार करा</button>
+            </div>
+            <input type="hidden" id="blogDocId" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="field-label" for="blogPublishedAt">प्रकाशन दिनांक (नवीन सर्वात वर दिसेल)</label>
+                <input id="blogPublishedAt" type="date" class="field-input font-mono-keep" />
+              </div>
+              <div>
+                <label class="field-label" for="blogDateMr">दिसणारी तारीख (मराठी)</label>
+                <input id="blogDateMr" type="text" placeholder="उदा. डिसेंबर २०२६ • ८ मिनिटे वाचन" class="field-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="field-label" for="blogTagMr">कॅटेगरी / टॅग (मराठी)</label>
+                <input id="blogTagMr" type="text" placeholder="उदा. डिजिटल ग्रामपंचायत" class="field-input" />
+              </div>
+              <div>
+                <label class="field-label" for="blogTagEn">Category / Tag (English - ऐच्छिक)</label>
+                <input id="blogTagEn" type="text" placeholder="e.g. Digital Panchayat" class="field-input font-sans-clean" />
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="blogTitleMr">ब्लॉगचे शीर्षक (मराठी) *</label>
+              <input id="blogTitleMr" type="text" placeholder="ब्लॉगचे आकर्षक मराठी शीर्षक लिहा..." class="field-input" />
+            </div>
+
+            <div>
+              <label class="field-label" for="blogExcerptMr">थोडक्यात सारांश (मराठी कार्डवर दिसणारा मजकूर) *</label>
+              <textarea id="blogExcerptMr" rows="2" placeholder="२-३ ओळींत ब्लॉगचा सारांश..." class="field-input"></textarea>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="field-label mb-0" for="blogBodyMr">संपूर्ण ब्लॉग (मराठी) * — उपशीर्षकासाठी ओळीच्या आधी `## ` टाका</label>
+                <span id="blogWordCount" class="font-mono-keep text-[11px] text-zinc-400">0 शब्द</span>
+              </div>
+              <textarea id="blogBodyMr" rows="9" placeholder="प्रत्येक परिच्छेदानंतर एक रिकामी ओळ सोडा.&#10;&#10;## उपशीर्षक असे लिहा&#10;&#10;तुमचा पुढील मजकूर..." class="field-input"></textarea>
+            </div>
+
+            <!-- Optional Cover Image via Cloudinary -->
+            <div class="p-4 rounded-2xl bg-[#101015] border border-[#252530] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="field-label mb-0" for="blogCoverUrl">ब्लॉग कव्हर फोटो (ऐच्छिक — Cloudinary अपलोड)</label>
+                <label class="px-3.5 py-1.5 rounded-xl border border-[#e8453c]/40 bg-[#e8453c]/15 hover:bg-[#e8453c]/25 text-xs font-bold text-[#ff8b85] cursor-pointer transition">
+                  गॅलरीतून फोटो अपलोड करा
+                  <input id="blogCoverFile" type="file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+              <input id="blogCoverUrl" type="url" placeholder="https://res.cloudinary.com/..." class="field-input font-mono-keep text-xs" />
+              <img id="blogCoverPreview" src="" alt="Preview" class="hidden w-full max-h-44 object-cover rounded-xl border border-zinc-800" />
+            </div>
+
+            <!-- Optional English Translation Collapsible -->
+            <details class="p-4 rounded-2xl bg-[#101015] border border-[#252530]">
+              <summary class="text-sm font-bold text-zinc-200 cursor-pointer">इंग्रजी अनुवाद जोडा (ऐच्छिक — रिकामे ठेवल्यास मराठीच दिसेल)</summary>
+              <div class="pt-4 space-y-3 font-sans-clean">
+                <div>
+                  <label class="field-label" for="blogDateEn">Display Date (English)</label>
+                  <input id="blogDateEn" type="text" placeholder="e.g. Dec 2026 • 8 min read" class="field-input" />
+                </div>
+                <div>
+                  <label class="field-label" for="blogTitleEn">Blog Title (English)</label>
+                  <input id="blogTitleEn" type="text" placeholder="English title..." class="field-input" />
+                </div>
+                <div>
+                  <label class="field-label" for="blogExcerptEn">Short Excerpt (English)</label>
+                  <textarea id="blogExcerptEn" rows="2" placeholder="2-3 lines summary..." class="field-input"></textarea>
+                </div>
+                <div>
+                  <label class="field-label" for="blogBodyEn">Full Blog Body (English)</label>
+                  <textarea id="blogBodyEn" rows="6" placeholder="Separate paragraphs with a blank line..." class="field-input"></textarea>
+                </div>
+              </div>
+            </details>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button id="saveBlogBtn" type="button" class="btn-coral px-6 py-3 rounded-xl text-sm font-bold cursor-pointer">ब्लॉग पब्लिश / सेव्ह करा</button>
+              <span id="blogSaveStatus" class="text-xs text-zinc-400"></span>
+            </div>
+          </div>
+
+          <!-- Published Blogs List -->
+          <div class="lg:col-span-5 bento-tile p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-extrabold text-white">प्रकाशित ब्लॉग्स</h3>
+              <span id="adminBlogsCount" class="font-mono-keep text-xs px-3 py-1 rounded-full bg-[#18181f] border border-[#282834] text-zinc-300">0</span>
+            </div>
+            <div id="adminBlogsList" class="space-y-3 max-h-[760px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 2: SITE & ESTIMATOR SETTINGS ==================== -->
+      <div id="siteTab" class="tab-panel hidden">
+        <div class="bento-tile p-5 sm:p-7 max-w-4xl space-y-6">
+          <h3 class="text-xl font-extrabold text-white">प्रोफाईल, मुख्य मजकूर व खर्च अंदाजक सेटिंग्ज</h3>
+
+          <!-- Profile Photo Upload -->
+          <div class="p-4 rounded-2xl bg-[#101015] border border-[#252530] flex flex-col sm:flex-row sm:items-center gap-4">
+            <img id="sitePhotoPreview" src="profile.jpg" alt="Profile" class="w-20 h-20 rounded-2xl object-cover border border-zinc-700 shrink-0" />
+            <div class="flex-1 space-y-2">
+              <label class="field-label mb-0" for="sitePhotoUrl">प्रोफाईल फोटो लिंक (Cloudinary वरून थेट बदलता येईल)</label>
+              <input id="sitePhotoUrl" type="url" placeholder="रिकामे ठेवल्यास मूळ profile.jpg दिसेल" class="field-input font-mono-keep text-xs" />
+              <label class="inline-block px-3.5 py-1.5 rounded-xl border border-[#e8453c]/40 bg-[#e8453c]/15 hover:bg-[#e8453c]/25 text-xs font-bold text-[#ff8b85] cursor-pointer transition">
+                नवीन प्रोफाईल फोटो अपलोड करा
+                <input id="sitePhotoFile" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="field-label" for="siteAvailMr">उपलब्धता बॅज (मराठी)</label>
+              <input id="siteAvailMr" type="text" placeholder="नवीन प्रोजेक्ट्ससाठी उपलब्ध" class="field-input" />
+            </div>
+            <div>
+              <label class="field-label" for="siteAvailEn">Availability Badge (English)</label>
+              <input id="siteAvailEn" type="text" placeholder="Available for new projects" class="field-input font-sans-clean" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="field-label" for="siteRoleMr">मुख्य ओळख / भूमिका (मराठी)</label>
+              <input id="siteRoleMr" type="text" placeholder="हायपरलोकल वेब अ‍ॅप आणि डिजिटल ग्रामपंचायत सोल्युशन्स डेव्हलपर" class="field-input" />
+            </div>
+            <div>
+              <label class="field-label" for="siteRoleEn">Hero Role (English)</label>
+              <input id="siteRoleEn" type="text" placeholder="Hyperlocal Web App & Digital Gram Panchayat Solutions Developer" class="field-input font-sans-clean" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="field-label" for="siteBioMr">थोडक्यात परिचय (मराठी)</label>
+              <textarea id="siteBioMr" rows="3" placeholder="गावापासून शहरापर्यंत — सामान्य लोकांसाठी सोपे, वेगवान आणि उपयुक्त डिजिटल प्लॅटफॉर्म घडवतो." class="field-input"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="siteBioEn">Short Bio (English)</label>
+              <textarea id="siteBioEn" rows="3" placeholder="Building fast, simple, and useful digital platforms from villages to cities." class="field-input font-sans-clean"></textarea>
+            </div>
+          </div>
+
+          <!-- Estimator Rates -->
+          <div class="pt-2 border-t border-[#252530] space-y-3">
+            <h4 class="text-base font-bold text-white">प्रोजेक्ट खर्च अंदाजक मूळ दर (₹ मध्ये)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="field-label" for="rateGp">ग्रामपंचायत पोर्टल (₹)</label>
+                <input id="rateGp" type="number" min="0" step="500" placeholder="15000" class="field-input font-mono-keep" />
+              </div>
+              <div>
+                <label class="field-label" for="rateBiz">बिझनेस / संस्था साईट (₹)</label>
+                <input id="rateBiz" type="number" min="0" step="500" placeholder="8000" class="field-input font-mono-keep" />
+              </div>
+              <div>
+                <label class="field-label" for="rateApp">कस्टम वेब अ‍ॅप PWA (₹)</label>
+                <input id="rateApp" type="number" min="0" step="500" placeholder="12000" class="field-input font-mono-keep" />
+              </div>
+            </div>
+          </div>
+
+          <button id="saveSiteBtn" type="button" class="btn-coral px-6 py-3 rounded-xl text-sm font-bold cursor-pointer">सेटिंग्ज सेव्ह करा</button>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: PROJECTS MANAGER ==================== -->
+      <div id="projectsTab" class="tab-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bento-tile p-5 sm:p-6 space-y-4">
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">नवीन प्रोजेक्ट जोडा</h3>
+            <input type="hidden" id="projDocId" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="field-label" for="projTagMr">प्रकार / टॅग (मराठी)</label>
+                <input id="projTagMr" type="text" placeholder="उदा. वेब पोर्टल" class="field-input" />
+              </div>
+              <div>
+                <label class="field-label" for="projTagEn">Category Tag (English)</label>
+                <input id="projTagEn" type="text" placeholder="e.g. Web Portal" class="field-input font-sans-clean" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="field-label" for="projTitleMr">प्रोजेक्टचे नाव (मराठी) *</label>
+                <input id="projTitleMr" type="text" placeholder="प्रोजेक्टचे नाव..." class="field-input" />
+              </div>
+              <div>
+                <label class="field-label" for="projTitleEn">Project Title (English)</label>
+                <input id="projTitleEn" type="text" placeholder="Project name..." class="field-input font-sans-clean" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="projDescMr">वर्णन (मराठी) *</label>
+              <textarea id="projDescMr" rows="3" placeholder="या प्रोजेक्टबद्दल थोडक्यात माहिती..." class="field-input"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="projDescEn">Description (English - ऐच्छिक)</label>
+              <textarea id="projDescEn" rows="2" placeholder="Short description in English..." class="field-input font-sans-clean"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="projUrl">लाईव्ह लिंक (URL) *</label>
+              <input id="projUrl" type="url" placeholder="https://..." class="field-input font-mono-keep" />
+            </div>
+            <div class="flex items-center gap-3">
+              <button id="saveProjBtn" type="button" class="btn-coral px-6 py-2.5 rounded-xl text-sm font-bold cursor-pointer">प्रोजेक्ट सेव्ह करा</button>
+              <button id="resetProjBtn" type="button" class="hidden px-4 py-2.5 rounded-xl border border-zinc-700 text-xs font-bold text-zinc-300 cursor-pointer">रद्द करा</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bento-tile p-5 sm:p-6 space-y-4">
+            <h3 class="text-lg font-extrabold text-white">अ‍ॅडमिनमधून जोडलेले प्रोजेक्ट्स</h3>
+            <p class="text-xs text-zinc-400">तुमचे मूळ ४ प्रोजेक्ट्स वेबसाईटवर कायम राहतील; इथे जोडलेले नवीन प्रोजेक्ट्स त्यांच्यासोबत आपोआप दिसतील.</p>
+            <div id="adminProjectsList" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 4: CLOUDINARY & SECURITY RULES ==================== -->
+      <div id="cloudinaryTab" class="tab-panel hidden space-y-6 max-w-4xl">
+        <!-- Cloudinary Setup Card -->
+        <div class="bento-tile p-5 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-extrabold text-white">Cloudinary फोटो अपलोड सेटअप</h3>
+              <p class="text-xs sm:text-sm text-zinc-400">Cloudinary च्या मोफत खात्यातील Cloud Name आणि Unsigned Upload Preset इथे सेव्ह करा. एकदा सेव्ह केल्यावर प्रोफाईल व ब्लॉग फोटो थेट मोबाईल गॅलरीतून अपलोड होतील.</p>
+            </div>
+            <span id="cloudinaryStatusBadge" class="font-mono-keep text-xs px-3 py-1 rounded-full bg-zinc-800 text-zinc-400">सेटअप बाकी</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="field-label" for="cloudNameInput">Cloudinary Cloud Name</label>
+              <input id="cloudNameInput" type="text" placeholder="उदा. dxyz123abc" class="field-input font-mono-keep" />
+            </div>
+            <div>
+              <label class="field-label" for="cloudPresetInput">Unsigned Upload Preset</label>
+              <input id="cloudPresetInput" type="text" placeholder="उदा. portfolio_unsigned" class="field-input font-mono-keep" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button id="saveCloudinaryBtn" type="button" class="btn-coral px-5 py-2.5 rounded-xl text-sm font-bold cursor-pointer">Cloudinary सेटिंग्ज सेव्ह करा</button>
+            <label class="px-4 py-2.5 rounded-xl border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-xs sm:text-sm font-bold text-zinc-200 cursor-pointer transition">
+              टेस्ट फोटो अपलोड करून पहा
+              <input id="testCloudFile" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <div id="testCloudResult" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-xs text-emerald-300 font-mono-keep break-all"></div>
+
+          <div class="p-4 rounded-2xl bg-[#101015] border border-[#252530] text-xs sm:text-sm text-zinc-400 space-y-1.5">
+            <p class="font-bold text-zinc-200">Cloudinary Preset कसे बनवायचे (१ मिनिट):</p>
+            <p>1. cloudinary.com वर मोफत खाते उघडा → Dashboard वरून <strong>Cloud Name</strong> कॉपी करा.</p>
+            <p>2. Settings (⚙️) → <strong>Upload → Upload presets → Add upload preset</strong> निवडा.</p>
+            <p>3. Signing Mode मध्ये <strong>Unsigned</strong> निवडा → Save करा → ते नाव इथे पेस्ट करा.</p>
+          </div>
+        </div>
+
+        <!-- Firestore Security Rules Card -->
+        <div class="bento-tile p-5 sm:p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-white">Firebase Firestore Security Rules</h3>
+              <p class="text-xs sm:text-sm text-zinc-400">Firebase Console → Firestore Database → Rules मध्ये हे नियम पेस्ट करून Publish करा. यामुळे वेबसाईट सगळ्यांना वाचता येईल, पण बदल फक्त <strong>Aniltormal2@gmail.com</strong> लाच करता येतील.</p>
+            </div>
+            <button id="copyRulesBtn" type="button" class="px-4 py-2 rounded-xl border border-[#e8453c]/40 bg-[#e8453c]/15 hover:bg-[#e8453c]/25 text-xs font-bold text-[#ff8b85] cursor-pointer">Rules कॉपी करा</button>
+          </div>
+          <pre id="firestoreRulesPre" class="p-4 rounded-2xl bg-[#0a0a0d] border border-[#252530] text-xs font-mono-keep text-zinc-300 overflow-x-auto leading-relaxed">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        &amp;&amp; request.auth.token.email_verified == true
+        &amp;&amp; request.auth.token.email.lower() == 'aniltormal2@gmail.com';
+    }
+
+    match /blogs/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /site_config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /projects/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="px-4 py-2.5 rounded-full bg-zinc-900 border border-[#e8453c]/40 text-xs sm:text-sm font-semibold text-white shadow-2xl"></div>
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="./blogs-data.js"></script>
+  <script src="./firebase-client.js"></script>
+
+  <script>
+    const fb = window.PORTFOLIO_FIREBASE;
+    fb.init();
+    const auth = fb.getAuth();
+    const db = fb.getDb();
+    let currentSiteConfig = {};
+    let currentBlogs = [];
+    let currentProjects = [];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    function dismissSkeleton() {
+      const sk = document.getElementById('pageSkeleton');
+      if (!sk || sk.classList.contains('skel-hidden')) return;
+      sk.classList.add('skel-hidden');
+      setTimeout(() => { if (sk && sk.parentNode) sk.remove(); }, 350);
+    }
+
+    // Tab Switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('is-active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('is-active');
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // Word Counter
+    const blogBodyMrEl = document.getElementById('blogBodyMr');
+    function updateWordCount() {
+      const words = blogBodyMrEl.value.trim() ? blogBodyMrEl.value.trim().split(/\s+/).length : 0;
+      document.getElementById('blogWordCount').textContent = `${words} शब्द`;
+    }
+    blogBodyMrEl.addEventListener('input', updateWordCount);
+
+    // Default today date
+    function setTodayDate() {
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('blogPublishedAt').value = today;
+    }
+    setTodayDate();
+
+    // Auth Actions
+    document.getElementById('googleSignInBtn').addEventListener('click', async () => {
+      const errBox = document.getElementById('loginErrorBox');
+      errBox.classList.add('hidden');
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        await auth.signInWithPopup(provider);
+      } catch (err) {
+        errBox.textContent = 'लॉगिन त्रुटी: ' + (err.message || 'कृपया Firebase मध्ये Google Sign-In व Authorized Domain तपासा.');
+        errBox.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('signOutBtn').addEventListener('click', () => {
+      auth.signOut().then(() => showToast('लॉगआउट यशस्वी झाले.'));
+    });
+
+    auth.onAuthStateChanged(async (user) => {
+      const loginSec = document.getElementById('loginSection');
+      const dashSec = document.getElementById('dashboardSection');
+      const signOutBtn = document.getElementById('signOutBtn');
+      const errBox = document.getElementById('loginErrorBox');
+
+      if (user) {
+        const email = (user.email || '').toLowerCase();
+        if (email !== fb.ADMIN_EMAIL.toLowerCase()) {
+          await auth.signOut();
+          errBox.textContent = `प्रवेश नाकारला (${user.email}). फक्त अधिकृत अ‍ॅडमिन ईमेललाच परवानगी आहे.`;
+          errBox.classList.remove('hidden');
+          loginSec.classList.remove('hidden');
+          dashSec.classList.add('hidden');
+          signOutBtn.classList.add('hidden');
+          dismissSkeleton();
+          return;
+        }
+        document.getElementById('adminEmailLabel').textContent = user.email;
+        loginSec.classList.add('hidden');
+        dashSec.classList.remove('hidden');
+        signOutBtn.classList.remove('hidden');
+        await loadAllAdminData();
+      } else {
+        loginSec.classList.remove('hidden');
+        dashSec.classList.add('hidden');
+        signOutBtn.classList.add('hidden');
+      }
+      dismissSkeleton();
+    });
+    setTimeout(dismissSkeleton, 1500);
+
+    // Load all Firestore data
+    async function loadAllAdminData() {
+      await Promise.all([loadSiteSettings(), loadAdminBlogs(), loadAdminProjects()]);
+    }
+
+    async function loadSiteSettings() {
+      try {
+        const snap = await db.collection('site_config').doc('main').get();
+        currentSiteConfig = snap.exists ? snap.data() : {};
+      } catch (e) {
+        currentSiteConfig = {};
+      }
+      const c = currentSiteConfig;
+      document.getElementById('sitePhotoUrl').value = c.profilePhotoUrl || '';
+      if (c.profilePhotoUrl) {
+        document.getElementById('sitePhotoPreview').src = c.profilePhotoUrl;
+        document.getElementById('adminHeaderAvatar').src = c.profilePhotoUrl;
+      }
+      document.getElementById('siteAvailMr').value = c.availabilityMr || '';
+      document.getElementById('siteAvailEn').value = c.availabilityEn || '';
+      document.getElementById('siteRoleMr').value = c.heroRoleMr || '';
+      document.getElementById('siteRoleEn').value = c.heroRoleEn || '';
+      document.getElementById('siteBioMr').value = c.heroBioMr || '';
+      document.getElementById('siteBioEn').value = c.heroBioEn || '';
+
+      const rates = c.estimatorRates || {};
+      document.getElementById('rateGp').value = rates.gp || 15000;
+      document.getElementById('rateBiz').value = rates.biz || 8000;
+      document.getElementById('rateApp').value = rates.app || 12000;
+
+      const cld = c.cloudinary || {};
+      document.getElementById('cloudNameInput').value = cld.cloudName || '';
+      document.getElementById('cloudPresetInput').value = cld.uploadPreset || '';
+      updateCloudinaryBadge();
+    }
+
+    function updateCloudinaryBadge() {
+      const cld = (currentSiteConfig && currentSiteConfig.cloudinary) || {};
+      const badge = document.getElementById('cloudinaryStatusBadge');
+      if (cld.cloudName && cld.uploadPreset) {
+        badge.textContent = '● Cloudinary सक्रिय';
+        badge.className = 'font-mono-keep text-xs px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300';
+      } else {
+        badge.textContent = 'सेटअप बाकी';
+        badge.className = 'font-mono-keep text-xs px-3 py-1 rounded-full bg-zinc-800 text-zinc-400';
+      }
+    }
+
+    // Save Site Settings
+    document.getElementById('saveSiteBtn').addEventListener('click', async () => {
+      const payload = {
+        ...currentSiteConfig,
+        profilePhotoUrl: document.getElementById('sitePhotoUrl').value.trim(),
+        availabilityMr: document.getElementById('siteAvailMr').value.trim(),
+        availabilityEn: document.getElementById('siteAvailEn').value.trim(),
+        heroRoleMr: document.getElementById('siteRoleMr').value.trim(),
+        heroRoleEn: document.getElementById('siteRoleEn').value.trim(),
+        heroBioMr: document.getElementById('siteBioMr').value.trim(),
+        heroBioEn: document.getElementById('siteBioEn').value.trim(),
+        estimatorRates: {
+          gp: Number(document.getElementById('rateGp').value) || 15000,
+          biz: Number(document.getElementById('rateBiz').value) || 8000,
+          app: Number(document.getElementById('rateApp').value) || 12000
+        },
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      try {
+        await db.collection('site_config').doc('main').set(payload, { merge: true });
+        currentSiteConfig = payload;
+        if (payload.profilePhotoUrl) {
+          document.getElementById('sitePhotoPreview').src = payload.profilePhotoUrl;
+          document.getElementById('adminHeaderAvatar').src = payload.profilePhotoUrl;
+        }
+        showToast('मुख्य सेटिंग्ज Firebase मध्ये सेव्ह झाल्या!');
+      } catch (err) {
+        showToast('त्रुटी: ' + err.message);
+      }
+    });
+
+    // Save Cloudinary Settings
+    document.getElementById('saveCloudinaryBtn').addEventListener('click', async () => {
+      const cloudName = document.getElementById('cloudNameInput').value.trim();
+      const uploadPreset = document.getElementById('cloudPresetInput').value.trim();
+      if (!cloudName || !uploadPreset) {
+        showToast('कृपया Cloud Name आणि Upload Preset दोन्ही भरा.');
+        return;
+      }
+      try {
+        const cld = { cloudName, uploadPreset };
+        await db.collection('site_config').doc('main').set({ cloudinary: cld, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+        currentSiteConfig.cloudinary = cld;
+        updateCloudinaryBadge();
+        showToast('Cloudinary सेटिंग्ज सेव्ह झाल्या!');
+      } catch (err) {
+        showToast('त्रुटी: ' + err.message);
+      }
+    });
+
+    // Cloudinary Upload Helper
+    async function handleImageUpload(file, onSuccess) {
+      const cld = (currentSiteConfig && currentSiteConfig.cloudinary) || {};
+      if (!cld.cloudName || !cld.uploadPreset) {
+        showToast('आधी "Cloudinary व Security Rules" टॅबमध्ये Cloud Name व Preset सेव्ह करा.');
+        return;
+      }
+      showToast('फोटो अपलोड होत आहे...');
+      try {
+        const url = await fb.uploadToCloudinary(file, cld.cloudName, cld.uploadPreset);
+        onSuccess(url);
+        showToast('फोटो यशस्वीरित्या अपलोड झाला!');
+      } catch (err) {
+        showToast('अपलोड त्रुटी: ' + err.message);
+      }
+    }
+
+    document.getElementById('blogCoverFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      handleImageUpload(file, (url) => {
+        document.getElementById('blogCoverUrl').value = url;
+        const prev = document.getElementById('blogCoverPreview');
+        prev.src = url;
+        prev.classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('sitePhotoFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      handleImageUpload(file, (url) => {
+        document.getElementById('sitePhotoUrl').value = url;
+        document.getElementById('sitePhotoPreview').src = url;
+      });
+    });
+
+    document.getElementById('testCloudFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      handleImageUpload(file, (url) => {
+        const resEl = document.getElementById('testCloudResult');
+        resEl.textContent = 'यशस्वी! अपलोड लिंक: ' + url;
+        resEl.classList.remove('hidden');
+      });
+    });
+
+    // Copy Firestore Security Rules
+    document.getElementById('copyRulesBtn').addEventListener('click', async () => {
+      const text = document.getElementById('firestoreRulesPre').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Firestore Security Rules कॉपी झाले!');
+      } catch (e) {
+        showToast('कॉपी करता आले नाही, कृपया स्वतः सिलेक्ट करून कॉपी करा.');
+      }
+    });
+
+    // ---------------- BLOGS CRUD ----------------
+    async function loadAdminBlogs() {
+      const listEl = document.getElementById('adminBlogsList');
+      const seedBanner = document.getElementById('seedBlogsBanner');
+      try {
+        const snap = await db.collection('blogs').get();
+        currentBlogs = snap.docs
+          .map(doc => fb.normalizeBlog(doc.id, doc.data()))
+          .sort((a, b) => new Date(b.publishedAt || '2026-01-01') - new Date(a.publishedAt || '2026-01-01'));
+      } catch (e) {
+        currentBlogs = [];
+      }
+
+      document.getElementById('adminBlogsCount').textContent = `${currentBlogs.length} लेख`;
+      if (currentBlogs.length === 0) {
+        seedBanner.classList.remove('hidden');
+        listEl.innerHTML = '<p class="text-sm text-zinc-500">अजून Firestore मध्ये कोणताही ब्लॉग नाही. वरच्या बटनाने सध्याचे ३ ब्लॉग्स इम्पोर्ट करा किंवा नवीन लिहा.</p>';
+        return;
+      }
+      seedBanner.classList.add('hidden');
+
+      listEl.innerHTML = currentBlogs.map(post => `
+        <div class="p-4 rounded-2xl bg-[#111116] border border-[#252530] space-y-2">
+          <div class="flex items-center justify-between gap-2 text-[11px] font-mono-keep text-zinc-500">
+            <span class="px-2 py-0.5 rounded-full coral-pill">${post.tag.mr}</span>
+            <span>${post.publishedAt}</span>
+          </div>
+          <h4 class="text-sm sm:text-base font-bold text-white leading-snug">${post.title.mr}</h4>
+          <div class="flex items-center gap-2 pt-1">
+            <button type="button" data-edit-blog="${post.id}" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-200 cursor-pointer">एडिट</button>
+            <button type="button" data-del-blog="${post.id}" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs font-bold text-red-300 cursor-pointer">डिलीट</button>
+          </div>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-edit-blog]').forEach(btn => {
+        btn.addEventListener('click', () => fillBlogForm(btn.dataset.editBlog));
+      });
+      listEl.querySelectorAll('[data-del-blog]').forEach(btn => {
+        btn.addEventListener('click', () => deleteBlog(btn.dataset.delBlog));
+      });
+    }
+
+    function resetBlogForm() {
+      document.getElementById('blogDocId').value = '';
+      document.getElementById('blogFormHeading').textContent = 'नवीन ब्लॉग लिहा';
+      document.getElementById('resetBlogFormBtn').classList.add('hidden');
+      setTodayDate();
+      ['blogDateMr','blogDateEn','blogTagMr','blogTagEn','blogTitleMr','blogTitleEn','blogExcerptMr','blogExcerptEn','blogBodyMr','blogBodyEn','blogCoverUrl'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('blogCoverPreview').classList.add('hidden');
+      updateWordCount();
+    }
+    document.getElementById('resetBlogFormBtn').addEventListener('click', resetBlogForm);
+
+    function fillBlogForm(id) {
+      const post = currentBlogs.find(p => p.id === id);
+      if (!post) return;
+      document.getElementById('blogDocId').value = post.id;
+      document.getElementById('blogFormHeading').textContent = 'ब्लॉग एडिट करा';
+      document.getElementById('resetBlogFormBtn').classList.remove('hidden');
+      document.getElementById('blogPublishedAt').value = post.publishedAt || new Date().toISOString().slice(0, 10);
+      document.getElementById('blogDateMr').value = post.date.mr || '';
+      document.getElementById('blogDateEn').value = post.date.en || '';
+      document.getElementById('blogTagMr').value = post.tag.mr || '';
+      document.getElementById('blogTagEn').value = post.tag.en || '';
+      document.getElementById('blogTitleMr').value = post.title.mr || '';
+      document.getElementById('blogTitleEn').value = post.title.en || '';
+      document.getElementById('blogExcerptMr').value = post.excerpt.mr || '';
+      document.getElementById('blogExcerptEn').value = post.excerpt.en || '';
+      document.getElementById('blogBodyMr').value = (post.body.mr || []).join('\n\n');
+      document.getElementById('blogBodyEn').value = (post.body.en || []).join('\n\n');
+      document.getElementById('blogCoverUrl').value = post.coverUrl || '';
+      const prev = document.getElementById('blogCoverPreview');
+      if (post.coverUrl) {
+        prev.src = post.coverUrl;
+        prev.classList.remove('hidden');
+      } else {
+        prev.classList.add('hidden');
+      }
+      updateWordCount();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('saveBlogBtn').addEventListener('click', async () => {
+      const titleMr = document.getElementById('blogTitleMr').value.trim();
+      const excerptMr = document.getElementById('blogExcerptMr').value.trim();
+      const bodyMrRaw = document.getElementById('blogBodyMr').value.trim();
+      if (!titleMr || !excerptMr || !bodyMrRaw) {
+        showToast('कृपया मराठी शीर्षक, सारांश आणि संपूर्ण ब्लॉग भरा.');
+        return;
+      }
+      const publishedAt = document.getElementById('blogPublishedAt').value || new Date().toISOString().slice(0, 10);
+      const bodyMr = bodyMrRaw.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+      const bodyEnRaw = document.getElementById('blogBodyEn').value.trim();
+      const bodyEn = bodyEnRaw ? bodyEnRaw.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean) : bodyMr;
+
+      const docData = {
+        publishedAt,
+        coverUrl: document.getElementById('blogCoverUrl').value.trim(),
+        tag: {
+          mr: document.getElementById('blogTagMr').value.trim() || 'लेख',
+          en: document.getElementById('blogTagEn').value.trim() || document.getElementById('blogTagMr').value.trim() || 'Article'
+        },
+        date: {
+          mr: document.getElementById('blogDateMr').value.trim() || publishedAt,
+          en: document.getElementById('blogDateEn').value.trim() || document.getElementById('blogDateMr').value.trim() || publishedAt
+        },
+        title: {
+          mr: titleMr,
+          en: document.getElementById('blogTitleEn').value.trim() || titleMr
+        },
+        excerpt: {
+          mr: excerptMr,
+          en: document.getElementById('blogExcerptEn').value.trim() || excerptMr
+        },
+        body: { mr: bodyMr, en: bodyEn },
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      const existingId = document.getElementById('blogDocId').value.trim();
+      try {
+        if (existingId) {
+          await db.collection('blogs').doc(existingId).set(docData, { merge: true });
+          showToast('ब्लॉग यशस्वीरित्या अपडेट झाला!');
+        } else {
+          const slug = 'blog-' + Date.now();
+          await db.collection('blogs').doc(slug).set(docData);
+          showToast('नवीन ब्लॉग लाईव्ह पब्लिश झाला!');
+        }
+        resetBlogForm();
+        await loadAdminBlogs();
+      } catch (err) {
+        showToast('सेव्ह त्रुटी: ' + err.message);
+      }
+    });
+
+    async function deleteBlog(id) {
+      if (!confirm('हा ब्लॉग कायमचा डिलीट करायचा का?')) return;
+      try {
+        await db.collection('blogs').doc(id).delete();
+        showToast('ब्लॉग डिलीट झाला.');
+        await loadAdminBlogs();
+      } catch (err) {
+        showToast('त्रुटी: ' + err.message);
+      }
+    }
+
+    // One-Click Seed Existing 3 Blogs
+    document.getElementById('seedBlogsBtn').addEventListener('click', async () => {
+      const localBlogs = window.PORTFOLIO_BLOGS || [];
+      if (!localBlogs.length) return;
+      showToast('३ ब्लॉग्स Firebase मध्ये सेव्ह होत आहेत...');
+      try {
+        for (const post of localBlogs) {
+          await db.collection('blogs').doc(post.id).set({
+            publishedAt: post.publishedAt || '2026-12-01',
+            coverUrl: '',
+            tag: post.tag,
+            date: post.date,
+            title: post.title,
+            excerpt: post.excerpt,
+            body: post.body,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        }
+        showToast('तिन्ही ब्लॉग्स यशस्वीरित्या इम्पोर्ट झाले!');
+        await loadAdminBlogs();
+      } catch (err) {
+        showToast('इम्पोर्ट त्रुटी: ' + err.message);
+      }
+    });
+
+    // ---------------- PROJECTS CRUD ----------------
+    async function loadAdminProjects() {
+      const listEl = document.getElementById('adminProjectsList');
+      try {
+        const snap = await db.collection('projects').get();
+        currentProjects = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order || 0) - (a.order || 0));
+      } catch (e) {
+        currentProjects = [];
+      }
+      if (!currentProjects.length) {
+        listEl.innerHTML = '<p class="text-sm text-zinc-500">अजून कोणताही अतिरिक्त प्रोजेक्ट जोडलेला नाही.</p>';
+        return;
+      }
+      listEl.innerHTML = currentProjects.map(p => `
+        <div class="p-4 rounded-2xl bg-[#111116] border border-[#252530] space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono-keep text-[11px] px-2 py-0.5 rounded-full coral-pill">${p.tagMr || 'प्रोजेक्ट'}</span>
+            <a href="${p.url}" target="_blank" class="font-mono-keep text-[11px] text-zinc-400 hover:text-white truncate max-w-[180px]">${p.url}</a>
+          </div>
+          <h4 class="text-sm font-bold text-white">${p.titleMr}</h4>
+          <p class="text-xs text-zinc-400">${p.descMr}</p>
+          <div class="pt-1 flex gap-2">
+            <button type="button" data-del-proj="${p.id}" class="px-3 py-1 rounded-lg bg-red-500/15 border border-red-500/30 text-xs font-bold text-red-300 cursor-pointer">डिलीट</button>
+          </div>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-del-proj]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('हा प्रोजेक्ट डिलीट करायचा का?')) return;
+          try {
+            await db.collection('projects').doc(btn.dataset.delProj).delete();
+            showToast('प्रोजेक्ट डिलीट झाला.');
+            await loadAdminProjects();
+          } catch (err) {
+            showToast('त्रुटी: ' + err.message);
+          }
+        });
+      });
+    }
+
+    document.getElementById('saveProjBtn').addEventListener('click', async () => {
+      const titleMr = document.getElementById('projTitleMr').value.trim();
+      const descMr = document.getElementById('projDescMr').value.trim();
+      const url = document.getElementById('projUrl').value.trim();
+      if (!titleMr || !descMr || !url) {
+        showToast('कृपया प्रोजेक्टचे नाव, वर्णन आणि लिंक भरा.');
+        return;
+      }
+      const data = {
+        tagMr: document.getElementById('projTagMr').value.trim() || 'वेब प्रोजेक्ट',
+        tagEn: document.getElementById('projTagEn').value.trim() || 'Web Project',
+        titleMr,
+        titleEn: document.getElementById('projTitleEn').value.trim() || titleMr,
+        descMr,
+        descEn: document.getElementById('projDescEn').value.trim() || descMr,
+        url,
+        order: Date.now(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      try {
+        await db.collection('projects').doc('proj-' + Date.now()).set(data);
+        ['projTagMr','projTagEn','projTitleMr','projTitleEn','projDescMr','projDescEn','projUrl'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+        showToast('नवीन प्रोजेक्ट वेबसाईटवर जोडला गेला!');
+        await loadAdminProjects();
+      } catch (err) {
+        showToast('त्रुटी: ' + err.message);
+      }
+    });
+  </script>
+</body>
+</html>

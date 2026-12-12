@@ -418,6 +418,12 @@
         <a href="https://www.facebook.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">Facebook</a>
         <a href="https://x.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">X</a>
       </div>
+      <div class="pt-1.5 border-t border-[#22222a]">
+        <a href="./admin.html" class="w-full py-2 px-3 rounded-xl border border-[#24242d] bg-[#121216] hover:border-[#e8453c]/40 hover:text-zinc-200 text-zinc-500 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V7a4 4 0 118 0v4"/></svg>
+          <span data-i18n="adminLogin">अ‍ॅडमिन लॉगिन</span>
+        </a>
+      </div>
     </div>
   </aside>
 
@@ -572,6 +578,10 @@
   <!-- Toast Notification -->
   <div id="toast" class="px-4 py-2.5 rounded-full bg-zinc-900 border border-[#e8453c]/40 text-xs sm:text-sm font-semibold text-white shadow-2xl"></div>
 
+    <!-- Firebase Compat SDKs + Shared Live Sync Client -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="./firebase-client.js"></script>
   <script src="./blogs-data.js"></script>
   <script>
     const PER_PAGE = 5;
@@ -584,7 +594,7 @@
     let savedScrollY = 0;
     let deferredInstallPrompt = null;
 
-    const allBlogs = (window.PORTFOLIO_BLOGS || []).slice().sort((a, b) => {
+    let allBlogs = (window.PORTFOLIO_BLOGS || []).slice().sort((a, b) => {
       return new Date(b.publishedAt || '2026-01-01') - new Date(a.publishedAt || '2026-01-01');
     });
 
@@ -600,6 +610,7 @@
         navBlogs: 'ब्लॉग्स',
         navContact: 'संपर्क',
         drawerElsewhere: 'इतरत्र • ELSEWHERE',
+        adminLogin: 'अ‍ॅडमिन लॉगिन',
         ctaWhatsapp: 'WhatsApp वर संपर्क साधा',
         pageBadge: 'लेखसंग्रह • BLOG ARCHIVE',
         pageTitle: 'माझे विचार, अनुभव आणि ग्रामीण तंत्रज्ञान लेख',
@@ -638,6 +649,7 @@
         navBlogs: 'Blogs',
         navContact: 'Contact',
         drawerElsewhere: 'ELSEWHERE',
+        adminLogin: 'Admin Login',
         ctaWhatsapp: 'Chat on WhatsApp',
         pageBadge: 'BLOG ARCHIVE',
         pageTitle: 'Thoughts, Experiences & Rural Tech Stories',
@@ -1034,6 +1046,28 @@
       try { savedLang = localStorage.getItem('at_portfolio_lang') || 'mr'; } catch (e) {}
       applyLanguage(savedLang);
       updateScrollProgress();
+
+      async function hydrateLiveBlogsPage() {
+        if (!window.PORTFOLIO_FIREBASE) return;
+        try {
+          const [cfg, liveBlogs] = await Promise.all([
+            window.PORTFOLIO_FIREBASE.loadLiveSiteConfig(),
+            window.PORTFOLIO_FIREBASE.loadLiveBlogs()
+          ]);
+          if (cfg && cfg.profilePhotoUrl) {
+            document.querySelectorAll('.profile-img-sync').forEach(img => {
+              img.src = cfg.profilePhotoUrl;
+              img.classList.remove('hidden');
+            });
+          }
+          if (Array.isArray(liveBlogs) && liveBlogs.length > 0) {
+            allBlogs = liveBlogs;
+            renderBlogList();
+          }
+        } catch (e) {}
+      }
+      hydrateLiveBlogsPage();
+
 
       function dismissPageSkeleton() {
         const sk = document.getElementById('pageSkeleton');
