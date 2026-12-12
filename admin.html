@@ -159,17 +159,19 @@
 
     #toast {
       position: fixed;
-      bottom: 24px;
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      transform: translate(-50%, -50%) scale(0.92);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 120;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 95;
+      max-width: 85vw;
+      text-align: center;
     }
     #toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translate(-50%, -50%) scale(1);
     }
 
     /* Modern Toggle Switch & In-App Dropdown Styling */
@@ -367,9 +369,10 @@
     }
     h1, h2, h3, h4 { font-family: var(--font-mr-heading); }
 
-    /* Option 1: Warm Royal Gold Gradient + Deep Charcoal Text on Amber Theme Buttons */
+    /* Option 1 (Universal): Warm Royal Gold Gradient + Deep Charcoal Text across ALL Amber Theme Elements */
     html[data-theme="amber"] .btn-coral,
-    html[data-theme="amber"] .desk-tab-btn.is-active {
+    html[data-theme="amber"] .desk-tab-btn.is-active,
+    html[data-theme="amber"] .ui-switch input:checked + .ui-switch-track {
       background: linear-gradient(135deg, #e5a93c 0%, #c88416 100%);
       color: #14110b;
       box-shadow: 0 8px 22px -8px rgba(217, 148, 30, 0.52);
@@ -973,24 +976,98 @@
           </div>
         </div>
 
-        <!-- 3. Top Announcement Bar (Modern Switch Card) -->
+        <!-- 3. Centered Announcement Popup Card (Category Tag + Timer In-App Dropdown + Frequency + Auto-Translate) -->
         <div class="bento-tile p-5 sm:p-6 space-y-4">
           <div class="flex items-center justify-between gap-4">
             <div>
-              <h4 class="text-base font-extrabold text-white">३. टॉप सूचना पट्टी (Announcement Bar)</h4>
-              <p class="text-xs text-zinc-400">महत्त्वाची सूचना किंवा सण-शुभेच्छा हेडरच्या वर दाखवा (मराठीत लिहा — इंग्रजीत ऑटो-ट्रान्सलेट होईल).</p>
+              <h4 class="text-base font-extrabold text-white">३. सेंटर्ड सूचना पॉपअप (Announcement Popup)</h4>
+              <p class="text-xs text-zinc-400">सण-शुभेच्छा किंवा महत्त्वाची सूचना स्क्रीनच्या मध्यभागी आकर्षक कार्डमध्ये दाखवा (मराठीत लिहा — इंग्रजीत ऑटो-ट्रान्सलेट होईल).</p>
             </div>
-            <label class="ui-switch" aria-label="टॉप सूचना पट्टी चालू करा">
+            <label class="ui-switch" aria-label="सूचना पॉपअप चालू करा">
               <input id="announceEnabled" type="checkbox" />
               <span class="ui-switch-track"></span>
             </label>
           </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- In-App Dropdown: Category Tag -->
+            <div class="space-y-1.5">
+              <label class="field-label">कॅटेगरी टॅग</label>
+              <input type="hidden" id="announceTagSelect" value="notice" />
+              <div class="relative" data-inapp-dd="announceTag">
+                <button type="button" id="announceTagTrigger" class="w-full px-4 py-2.5 rounded-2xl bg-[#101016] border border-[#2a2a36] hover:border-[#3c3c4e] text-left flex items-center justify-between gap-3 transition cursor-pointer">
+                  <div class="min-w-0">
+                    <p id="announceTagLabel" class="text-sm font-bold text-white truncate">महत्त्वाची सूचना</p>
+                    <p id="announceTagSub" class="text-[11px] text-zinc-400 truncate">Important Notice</p>
+                  </div>
+                  <svg class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200 dd-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="announceTagMenu" class="inapp-dd-menu hidden">
+                  <button type="button" class="inapp-dd-opt is-selected" data-dd-target="announceTag" data-val="notice" data-title="महत्त्वाची सूचना" data-sub="Important Notice">
+                    <div><p class="text-sm font-bold text-white">महत्त्वाची सूचना</p><p class="text-[11px] text-zinc-400">Important Notice</p></div>
+                    <span class="dd-check text-xs font-bold" style="color:var(--accent)">✓</span>
+                  </button>
+                  <button type="button" class="inapp-dd-opt" data-dd-target="announceTag" data-val="wishes" data-title="सण / शुभेच्छा" data-sub="Greetings & Wishes">
+                    <div><p class="text-sm font-bold text-white">सण / शुभेच्छा</p><p class="text-[11px] text-zinc-400">Greetings & Wishes</p></div>
+                    <span class="dd-check hidden text-xs font-bold" style="color:var(--accent)">✓</span>
+                  </button>
+                  <button type="button" class="inapp-dd-opt" data-dd-target="announceTag" data-val="update" data-title="नवीन अपडेट" data-sub="New Update">
+                    <div><p class="text-sm font-bold text-white">नवीन अपडेट</p><p class="text-[11px] text-zinc-400">New Update</p></div>
+                    <span class="dd-check hidden text-xs font-bold" style="color:var(--accent)">✓</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- In-App Dropdown: Auto-Close Duration -->
+            <div class="space-y-1.5">
+              <label class="field-label">ऑटो-बंद कालावधी (Timer)</label>
+              <input type="hidden" id="announceDurationSelect" value="8" />
+              <div class="relative" data-inapp-dd="announceDuration">
+                <button type="button" id="announceDurationTrigger" class="w-full px-4 py-2.5 rounded-2xl bg-[#101016] border border-[#2a2a36] hover:border-[#3c3c4e] text-left flex items-center justify-between gap-3 transition cursor-pointer">
+                  <div class="min-w-0">
+                    <p id="announceDurationLabel" class="text-sm font-bold text-white truncate">८ सेकंद (शिफारस)</p>
+                    <p id="announceDurationSub" class="text-[11px] text-zinc-400 truncate">काउंटडाऊन लाईनसह आपोआप बंद</p>
+                  </div>
+                  <svg class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200 dd-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="announceDurationMenu" class="inapp-dd-menu hidden">
+                  <button type="button" class="inapp-dd-opt" data-dd-target="announceDuration" data-val="5" data-title="५ सेकंद" data-sub="छोट्या सूचनेसाठी वेगवान">
+                    <div><p class="text-sm font-bold text-white">५ सेकंद</p><p class="text-[11px] text-zinc-400">छोट्या सूचनेसाठी वेगवान</p></div>
+                    <span class="dd-check hidden text-xs font-bold" style="color:var(--accent)">✓</span>
+                  </button>
+                  <button type="button" class="inapp-dd-opt is-selected" data-dd-target="announceDuration" data-val="8" data-title="८ सेकंद (शिफारस)" data-sub="काउंटडाऊन लाईनसह आपोआप बंद">
+                    <div><p class="text-sm font-bold text-white">८ सेकंद (शिफारस)</p><p class="text-[11px] text-zinc-400">काउंटडाऊन लाईनसह आपोआप बंद</p></div>
+                    <span class="dd-check text-xs font-bold" style="color:var(--accent)">✓</span>
+                  </button>
+                  <button type="button" class="inapp-dd-opt" data-dd-target="announceDuration" data-val="12" data-title="१२ सेकंद" data-sub="मोठ्या मजकुरासाठी पुरेसा वेळ">
+                    <div><p class="text-sm font-bold text-white">१२ सेकंद</p><p class="text-[11px] text-zinc-400">मोठ्या मजकुरासाठी पुरेसा वेळ</p></div>
+                    <span class="dd-check hidden text-xs font-bold" style="color:var(--accent)">✓</span>
+                  </button>
+                  <button type="button" class="inapp-dd-opt" data-dd-target="announceDuration" data-val="0" data-title="मॅन्युअल (फक्त ✕ ने बंद)" data-sub="वापरकर्ता बंद करेपर्यंत दिसेल">
+                    <div><p class="text-sm font-bold text-white">मॅन्युअल (फक्त ✕ ने बंद)</p><p class="text-[11px] text-zinc-400">वापरकर्ता बंद करेपर्यंत दिसेल</p></div>
+                    <span class="dd-check hidden text-xs font-bold" style="color:var(--accent)">✓</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frequency Segmented Selector -->
+          <div class="space-y-1.5">
+            <label class="field-label">दाखवण्याची वारंवारता</label>
+            <input type="hidden" id="announceFreqInput" value="session" />
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#101016] border border-[#242430]">
+              <button type="button" data-freq-opt="session" class="freq-opt-btn py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer btn-coral">एका भेटीत एकदाच</button>
+              <button type="button" data-freq-opt="always" class="freq-opt-btn py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer text-zinc-400 hover:text-white">प्रत्येक पेज लोडवर</button>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 gap-3">
-            <input id="announceTextMr" type="text" placeholder="उदा. नवीन ग्रामपंचायत वेब पोर्टल डेमो आता उपलब्ध आहे!" class="field-input" />
+            <input id="announceTextMr" type="text" placeholder="उदा. दिवाळीच्या हार्दिक शुभेच्छा! नवीन ग्रामपंचायत वेब पोर्टल डेमो आता उपलब्ध आहे." class="field-input" />
             <input id="announceLinkUrl" type="url" placeholder="पर्यायी लिंक URL (उदा. https://gpnipani.online — रिकामे ठेवता येते)" class="field-input font-mono-keep text-xs" />
           </div>
         </div>
-
         <!-- 4. Homepage Section Visibility (Modern Toggle Grid) -->
         <div class="bento-tile p-5 sm:p-6 space-y-4">
           <div>
@@ -1949,7 +2026,7 @@ service cloud.firestore {
     });
 
     function closeAllInAppDropdowns(exceptKey) {
-      ['fontMr', 'fontEn'].forEach(key => {
+      ['fontMr', 'fontEn', 'announceTag', 'announceDuration'].forEach(key => {
         if (key === exceptKey) return;
         const menu = document.getElementById(key + 'Menu');
         const trig = document.getElementById(key + 'Trigger');
@@ -1964,9 +2041,12 @@ service cloud.firestore {
     function setInAppDropdownValue(key, val) {
       const validMap = {
         fontMr: ['kalam', 'noto', 'mukta'],
-        fontEn: ['space', 'inter', 'outfit']
+        fontEn: ['space', 'inter', 'outfit'],
+        announceTag: ['notice', 'wishes', 'update'],
+        announceDuration: ['5', '8', '12', '0']
       };
-      const fallback = key === 'fontMr' ? 'kalam' : 'space';
+      const fallbackMap = { fontMr: 'kalam', fontEn: 'space', announceTag: 'notice', announceDuration: '8' };
+      const fallback = fallbackMap[key] || '';
       const safeVal = (validMap[key] && validMap[key].includes(val)) ? val : fallback;
       const inputEl = document.getElementById(key + 'Select');
       if (inputEl) inputEl.value = safeVal;
@@ -1985,10 +2065,10 @@ service cloud.firestore {
           }
         });
       }
-      updateAppearancePreviewStrip();
+      if (key === 'fontMr' || key === 'fontEn') updateAppearancePreviewStrip();
     }
 
-    ['fontMr', 'fontEn'].forEach(key => {
+    ['fontMr', 'fontEn', 'announceTag', 'announceDuration'].forEach(key => {
       const trig = document.getElementById(key + 'Trigger');
       const menu = document.getElementById(key + 'Menu');
       if (trig && menu) {
@@ -2014,6 +2094,21 @@ service cloud.firestore {
       if (e.key === 'Escape') closeAllInAppDropdowns(null);
     });
 
+
+    function setAnnounceFrequency(val) {
+      const safe = val === 'always' ? 'always' : 'session';
+      const inp = document.getElementById('announceFreqInput');
+      if (inp) inp.value = safe;
+      document.querySelectorAll('.freq-opt-btn').forEach(btn => {
+        const active = btn.dataset.freqOpt === safe;
+        btn.classList.toggle('btn-coral', active);
+        btn.classList.toggle('text-zinc-400', !active);
+      });
+    }
+    document.querySelectorAll('.freq-opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => setAnnounceFrequency(btn.dataset.freqOpt));
+    });
+
     function populateAppearanceForm(apRaw) {
       const def = fb.DEFAULT_APPEARANCE;
       const ap = Object.assign({}, def, apRaw || {});
@@ -2023,6 +2118,9 @@ service cloud.firestore {
       setInAppDropdownValue('fontMr', ap.fontMr || 'kalam');
       setInAppDropdownValue('fontEn', ap.fontEn || 'space');
       document.getElementById('announceEnabled').checked = !!ap.announcement.enabled;
+      setInAppDropdownValue('announceTag', ap.announcement.tag || 'notice');
+      setInAppDropdownValue('announceDuration', String(ap.announcement.duration ?? 8));
+      setAnnounceFrequency(ap.announcement.frequency || 'session');
       document.getElementById('announceTextMr').value = ap.announcement.mr || '';
       document.getElementById('announceLinkUrl').value = ap.announcement.linkUrl || '';
       document.getElementById('secAbout').checked = ap.sections.about !== false;
@@ -2046,9 +2144,12 @@ service cloud.firestore {
           fontEn: document.getElementById('fontEnSelect').value || 'space',
           announcement: {
             enabled: document.getElementById('announceEnabled').checked,
+            tag: document.getElementById('announceTagSelect').value || 'notice',
             mr: annMr,
             en: annEn,
-            linkUrl: document.getElementById('announceLinkUrl').value.trim()
+            linkUrl: document.getElementById('announceLinkUrl').value.trim(),
+            duration: Number(document.getElementById('announceDurationSelect').value || 8),
+            frequency: document.getElementById('announceFreqInput').value || 'session'
           },
           sections: {
             about: document.getElementById('secAbout').checked,

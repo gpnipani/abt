@@ -474,17 +474,33 @@
       filter: drop-shadow(0 0 6px rgba(var(--accent-coral-rgb), 0.45));
     }
 
-    /* Option 1: Warm Royal Gold Gradient + Deep Charcoal Text on Amber Theme Buttons */
+    /* Option 1 (Universal): Warm Royal Gold Gradient + Deep Charcoal Text across ALL Amber Theme Elements */
     html[data-theme="amber"] .btn-coral,
     html[data-theme="amber"] .est-selected,
+    html[data-theme="amber"] .accent-bg,
+    html[data-theme="amber"] .est-addon-btn.accent-bg,
+    html[data-theme="amber"] #barBase,
+    html[data-theme="amber"] #toast,
     html[data-theme="amber"] #pwaInstallWrap {
       background: linear-gradient(135deg, #e5a93c 0%, #c88416 100%) !important;
       color: #14110b !important;
       border-color: rgba(245, 198, 102, 0.5) !important;
+    }
+    html[data-theme="amber"] .btn-coral,
+    html[data-theme="amber"] .est-selected,
+    html[data-theme="amber"] #pwaInstallWrap {
       box-shadow: 0 8px 22px -8px rgba(217, 148, 30, 0.52) !important;
     }
-    html[data-theme="amber"] .btn-coral:hover {
+    html[data-theme="amber"] #pwaInstallWrap button,
+    html[data-theme="amber"] .est-selected * {
+      color: #14110b !important;
+    }
+    html[data-theme="amber"] .btn-coral:hover,
+    html[data-theme="amber"] .est-addon-btn.accent-bg:hover {
       background: linear-gradient(135deg, #f0b84d 0%, #d6911e 100%) !important;
+    }
+    html[data-theme="amber"] input[type="range"] {
+      accent-color: #d9941e;
     }
     /* Unified Soft Theme Tint for All Corner Arrow Circles */
     .corner-arrow {
@@ -605,15 +621,23 @@
     })();
   </script>
   <!-- Full-Width Sticky Dark Header (Clean Brand + Equal Soft-Square EN/मराठी & Menu Buttons) -->
-    <!-- Admin-Controlled Top Announcement Bar -->
-  <div id="announcementBar" class="hidden bg-[#14141a] border-b border-[#262632] text-zinc-100">
-    <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-2 flex items-center justify-between gap-3 text-xs sm:text-sm">
-      <div class="flex flex-wrap items-center gap-2 min-w-0">
-        <span class="w-2 h-2 rounded-full accent-bg shrink-0"></span>
-        <span id="announcementText" class="font-semibold text-zinc-100"></span>
-        <a id="announcementLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden font-bold accent-text hover:underline shrink-0">पहा →</a>
+  <!-- Admin-Controlled Centered Announcement Popup Modal -->
+  <div id="announcementModal" class="hidden fixed inset-0 z-[75] bg-black/65 items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="announcementBadge">
+    <div id="announcementCard" class="relative w-full max-w-md rounded-[24px] border border-[var(--accent-border,rgba(var(--accent-coral-rgb,232,69,60),0.4))] bg-[#131319] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.9)] overflow-hidden p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full coral-pill text-xs font-bold">
+          <span class="w-1.5 h-1.5 rounded-full accent-bg"></span>
+          <span id="announcementBadge">महत्त्वाची सूचना</span>
+        </span>
+        <button id="dismissAnnouncementBtn" type="button" aria-label="Close" class="w-8 h-8 rounded-full border border-zinc-700 bg-[#1a1a22] hover:bg-zinc-800 text-zinc-300 hover:text-white inline-flex items-center justify-center text-sm font-bold transition cursor-pointer">✕</button>
       </div>
-      <button id="dismissAnnouncementBtn" type="button" class="w-6 h-6 rounded-full hover:bg-zinc-800 text-zinc-400 hover:text-white inline-flex items-center justify-center shrink-0 cursor-pointer" aria-label="Close announcement">×</button>
+      <p id="announcementText" class="text-sm sm:text-base text-zinc-100 leading-relaxed font-semibold"></p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <a id="announcementLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden btn-coral px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition">सविस्तर पहा →</a>
+      </div>
+      <div id="announcementTimerWrap" class="hidden absolute bottom-0 inset-x-0 h-[3px] bg-zinc-800/80 overflow-hidden">
+        <div id="announcementTimerBar" class="h-full w-full accent-bg origin-left"></div>
+      </div>
     </div>
   </div>
 
@@ -710,12 +734,22 @@
         <span>→</span>
       </a>
       <div class="grid grid-cols-3 gap-2">
-        <a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">Instagram</a>
-        <a href="https://www.facebook.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">Facebook</a>
-        <a href="https://x.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl border border-[#2a2a33] bg-[#15151a] text-center text-xs font-semibold text-zinc-300 hover-accent-border transition">X</a>
+        <a href="https://www.instagram.com/anil_tormal" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 rounded-xl border border-[#2a2a33] bg-[#15151a] text-xs font-semibold text-zinc-300 hover:text-white hover-accent-border inline-flex items-center justify-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>Instagram</span>
+        </a>
+        <a href="https://www.facebook.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 rounded-xl border border-[#2a2a33] bg-[#15151a] text-xs font-semibold text-zinc-300 hover:text-white hover-accent-border inline-flex items-center justify-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.5V21h3.3z"/></svg>
+          <span>Facebook</span>
+        </a>
+        <a href="https://x.com/anilbtormal" target="_blank" rel="noopener noreferrer" class="py-2.5 px-2 rounded-xl border border-[#2a2a33] bg-[#15151a] text-xs font-semibold text-zinc-300 hover:text-white hover-accent-border inline-flex items-center justify-center gap-1.5 transition">
+          <svg class="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>X</span>
+        </a>
       </div>
-      <div class="pt-1 flex justify-end">
-        <a href="./admin.html" aria-label="Admin" title="Admin" class="w-7 h-7 rounded-lg text-zinc-500 opacity-25 hover:opacity-75 hover:text-zinc-300 inline-flex items-center justify-center transition">
+      <div class="pt-2 border-t border-[#202028] flex items-center justify-between gap-2">
+        <span class="text-[11px] text-zinc-500 truncate" data-i18n="drawerCopyright">© २०२६ अनिल तोरमल • अकोले</span>
+        <a href="./admin.html" aria-label="Admin" title="Admin" class="w-7 h-7 rounded-lg text-zinc-500 opacity-25 hover:opacity-75 hover:text-zinc-300 inline-flex items-center justify-center shrink-0 transition">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V7a4 4 0 118 0v4"/></svg>
         </a>
       </div>
@@ -769,9 +803,9 @@
 
       <!-- Right: Dhruv Rathee Style Large Square Portrait Frame with Coral Viewfinder Corners & Dashed Ring (5 cols) -->
       <div class="md:col-span-5 flex flex-col justify-center items-center py-4 sm:py-2">
-        <div class="portrait-orbit w-full max-w-[300px] sm:max-w-[330px] aspect-square">
+        <div class="portrait-orbit w-full sm:max-w-[380px] md:max-w-full aspect-square">
           <!-- Hero Portrait Slot (Theme Border + Soft Bottom Vignette + Balanced Framing + L Brackets) -->
-          <div class="portrait-frame relative z-10 w-full h-full rounded-[28px] overflow-hidden bg-gradient-to-br from-[#1b1618] via-[#15151b] to-[#0d0d10] flex items-center justify-center">
+          <div class="portrait-frame relative z-10 w-full h-full rounded-[24px] overflow-hidden bg-gradient-to-br from-[#1b1618] via-[#15151b] to-[#0d0d10] flex items-center justify-center">
             <img src="profile.jpg" alt="Anil Bhaurao Tormal" draggable="false" class="profile-img-sync w-full h-full object-cover object-[50%_20%] select-none" />
             <div class="portrait-vignette pointer-events-none absolute inset-0 z-10" aria-hidden="true"></div>
             <div class="absolute inset-0 z-20" aria-hidden="true"></div>
@@ -1334,7 +1368,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full accent-bg text-white text-xs sm:text-sm font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <div id="toast" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-95 z-[90] px-5 py-3 rounded-2xl accent-bg text-white text-xs sm:text-sm font-bold shadow-[0_18px_45px_-10px_rgba(0,0,0,0.85)] opacity-0 pointer-events-none transition-all duration-200 text-center max-w-[85vw]"></div>
 
 
   <!-- Compact Animated PWA Install Floating Pill with Shimmer, Arrow Bounce & Dismiss × -->
@@ -1374,6 +1408,7 @@
         headerCta: 'खर्च अंदाज',
         drawerElsewhere: 'इतरत्र • ELSEWHERE',
         adminLogin: 'अ‍ॅडमिन लॉगिन',
+        drawerCopyright: '© २०२६ अनिल तोरमल • अकोले',
         footerBio: 'गावापासून डिजिटल जगापर्यंत — सोप्या मराठीत, सामान्य लोकांच्या खऱ्या उपयोगाची वेब पोर्टल्स आणि अ‍ॅप्स.',
         footerExplore: 'विभाग • EXPLORE',
         footerElsewhere: 'इतरत्र • ELSEWHERE',
@@ -1504,6 +1539,7 @@
         headerCta: 'Get Quote',
         drawerElsewhere: 'ELSEWHERE',
         adminLogin: 'Admin Login',
+        drawerCopyright: '© 2026 Anil Tormal · Akole',
         footerBio: 'From village roots to modern digital tools — fast, simple Marathi & English web portals built for real people.',
         footerExplore: 'EXPLORE',
         footerElsewhere: 'ELSEWHERE',
@@ -1638,12 +1674,19 @@
     let currentLang = 'mr';
     let liveAppearanceData = null;
     (function bindAnnouncementDismiss(){
+      function closeAnnounce() {
+        const modal = document.getElementById('announcementModal');
+        if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        if (window.__atAnnounceTimer) { clearTimeout(window.__atAnnounceTimer); window.__atAnnounceTimer = null; }
+        window.__atAnnounceClosedThisView = true;
+        try { sessionStorage.setItem('at_announce_dismissed', '1'); } catch (e) {}
+      }
       const btn = document.getElementById('dismissAnnouncementBtn');
-      if (btn) {
-        btn.addEventListener('click', () => {
-          const bar = document.getElementById('announcementBar');
-          if (bar) bar.classList.add('hidden');
-          try { sessionStorage.setItem('at_announce_dismissed', '1'); } catch (e) {}
+      if (btn) btn.addEventListener('click', closeAnnounce);
+      const modal = document.getElementById('announcementModal');
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeAnnounce();
         });
       }
     })();

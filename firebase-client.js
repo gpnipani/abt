@@ -97,7 +97,7 @@
     theme: "crimson",
     fontMr: "kalam",
     fontEn: "space",
-    announcement: { enabled: false, mr: "", en: "", linkUrl: "" },
+    announcement: { enabled: false, tag: "notice", mr: "", en: "", linkUrl: "", duration: 8, frequency: "session" },
     sections: { about: true, projects: true, story: true, blogs: true, estimator: true }
   };
 
@@ -145,29 +145,74 @@
     root.style.setProperty("--font-en-body", enFont.body);
     root.style.setProperty("--font-en-heading", enFont.heading);
 
-    // Announcement Bar
-    const bar = document.getElementById("announcementBar");
-    const barText = document.getElementById("announcementText");
-    const barLink = document.getElementById("announcementLink");
-    if (bar && barText) {
-      let dismissed = false; try { dismissed = sessionStorage.getItem("at_announce_dismissed") === "1"; } catch (e) {}
+    // Centered Announcement Popup Modal (with Category Tag, Auto-Close Countdown Timer & Frequency)
+    const modal = document.getElementById("announcementModal");
+    const modalBadge = document.getElementById("announcementBadge");
+    const modalText = document.getElementById("announcementText");
+    const modalLink = document.getElementById("announcementLink");
+    const timerWrap = document.getElementById("announcementTimerWrap");
+    const timerBar = document.getElementById("announcementTimerBar");
+    if (modal && modalText) {
+      const freq = ap.announcement.frequency === "always" ? "always" : "session";
+      let dismissed = false;
+      if (window.__atAnnounceClosedThisView) dismissed = true;
+      else if (freq === "session") {
+        try { dismissed = sessionStorage.getItem("at_announce_dismissed") === "1"; } catch (e) {}
+      }
       const useLang = lang === "en" ? "en" : "mr";
       const msg = (useLang === "en" ? (ap.announcement.en || ap.announcement.mr) : ap.announcement.mr) || "";
+      const tagLabels = {
+        notice: { mr: "महत्त्वाची सूचना", en: "Important Notice" },
+        wishes: { mr: "सण / शुभेच्छा", en: "Greetings & Wishes" },
+        update: { mr: "नवीन अपडेट", en: "New Update" }
+      };
+      const tagKey = tagLabels[ap.announcement.tag] ? ap.announcement.tag : "notice";
       if (ap.announcement.enabled && msg.trim() && !dismissed) {
-        barText.textContent = msg.trim();
+        if (modalBadge) modalBadge.textContent = tagLabels[tagKey][useLang];
+        modalText.textContent = msg.trim();
         const url = safeUrl(ap.announcement.linkUrl, "");
-        if (barLink) {
+        if (modalLink) {
           if (url) {
-            barLink.href = url;
-            barLink.textContent = useLang === "en" ? "View →" : "पहा →";
-            barLink.classList.remove("hidden");
+            modalLink.href = url;
+            modalLink.textContent = useLang === "en" ? "View Details →" : "सविस्तर पहा →";
+            modalLink.classList.remove("hidden");
           } else {
-            barLink.classList.add("hidden");
+            modalLink.classList.add("hidden");
           }
         }
-        bar.classList.remove("hidden");
+        const wasHidden = modal.classList.contains("hidden");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        // Auto-close timer + smooth countdown bar (only start once per open)
+        const durSec = Number(ap.announcement.duration);
+        const validDur = [0, 5, 8, 12].includes(durSec) ? durSec : 8;
+        if (wasHidden) {
+          if (window.__atAnnounceTimer) { clearTimeout(window.__atAnnounceTimer); window.__atAnnounceTimer = null; }
+          if (validDur > 0) {
+            if (timerWrap && timerBar) {
+              timerWrap.classList.remove("hidden");
+              timerBar.style.transition = "none";
+              timerBar.style.transform = "scaleX(1)";
+              void timerBar.offsetWidth;
+              timerBar.style.transition = `transform ${validDur}s linear`;
+              timerBar.style.transform = "scaleX(0)";
+            }
+            window.__atAnnounceTimer = setTimeout(() => {
+              modal.classList.add("hidden");
+              modal.classList.remove("flex");
+              window.__atAnnounceClosedThisView = true;
+              if (freq === "session") {
+                try { sessionStorage.setItem("at_announce_dismissed", "1"); } catch (e) {}
+              }
+            }, validDur * 1000);
+          } else if (timerWrap) {
+            timerWrap.classList.add("hidden");
+          }
+        }
       } else {
-        bar.classList.add("hidden");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
       }
     }
 
