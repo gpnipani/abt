@@ -331,6 +331,17 @@
     #mainHeader.header-scrolled .header-avatar {
       transform: scale(0.88);
     }
+
+    /* Option 1: Warm Royal Gold Gradient + Deep Charcoal Text on Amber Theme Buttons */
+    html[data-theme="amber"] .btn-coral,
+    html[data-theme="amber"] .page-pill-active {
+      background: linear-gradient(135deg, #e5a93c 0%, #c88416 100%) !important;
+      color: #14110b !important;
+      box-shadow: 0 8px 22px -8px rgba(217, 148, 30, 0.52) !important;
+    }
+    html[data-theme="amber"] .btn-coral:hover {
+      background: linear-gradient(135deg, #f0b84d 0%, #d6911e 100%) !important;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[var(--accent)] selection:text-white">

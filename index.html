@@ -460,6 +460,49 @@
     #mainHeader.header-scrolled .header-avatar {
       transform: scale(0.88);
     }
+
+    /* Editorial Theme-Synced Portrait Frame + Soft Bottom Vignette */
+    .portrait-frame {
+      border: 1px solid rgba(var(--accent-coral-rgb), 0.36);
+      box-shadow: 0 22px 48px -20px rgba(var(--accent-coral-rgb), 0.44), 0 0 0 1px rgba(var(--accent-coral-rgb), 0.14);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .portrait-vignette {
+      background: linear-gradient(to top, rgba(13, 13, 16, 0.72) 0%, rgba(13, 13, 16, 0.16) 26%, transparent 52%);
+    }
+    .portrait-bracket {
+      filter: drop-shadow(0 0 6px rgba(var(--accent-coral-rgb), 0.45));
+    }
+
+    /* Option 1: Warm Royal Gold Gradient + Deep Charcoal Text on Amber Theme Buttons */
+    html[data-theme="amber"] .btn-coral,
+    html[data-theme="amber"] .est-selected,
+    html[data-theme="amber"] #pwaInstallWrap {
+      background: linear-gradient(135deg, #e5a93c 0%, #c88416 100%) !important;
+      color: #14110b !important;
+      border-color: rgba(245, 198, 102, 0.5) !important;
+      box-shadow: 0 8px 22px -8px rgba(217, 148, 30, 0.52) !important;
+    }
+    html[data-theme="amber"] .btn-coral:hover {
+      background: linear-gradient(135deg, #f0b84d 0%, #d6911e 100%) !important;
+    }
+    /* Unified Soft Theme Tint for All Corner Arrow Circles */
+    .corner-arrow {
+      background: rgba(var(--accent-coral-rgb), 0.14) !important;
+      border: 1px solid rgba(var(--accent-coral-rgb), 0.42) !important;
+      color: var(--accent-pill-text) !important;
+      box-shadow: 0 0 14px -4px rgba(var(--accent-coral-rgb), 0.35);
+      flex-shrink: 0;
+    }
+    .corner-arrow:hover {
+      background: var(--accent-coral) !important;
+      border-color: var(--accent-coral) !important;
+      color: #ffffff !important;
+    }
+    html[data-theme="amber"] .corner-arrow:hover {
+      background: linear-gradient(135deg, #e5a93c 0%, #c88416 100%) !important;
+      color: #14110b !important;
+    }
   </style>
 </head>
 <body class="text-zinc-100 antialiased selection:accent-bg selection:text-white overflow-x-clip">
@@ -727,17 +770,18 @@
 
       <!-- Right: Dhruv Rathee Style Large Square Portrait Frame with Coral Viewfinder Corners & Dashed Ring (5 cols) -->
       <div class="md:col-span-5 flex flex-col justify-center items-center py-4 sm:py-2">
-        <div class="portrait-orbit w-full max-w-[300px] sm:max-w-[330px] aspect-square">
-          <!-- Hero Portrait Slot -->
-          <div class="relative z-10 w-full h-full rounded-[28px] overflow-hidden border border-zinc-700/70 bg-gradient-to-br from-[#231417] via-[#17171d] to-[#0f0f13] shadow-2xl flex items-center justify-center">
-            <img src="profile.jpg" alt="Anil Bhaurao Tormal" draggable="false" class="profile-img-sync w-full h-full object-cover object-top select-none" />
+        <div class="portrait-orbit w-full max-w-[300px] sm:max-w-[330px] aspect-[4/4.3]">
+          <!-- Hero Portrait Slot (Theme Border + Soft Bottom Vignette + Balanced Framing + L Brackets) -->
+          <div class="portrait-frame relative z-10 w-full h-full rounded-[28px] overflow-hidden bg-gradient-to-br from-[#1b1618] via-[#15151b] to-[#0d0d10] flex items-center justify-center">
+            <img src="profile.jpg" alt="Anil Bhaurao Tormal" draggable="false" class="profile-img-sync w-full h-full object-cover object-[50%_20%] select-none" />
+            <div class="portrait-vignette pointer-events-none absolute inset-0 z-10" aria-hidden="true"></div>
             <div class="absolute inset-0 z-20" aria-hidden="true"></div>
             <div class="profile-fallback-sync hidden flex-col items-center justify-center text-center p-6">
               <span class="font-mono-keep text-5xl font-extrabold text-white tracking-tight">AT</span>
-              <span class="font-mono-keep text-[11px] uppercase tracking-[0.25em] text-red-300/80 mt-2">Anil Tormal</span>
+              <span class="font-mono-keep text-[11px] uppercase tracking-[0.25em] text-zinc-300/80 mt-2">Anil Tormal</span>
             </div>
-            <span class="pointer-events-none absolute top-4 left-4 w-7 h-7 border-t-[2.5px] border-l-[2.5px] accent-border rounded-tl-md"></span>
-            <span class="pointer-events-none absolute bottom-4 right-4 w-7 h-7 border-b-[2.5px] border-r-[2.5px] accent-border rounded-br-md"></span>
+            <span class="portrait-bracket pointer-events-none absolute top-4 left-4 z-30 w-7 h-7 border-t-[2.5px] border-l-[2.5px] accent-border rounded-tl-md"></span>
+            <span class="portrait-bracket pointer-events-none absolute bottom-4 right-4 z-30 w-7 h-7 border-b-[2.5px] border-r-[2.5px] accent-border rounded-br-md"></span>
           </div>
         </div>
       </div>
@@ -749,7 +793,7 @@
             <p class="text-xs font-bold opacity-75" data-i18n="sayHelloSub">चला एकत्र काम करूया</p>
             <h2 class="text-2xl font-bold mt-0.5" data-i18n="sayHelloTitle">संपर्क साधा</h2>
           </div>
-          <span class="w-9 h-9 rounded-full accent-bg text-white flex items-center justify-center text-base shadow-[0_0_14px_rgba(232,69,60,0.5)]">↗</span>
+          <span class="corner-arrow text-base">↗</span>
         </div>
         <div class="overflow-hidden -mx-5 px-2 py-2 border-y border-red-300/20">
           <div id="helloMarquee" class="marquee-track text-xs font-bold opacity-90"></div>
@@ -819,8 +863,8 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
         <!-- Project 1: Featured Grampanchayat Web Portal -->
         <article class="bento-tile md:col-span-12 p-6 sm:p-8 space-y-5">
-          <div class="flex flex-wrap items-start justify-between gap-3">
-            <div class="space-y-2">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-2 min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="font-mono-keep px-3 py-1 rounded-full coral-pill text-[11px] font-semibold">Civic-Tech</span>
                 <span class="font-mono-keep px-3 py-1 rounded-full bento-subtile text-[11px] font-semibold">Digital Gram Panchayat</span>
