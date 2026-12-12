@@ -64,7 +64,7 @@
         var apRaw = localStorage.getItem('at_live_appearance_v1');
         if (apRaw) {
           var ap = JSON.parse(apRaw);
-          if (ap && ap.theme && ap.theme !== 'crimson') document.documentElement.setAttribute('data-theme', ap.theme);
+          if (ap && ap.theme === 'amber') document.documentElement.setAttribute('data-theme', 'amber');
         }
       } catch (e) {}
     })();
@@ -296,22 +296,6 @@
       --font-en-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-en-heading: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
     }
-    html[data-theme="indigo"] {
-      --accent: #6366f1;
-      --accent-hover: #7578f6;
-      --accent-glow: rgba(99, 102, 241, 0.28);
-      --accent-soft: rgba(99, 102, 241, 0.14);
-      --accent-border: rgba(99, 102, 241, 0.35);
-      --accent-text: #c7d2fe;
-    }
-    html[data-theme="emerald"] {
-      --accent: #10b981;
-      --accent-hover: #22c991;
-      --accent-glow: rgba(16, 185, 129, 0.28);
-      --accent-soft: rgba(16, 185, 129, 0.14);
-      --accent-border: rgba(16, 185, 129, 0.35);
-      --accent-text: #a7f3d0;
-    }
     html[data-theme="amber"] {
       --accent: #f59e0b;
       --accent-hover: #fbbf24;
@@ -319,14 +303,6 @@
       --accent-soft: rgba(245, 158, 11, 0.14);
       --accent-border: rgba(245, 158, 11, 0.35);
       --accent-text: #fde68a;
-    }
-    html[data-theme="violet"] {
-      --accent: #a855f7;
-      --accent-hover: #b86ef9;
-      --accent-glow: rgba(168, 85, 247, 0.28);
-      --accent-soft: rgba(168, 85, 247, 0.14);
-      --accent-border: rgba(168, 85, 247, 0.35);
-      --accent-text: #e9d5ff;
     }
     html[lang="mr"] body { font-family: var(--font-mr-body) !important; }
     html[lang="mr"] h1, html[lang="mr"] h2, html[lang="mr"] h3, html[lang="mr"] h4 { font-family: var(--font-mr-heading) !important; }

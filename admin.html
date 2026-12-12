@@ -146,6 +146,103 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Modern Toggle Switch & In-App Dropdown Styling */
+    .ui-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .ui-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .ui-switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #272732;
+      border: 1px solid #353545;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+    }
+    .ui-switch-track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #d4d4d8;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .ui-switch input:checked + .ui-switch-track {
+      background: #e8453c;
+      border-color: #e8453c;
+    }
+    .ui-switch input:checked + .ui-switch-track::after {
+      transform: translateX(20px);
+      background: #ffffff;
+    }
+    .inapp-dd-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 40;
+      background: #14141b;
+      border: 1px solid #2e2e3c;
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    .inapp-dd-opt {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.15s ease, color 0.15s ease;
+      cursor: pointer;
+    }
+    .inapp-dd-opt:hover {
+      background: #1e1e28;
+    }
+    .inapp-dd-opt.is-selected {
+      background: rgba(232, 69, 60, 0.12);
+      border: 1px solid rgba(232, 69, 60, 0.35);
+    }
+    .theme-showcase-card {
+      position: relative;
+      border-radius: 22px;
+      border: 1.5px solid #262632;
+      background: #111116;
+      padding: 14px;
+      text-align: left;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .theme-showcase-card:hover {
+      transform: translateY(-2px);
+      border-color: #3a3a4a;
+    }
+    .theme-showcase-card.is-active-crimson {
+      border-color: #e8453c;
+      box-shadow: 0 0 0 1px rgba(232, 69, 60, 0.45), 0 14px 32px rgba(232, 69, 60, 0.14);
+    }
+    .theme-showcase-card.is-active-amber {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45), 0 14px 32px rgba(245, 158, 11, 0.14);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -468,120 +565,295 @@
         </div>
       </div>
 
-      <!-- ==================== TAB 4: APPEARANCE (5 THEMES + 5-5 FONTS + ANNOUNCEMENT + SECTIONS) ==================== -->
-      <div id="appearanceTab" class="tab-panel hidden space-y-6 max-w-4xl">
-        <div class="bento-tile p-5 sm:p-7 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 class="text-xl font-extrabold text-white">थीम, फॉन्ट्स आणि पोर्टल डिझाईन</h3>
-              <p class="text-xs sm:text-sm text-zinc-400">येथून बदल केल्यावर संपूर्ण वेब पोर्टल लगेच नवीन थीम व फॉन्टमध्ये दिसेल — व्हिजिटर्सना कोणतेही स्विच दिसणार नाही आणि साईट तितकीच हलकी राहील.</p>
+      <!-- ==================== TAB 4: APPEARANCE (MODERN STUDIO: 2 THEMES + 3-3 IN-APP FONT DROPDOWNS + ANNOUNCEMENT + SECTIONS) ==================== -->
+      <div id="appearanceTab" class="tab-panel hidden space-y-5 max-w-4xl">
+        <!-- Studio Header Bar -->
+        <div class="bento-tile p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Design Studio • झिरो-लॅग</span>
             </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-semibold">झिरो-लॅग सेटिंग्ज</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">थीम, फॉन्ट्स आणि पोर्टल रचना</h3>
+            <p class="text-xs sm:text-sm text-zinc-400">येथून केलेले बदल थेट संपूर्ण पोर्टलवर लागू होतील — कोणतेही अतिरिक्त स्क्रिप्ट लोड न होता साईट तितकीच वेगवान राहील.</p>
+          </div>
+          <button id="resetAppearanceBtn" type="button" class="px-4 py-2.5 rounded-xl border border-[#2c2c38] bg-[#16161d] hover:bg-[#1e1e28] text-xs font-bold text-zinc-200 transition cursor-pointer inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>मूळ डीफॉल्ट रिसेट</span>
+          </button>
+        </div>
+
+        <!-- 1. Modern Visual 2-Theme Showcase -->
+        <div class="bento-tile p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="text-base font-extrabold text-white">१. पोर्टल कलर थीम</h4>
+              <p class="text-xs text-zinc-400">दोन खास निवडलेल्या प्रीमियम डार्क थीम्सपैकी एक निवडा.</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#191922] border border-[#2a2a36] text-zinc-300">२ थीम्स</span>
           </div>
 
-          <!-- 5 Theme Cards -->
-          <div class="space-y-3">
-            <label class="field-label">१. कलर थीम निवडा (१ डीफॉल्ट + ४ नवीन डार्क पॅलेट्स)</label>
-            <div id="themePickerGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              <button type="button" data-theme-opt="crimson" class="theme-card p-3.5 rounded-2xl border border-[#e8453c] bg-[#161216] text-left flex items-center gap-3 transition cursor-pointer">
-                <span class="w-9 h-9 rounded-xl shrink-0 border border-white/15" style="background: linear-gradient(135deg, #e8453c 55%, #2f6bff 100%);"></span>
-                <div>
-                  <p class="text-sm font-bold text-white">क्रिमझन डार्क (Default)</p>
-                  <p class="text-[11px] text-zinc-400">मूळ कोरल रेड + मरून ग्लो</p>
+          <div id="themePickerGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Theme 1: Default Crimson Dark -->
+            <button type="button" data-theme-opt="crimson" class="theme-card theme-showcase-card is-active-crimson">
+              <!-- Miniature Live UI Preview -->
+              <div class="rounded-2xl border border-[#261b1e] bg-[#0d0d10] p-3.5 mb-3.5 overflow-hidden relative" style="background-image: radial-gradient(circle at 85% 15%, rgba(232,69,60,0.24), transparent 55%);">
+                <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#222229]">
+                  <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-[#e8453c]/25 border border-[#e8453c]/60"></span>
+                    <span class="w-16 h-2 rounded-full bg-zinc-300/80"></span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-6 h-3 rounded-md bg-[#1d1d24]"></span>
+                    <span class="w-4 h-3 rounded-md bg-[#1d1d24]"></span>
+                  </div>
                 </div>
-              </button>
-              <button type="button" data-theme-opt="indigo" class="theme-card p-3.5 rounded-2xl border border-[#2a2a34] bg-[#12131c] text-left flex items-center gap-3 transition cursor-pointer">
-                <span class="w-9 h-9 rounded-xl shrink-0 border border-white/15" style="background: linear-gradient(135deg, #6366f1 55%, #0ea5e9 100%);"></span>
-                <div>
-                  <p class="text-sm font-bold text-white">रॉयल इंडिगो</p>
-                  <p class="text-[11px] text-zinc-400">टेक मॉडर्न इंडिगो + सायन</p>
+                <div class="grid grid-cols-12 gap-2">
+                  <div class="col-span-8 rounded-xl bg-[#141419] border border-[#24242d] p-2.5 space-y-2">
+                    <span class="inline-block w-14 h-2.5 rounded-full bg-[#e8453c]/25 border border-[#e8453c]/40"></span>
+                    <div class="space-y-1.5">
+                      <span class="block w-5/6 h-2.5 rounded bg-white/85"></span>
+                      <span class="block w-2/3 h-2 rounded bg-zinc-500/70"></span>
+                    </div>
+                    <div class="flex items-center gap-1.5 pt-1">
+                      <span class="w-14 h-4 rounded-full bg-[#e8453c]"></span>
+                      <span class="w-10 h-4 rounded-full bg-[#1e1e26] border border-[#2e2e3a]"></span>
+                    </div>
+                  </div>
+                  <div class="col-span-4 rounded-xl bg-gradient-to-b from-[#2b1214] to-[#150c0d] border border-[#521c22] p-2 flex flex-col justify-between">
+                    <span class="w-6 h-6 rounded-lg bg-[#e8453c]/20 border border-[#e8453c]/40"></span>
+                    <div class="space-y-1">
+                      <span class="block w-full h-1.5 rounded bg-zinc-300/70"></span>
+                      <span class="block w-2/3 h-1.5 rounded bg-zinc-500/60"></span>
+                    </div>
+                  </div>
                 </div>
-              </button>
-              <button type="button" data-theme-opt="emerald" class="theme-card p-3.5 rounded-2xl border border-[#2a2a34] bg-[#101815] text-left flex items-center gap-3 transition cursor-pointer">
-                <span class="w-9 h-9 rounded-xl shrink-0 border border-white/15" style="background: linear-gradient(135deg, #10b981 55%, #059669 100%);"></span>
-                <div>
-                  <p class="text-sm font-bold text-white">एमराल्ड फॉरेस्ट</p>
-                  <p class="text-[11px] text-zinc-400">ग्रामीण व निसर्ग पाचू हिरवा</p>
-                </div>
-              </button>
-              <button type="button" data-theme-opt="amber" class="theme-card p-3.5 rounded-2xl border border-[#2a2a34] bg-[#19150f] text-left flex items-center gap-3 transition cursor-pointer">
-                <span class="w-9 h-9 rounded-xl shrink-0 border border-white/15" style="background: linear-gradient(135deg, #f59e0b 55%, #d97706 100%);"></span>
-                <div>
-                  <p class="text-sm font-bold text-white">रॉयल गोल्ड / अँबर</p>
-                  <p class="text-[11px] text-zinc-400">प्रीमियम व उत्सवी सॅफरन गोल्ड</p>
-                </div>
-              </button>
-              <button type="button" data-theme-opt="violet" class="theme-card p-3.5 rounded-2xl border border-[#2a2a34] bg-[#16111c] text-left flex items-center gap-3 transition cursor-pointer">
-                <span class="w-9 h-9 rounded-xl shrink-0 border border-white/15" style="background: linear-gradient(135deg, #a855f7 55%, #3b82f6 100%);"></span>
-                <div>
-                  <p class="text-sm font-bold text-white">मिडनाईट व्हायोलेट</p>
-                  <p class="text-[11px] text-zinc-400">क्रिएटिव्ह रॉयल पर्पल ग्लो</p>
-                </div>
-              </button>
-            </div>
-            <input type="hidden" id="selectedThemeInput" value="crimson" />
-          </div>
-
-          <!-- 5 Marathi + 5 English Fonts -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#252530]">
-            <div>
-              <label class="field-label" for="fontMrSelect">२. मराठी फॉन्ट निवडा (५ पर्याय)</label>
-              <select id="fontMrSelect" class="field-input">
-                <option value="kalam">Kalam — मूळ हस्तलिखित आपुलकीचा लूक (Default)</option>
-                <option value="noto">Noto Sans Devanagari — सर्वात स्वच्छ व आधुनिक</option>
-                <option value="mukta">Mukta — प्रोफेशनल व समतोल</option>
-                <option value="tiro">Tiro Devanagari Marathi — क्लासिक ब्लॉग लूक</option>
-                <option value="yatra">Yatra One + Noto — ठळक आकर्षक हेडिंग्ज</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-label" for="fontEnSelect">३. इंग्रजी फॉन्ट निवडा (५ पर्याय)</label>
-              <select id="fontEnSelect" class="field-input font-sans-clean">
-                <option value="space">Space Grotesk + Plus Jakarta (Default)</option>
-                <option value="inter">Inter — Clean & Minimal</option>
-                <option value="poppins">Poppins — Modern Rounded</option>
-                <option value="outfit">Outfit — Premium Portfolio</option>
-                <option value="editorial">Merriweather + DM Sans — Editorial Blog</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Top Announcement Bar (ON/OFF + Marathi Auto-Translate) -->
-          <div class="p-4 rounded-2xl bg-[#101015] border border-[#252530] space-y-3">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <p class="text-sm font-bold text-white">४. टॉप सूचना पट्टी (Announcement Bar)</p>
-                <p class="text-xs text-zinc-400">सण-शुभेच्छा किंवा महत्त्वाची सूचना हेडरच्या वर दाखवा (मराठीत लिहा — इंग्रजीत ऑटो-ट्रान्सलेट होईल).</p>
               </div>
-              <label class="inline-flex items-center gap-2 text-xs font-bold text-zinc-200 cursor-pointer shrink-0">
-                <input id="announceEnabled" type="checkbox" class="w-4 h-4 accent-[#e8453c]" />
-                <span>चालू करा</span>
-              </label>
+              <!-- Theme Meta Footer -->
+              <div class="flex items-center justify-between gap-2 px-1">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm sm:text-base font-extrabold text-white">क्रिमझन डार्क</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#e8453c]/15 text-[#ff9b95] border border-[#e8453c]/30">Default</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-400 mt-0.5">मूळ कोरल रेड + मरून सिग्नेचर लूक</p>
+                </div>
+                <span data-theme-badge="crimson" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#e8453c] text-white shrink-0">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>सक्रिय</span>
+                </span>
+              </div>
+            </button>
+
+            <!-- Theme 2: Royal Gold / Amber -->
+            <button type="button" data-theme-opt="amber" class="theme-card theme-showcase-card">
+              <!-- Miniature Live UI Preview -->
+              <div class="rounded-2xl border border-[#332714] bg-[#0f0d0a] p-3.5 mb-3.5 overflow-hidden relative" style="background-image: radial-gradient(circle at 85% 15%, rgba(245,158,11,0.24), transparent 55%);">
+                <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#262016]">
+                  <div class="flex items-center gap-2">
+                    <span class="w-4 h-4 rounded-full bg-[#f59e0b]/25 border border-[#f59e0b]/60"></span>
+                    <span class="w-16 h-2 rounded-full bg-amber-100/80"></span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-6 h-3 rounded-md bg-[#211c14]"></span>
+                    <span class="w-4 h-3 rounded-md bg-[#211c14]"></span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-12 gap-2">
+                  <div class="col-span-8 rounded-xl bg-[#16130e] border border-[#2b2418] p-2.5 space-y-2">
+                    <span class="inline-block w-14 h-2.5 rounded-full bg-[#f59e0b]/25 border border-[#f59e0b]/40"></span>
+                    <div class="space-y-1.5">
+                      <span class="block w-5/6 h-2.5 rounded bg-amber-50/90"></span>
+                      <span class="block w-2/3 h-2 rounded bg-zinc-400/70"></span>
+                    </div>
+                    <div class="flex items-center gap-1.5 pt-1">
+                      <span class="w-14 h-4 rounded-full bg-[#f59e0b]"></span>
+                      <span class="w-10 h-4 rounded-full bg-[#241e15] border border-[#3a2f1d]"></span>
+                    </div>
+                  </div>
+                  <div class="col-span-4 rounded-xl bg-gradient-to-b from-[#2e220d] to-[#171209] border border-[#5c4318] p-2 flex flex-col justify-between">
+                    <span class="w-6 h-6 rounded-lg bg-[#f59e0b]/20 border border-[#f59e0b]/45"></span>
+                    <div class="space-y-1">
+                      <span class="block w-full h-1.5 rounded bg-amber-100/75"></span>
+                      <span class="block w-2/3 h-1.5 rounded bg-zinc-400/60"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Theme Meta Footer -->
+              <div class="flex items-center justify-between gap-2 px-1">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm sm:text-base font-extrabold text-white">रॉयल गोल्ड / अँबर</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#f59e0b]/15 text-[#fde68a] border border-[#f59e0b]/30">Royal</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-400 mt-0.5">प्रीमियम सुवर्ण व सॅफरन ग्लो लूक</p>
+                </div>
+                <span data-theme-badge="amber" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#f59e0b] text-zinc-950 shrink-0">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span>सक्रिय</span>
+                </span>
+              </div>
+            </button>
+          </div>
+          <input type="hidden" id="selectedThemeInput" value="crimson" />
+        </div>
+
+        <!-- 2. Typography Studio (In-App Custom Dropdowns: 3 Marathi + 3 English) -->
+        <div class="bento-tile p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="text-base font-extrabold text-white">२. टायपोग्राफी (मराठी व इंग्रजी फॉन्ट्स)</h4>
+              <p class="text-xs text-zinc-400">प्रत्येक भाषेसाठी निवडक सर्वोत्तम ३ प्रोफेशनल फॉन्ट्स — इन-अ‍ॅप मेनूमधून निवडा.</p>
             </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#191922] border border-[#2a2a36] text-zinc-300">३ + ३ फॉन्ट्स</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- In-App Dropdown: Marathi Font -->
+            <div class="space-y-1.5">
+              <label class="field-label">मराठी फॉन्ट</label>
+              <input type="hidden" id="fontMrSelect" value="kalam" />
+              <div class="relative" data-inapp-dd="fontMr">
+                <button type="button" id="fontMrTrigger" class="w-full px-4 py-3 rounded-2xl bg-[#101016] border border-[#2a2a36] hover:border-[#3c3c4e] text-left flex items-center justify-between gap-3 transition cursor-pointer">
+                  <div class="min-w-0">
+                    <p id="fontMrLabel" class="text-sm font-bold text-white truncate">Kalam (मूळ Default)</p>
+                    <p id="fontMrSub" class="text-[11px] text-zinc-400 truncate">हस्तलिखित व आपुलकीचा लूक</p>
+                  </div>
+                  <svg class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200 dd-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="fontMrMenu" class="inapp-dd-menu hidden">
+                  <button type="button" class="inapp-dd-opt is-selected" data-dd-target="fontMr" data-val="kalam" data-title="Kalam (मूळ Default)" data-sub="हस्तलिखित व आपुलकीचा लूक">
+                    <div>
+                      <p class="text-sm font-bold text-white">Kalam <span class="text-[10px] font-semibold text-zinc-400 ml-1">Default</span></p>
+                      <p class="text-[11px] text-zinc-400">हस्तलिखित व आपुलकीचा लूक</p>
+                    </div>
+                    <span class="dd-check text-[#e8453c] text-xs font-bold">✓</span>
+                  </button>
+                  <button type="button" class="inapp-dd-opt" data-dd-target="fontMr" data-val="noto" data-title="Noto Sans Devanagari" data-sub="सर्वात स्वच्छ, आधुनिक व व्यावसायिक">
+                    <div>
+                      <p class="text-sm font-bold text-white">Noto Sans Devanagari</p>
+                      <p class="text-[11px] text-zinc-400">सर्वात स्वच्छ, आधुनिक व व्यावसायिक</p>
+                    </div>
+                    <span class="dd-check hidden text-[#e8453c] text-xs font-bold">✓</span>
+                  </button>
+                  <button type="button" class="inapp-dd-opt" data-dd-target="fontMr" data-val="mukta" data-title="Mukta" data-sub="समतोल, संपादकीय व वाचनास सोपा">
+                    <div>
+                      <p class="text-sm font-bold text-white">Mukta</p>
+                      <p class="text-[11px] text-zinc-400">समतोल, संपादकीय व वाचनास सोपा</p>
+                    </div>
+                    <span class="dd-check hidden text-[#e8453c] text-xs font-bold">✓</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- In-App Dropdown: English Font -->
+            <div class="space-y-1.5">
+              <label class="field-label">इंग्रजी फॉन्ट</label>
+              <input type="hidden" id="fontEnSelect" value="space" />
+              <div class="relative" data-inapp-dd="fontEn">
+                <button type="button" id="fontEnTrigger" class="w-full px-4 py-3 rounded-2xl bg-[#101016] border border-[#2a2a36] hover:border-[#3c3c4e] text-left flex items-center justify-between gap-3 transition cursor-pointer font-sans-clean">
+                  <div class="min-w-0">
+                    <p id="fontEnLabel" class="text-sm font-bold text-white truncate">Space Grotesk + Plus Jakarta</p>
+                    <p id="fontEnSub" class="text-[11px] text-zinc-400 truncate">Modern Tech Portfolio (Default)</p>
+                  </div>
+                  <svg class="w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200 dd-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="fontEnMenu" class="inapp-dd-menu hidden font-sans-clean">
+                  <button type="button" class="inapp-dd-opt is-selected" data-dd-target="fontEn" data-val="space" data-title="Space Grotesk + Plus Jakarta" data-sub="Modern Tech Portfolio (Default)">
+                    <div>
+                      <p class="text-sm font-bold text-white">Space Grotesk + Plus Jakarta <span class="text-[10px] font-semibold text-zinc-400 ml-1">Default</span></p>
+                      <p class="text-[11px] text-zinc-400">Modern Tech Portfolio</p>
+                    </div>
+                    <span class="dd-check text-[#e8453c] text-xs font-bold">✓</span>
+                  </button>
+                  <button type="button" class="inapp-dd-opt" data-dd-target="fontEn" data-val="inter" data-title="Inter" data-sub="Ultra-Clean Global Professional UI">
+                    <div>
+                      <p class="text-sm font-bold text-white">Inter</p>
+                      <p class="text-[11px] text-zinc-400">Ultra-Clean Global Professional UI</p>
+                    </div>
+                    <span class="dd-check hidden text-[#e8453c] text-xs font-bold">✓</span>
+                  </button>
+                  <button type="button" class="inapp-dd-opt" data-dd-target="fontEn" data-val="outfit" data-title="Outfit" data-sub="Sharp Geometric Corporate Brand">
+                    <div>
+                      <p class="text-sm font-bold text-white">Outfit</p>
+                      <p class="text-[11px] text-zinc-400">Sharp Geometric Corporate Brand</p>
+                    </div>
+                    <span class="dd-check hidden text-[#e8453c] text-xs font-bold">✓</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Live Selection Summary Strip -->
+          <div id="appearancePreviewStrip" class="rounded-2xl bg-[#101016] border border-[#242430] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span id="previewAccentDot" class="w-3 h-3 rounded-full bg-[#e8453c] shrink-0"></span>
+              <p class="text-xs text-zinc-300">निवडलेले पॅलेट: <strong id="previewThemeName" class="text-white">क्रिमझन डार्क</strong></p>
+            </div>
+            <p class="text-[11px] text-zinc-400 font-mono-keep" id="previewFontsSummary">MR: kalam • EN: space</p>
+          </div>
+        </div>
+
+        <!-- 3. Top Announcement Bar (Modern Switch Card) -->
+        <div class="bento-tile p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <h4 class="text-base font-extrabold text-white">३. टॉप सूचना पट्टी (Announcement Bar)</h4>
+              <p class="text-xs text-zinc-400">महत्त्वाची सूचना किंवा सण-शुभेच्छा हेडरच्या वर दाखवा (मराठीत लिहा — इंग्रजीत ऑटो-ट्रान्सलेट होईल).</p>
+            </div>
+            <label class="ui-switch" aria-label="टॉप सूचना पट्टी चालू करा">
+              <input id="announceEnabled" type="checkbox" />
+              <span class="ui-switch-track"></span>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 gap-3">
             <input id="announceTextMr" type="text" placeholder="उदा. नवीन ग्रामपंचायत वेब पोर्टल डेमो आता उपलब्ध आहे!" class="field-input" />
             <input id="announceLinkUrl" type="url" placeholder="पर्यायी लिंक URL (उदा. https://gpnipani.online — रिकामे ठेवता येते)" class="field-input font-mono-keep text-xs" />
           </div>
+        </div>
 
-          <!-- Section Visibility Toggles -->
-          <div class="p-4 rounded-2xl bg-[#101015] border border-[#252530] space-y-3">
-            <p class="text-sm font-bold text-white">५. मुख्य पेजवरील विभाग दाखवा / लपवा</p>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-zinc-200">
-              <label class="flex items-center gap-2 cursor-pointer"><input id="secAbout" type="checkbox" checked class="w-4 h-4 accent-[#e8453c]" /><span>माझ्याबद्दल</span></label>
-              <label class="flex items-center gap-2 cursor-pointer"><input id="secProjects" type="checkbox" checked class="w-4 h-4 accent-[#e8453c]" /><span>प्रोजेक्ट्स</span></label>
-              <label class="flex items-center gap-2 cursor-pointer"><input id="secStory" type="checkbox" checked class="w-4 h-4 accent-[#e8453c]" /><span>माझा प्रवास</span></label>
-              <label class="flex items-center gap-2 cursor-pointer"><input id="secBlogs" type="checkbox" checked class="w-4 h-4 accent-[#e8453c]" /><span>ब्लॉग्स</span></label>
-              <label class="flex items-center gap-2 cursor-pointer"><input id="secEstimator" type="checkbox" checked class="w-4 h-4 accent-[#e8453c]" /><span>खर्च अंदाजक</span></label>
+        <!-- 4. Homepage Section Visibility (Modern Toggle Grid) -->
+        <div class="bento-tile p-5 sm:p-6 space-y-4">
+          <div>
+            <h4 class="text-base font-extrabold text-white">४. मुख्य पेजवरील विभाग नियंत्रण</h4>
+            <p class="text-xs text-zinc-400">कोणतेही विभाग गरजेनुसार एका क्लिकवर दाखवा किंवा लपवा.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#101016] border border-[#242430]">
+              <span class="text-sm font-semibold text-zinc-200">माझ्याबद्दल</span>
+              <label class="ui-switch"><input id="secAbout" type="checkbox" checked /><span class="ui-switch-track"></span></label>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#101016] border border-[#242430]">
+              <span class="text-sm font-semibold text-zinc-200">प्रोजेक्ट्स</span>
+              <label class="ui-switch"><input id="secProjects" type="checkbox" checked /><span class="ui-switch-track"></span></label>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#101016] border border-[#242430]">
+              <span class="text-sm font-semibold text-zinc-200">माझा प्रवास</span>
+              <label class="ui-switch"><input id="secStory" type="checkbox" checked /><span class="ui-switch-track"></span></label>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#101016] border border-[#242430]">
+              <span class="text-sm font-semibold text-zinc-200">ब्लॉग्स</span>
+              <label class="ui-switch"><input id="secBlogs" type="checkbox" checked /><span class="ui-switch-track"></span></label>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#101016] border border-[#242430]">
+              <span class="text-sm font-semibold text-zinc-200">खर्च अंदाजक</span>
+              <label class="ui-switch"><input id="secEstimator" type="checkbox" checked /><span class="ui-switch-track"></span></label>
             </div>
           </div>
+        </div>
 
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button id="saveAppearanceBtn" type="button" class="btn-coral px-6 py-3 rounded-xl text-sm font-bold cursor-pointer">डिझाईन व थीम सेव्ह करा</button>
-            <button id="resetAppearanceBtn" type="button" class="px-5 py-3 rounded-xl border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-xs sm:text-sm font-bold text-zinc-200 cursor-pointer">मूळ डीफॉल्ट रिसेट करा</button>
-            <span id="appearanceSaveStatus" class="text-xs text-zinc-400"></span>
-          </div>
+        <!-- Sticky-Style Modern Save Action Bar -->
+        <div class="bento-tile p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <span id="appearanceSaveStatus" class="text-xs sm:text-sm text-zinc-400">बदल केल्यावर खालील बटनावर क्लिक करून लाईव्ह सेव्ह करा.</span>
+          <button id="saveAppearanceBtn" type="button" class="btn-coral px-6 py-3 rounded-xl text-sm font-bold cursor-pointer inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span>डिझाईन व थीम लाईव्ह सेव्ह करा</span>
+          </button>
         </div>
       </div>
-
       <!-- ==================== TAB 5: CLOUDINARY & SECURITY RULES ==================== -->
       <div id="cloudinaryTab" class="tab-panel hidden space-y-6 max-w-4xl">
         <!-- Cloudinary Setup Card -->
@@ -1431,17 +1703,100 @@ service cloud.firestore {
       }
     });
 
-    // ---------------- APPEARANCE (THEMES, FONTS, ANNOUNCEMENT, SECTIONS) ----------------
+    // ---------------- APPEARANCE (MODERN 2 THEMES + IN-APP FONT DROPDOWNS + ANNOUNCEMENT + SECTIONS) ----------------
+    function updateAppearancePreviewStrip() {
+      const themeKey = document.getElementById('selectedThemeInput').value || 'crimson';
+      const fontMr = document.getElementById('fontMrSelect').value || 'kalam';
+      const fontEn = document.getElementById('fontEnSelect').value || 'space';
+      const dot = document.getElementById('previewAccentDot');
+      const tName = document.getElementById('previewThemeName');
+      const fSum = document.getElementById('previewFontsSummary');
+      if (dot) dot.style.backgroundColor = themeKey === 'amber' ? '#f59e0b' : '#e8453c';
+      if (tName) tName.textContent = themeKey === 'amber' ? 'रॉयल गोल्ड / अँबर' : 'क्रिमझन डार्क (Default)';
+      if (fSum) fSum.textContent = `MR: ${fontMr} • EN: ${fontEn}`;
+    }
+
     function highlightThemeCard(themeKey) {
-      document.getElementById('selectedThemeInput').value = themeKey || 'crimson';
+      const safeTheme = themeKey === 'amber' ? 'amber' : 'crimson';
+      document.getElementById('selectedThemeInput').value = safeTheme;
       document.querySelectorAll('.theme-card').forEach(card => {
-        const active = card.dataset.themeOpt === (themeKey || 'crimson');
-        card.style.borderColor = active ? '#e8453c' : '#2a2a34';
-        card.style.boxShadow = active ? '0 0 0 1px rgba(232,69,60,0.5)' : 'none';
+        const opt = card.dataset.themeOpt;
+        const active = opt === safeTheme;
+        card.classList.toggle('is-active-crimson', active && opt === 'crimson');
+        card.classList.toggle('is-active-amber', active && opt === 'amber');
+        const badge = card.querySelector(`[data-theme-badge="${opt}"]`);
+        if (badge) badge.classList.toggle('hidden', !active);
       });
+      updateAppearancePreviewStrip();
     }
     document.querySelectorAll('.theme-card').forEach(card => {
       card.addEventListener('click', () => highlightThemeCard(card.dataset.themeOpt));
+    });
+
+    function closeAllInAppDropdowns(exceptKey) {
+      ['fontMr', 'fontEn'].forEach(key => {
+        if (key === exceptKey) return;
+        const menu = document.getElementById(key + 'Menu');
+        const trig = document.getElementById(key + 'Trigger');
+        if (menu) menu.classList.add('hidden');
+        if (trig) {
+          const chev = trig.querySelector('.dd-chevron');
+          if (chev) chev.style.transform = '';
+        }
+      });
+    }
+
+    function setInAppDropdownValue(key, val) {
+      const validMap = {
+        fontMr: ['kalam', 'noto', 'mukta'],
+        fontEn: ['space', 'inter', 'outfit']
+      };
+      const fallback = key === 'fontMr' ? 'kalam' : 'space';
+      const safeVal = (validMap[key] && validMap[key].includes(val)) ? val : fallback;
+      const inputEl = document.getElementById(key + 'Select');
+      if (inputEl) inputEl.value = safeVal;
+      const menu = document.getElementById(key + 'Menu');
+      if (menu) {
+        menu.querySelectorAll('.inapp-dd-opt').forEach(opt => {
+          const selected = opt.dataset.val === safeVal;
+          opt.classList.toggle('is-selected', selected);
+          const chk = opt.querySelector('.dd-check');
+          if (chk) chk.classList.toggle('hidden', !selected);
+          if (selected) {
+            const lbl = document.getElementById(key + 'Label');
+            const sub = document.getElementById(key + 'Sub');
+            if (lbl) lbl.textContent = opt.dataset.title || safeVal;
+            if (sub) sub.textContent = opt.dataset.sub || '';
+          }
+        });
+      }
+      updateAppearancePreviewStrip();
+    }
+
+    ['fontMr', 'fontEn'].forEach(key => {
+      const trig = document.getElementById(key + 'Trigger');
+      const menu = document.getElementById(key + 'Menu');
+      if (trig && menu) {
+        trig.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = menu.classList.contains('hidden');
+          closeAllInAppDropdowns(willOpen ? key : null);
+          menu.classList.toggle('hidden', !willOpen);
+          const chev = trig.querySelector('.dd-chevron');
+          if (chev) chev.style.transform = willOpen ? 'rotate(180deg)' : '';
+        });
+        menu.querySelectorAll('.inapp-dd-opt').forEach(opt => {
+          opt.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setInAppDropdownValue(key, opt.dataset.val);
+            closeAllInAppDropdowns(null);
+          });
+        });
+      }
+    });
+    document.addEventListener('click', () => closeAllInAppDropdowns(null));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllInAppDropdowns(null);
     });
 
     function populateAppearanceForm(apRaw) {
@@ -1450,8 +1805,8 @@ service cloud.firestore {
       ap.announcement = Object.assign({}, def.announcement, (apRaw && apRaw.announcement) || {});
       ap.sections = Object.assign({}, def.sections, (apRaw && apRaw.sections) || {});
       highlightThemeCard(ap.theme);
-      document.getElementById('fontMrSelect').value = ap.fontMr || 'kalam';
-      document.getElementById('fontEnSelect').value = ap.fontEn || 'space';
+      setInAppDropdownValue('fontMr', ap.fontMr || 'kalam');
+      setInAppDropdownValue('fontEn', ap.fontEn || 'space');
       document.getElementById('announceEnabled').checked = !!ap.announcement.enabled;
       document.getElementById('announceTextMr').value = ap.announcement.mr || '';
       document.getElementById('announceLinkUrl').value = ap.announcement.linkUrl || '';

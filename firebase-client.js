@@ -105,16 +105,12 @@
     mr: {
       kalam: { body: "'Kalam', 'Plus Jakarta Sans', system-ui, sans-serif", heading: "'Kalam', 'Space Grotesk', sans-serif", href: "" },
       noto: { body: "'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif", heading: "'Noto Sans Devanagari', sans-serif", href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" },
-      mukta: { body: "'Mukta', 'Plus Jakarta Sans', system-ui, sans-serif", heading: "'Mukta', sans-serif", href: "https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" },
-      tiro: { body: "'Tiro Devanagari Marathi', 'Noto Sans Devanagari', serif", heading: "'Tiro Devanagari Marathi', serif", href: "https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" },
-      yatra: { body: "'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif", heading: "'Yatra One', 'Noto Sans Devanagari', sans-serif", href: "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Yatra+One&display=swap" }
+      mukta: { body: "'Mukta', 'Plus Jakarta Sans', system-ui, sans-serif", heading: "'Mukta', sans-serif", href: "https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap" }
     },
     en: {
       space: { body: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif", heading: "'Space Grotesk', 'Plus Jakarta Sans', sans-serif", href: "" },
       inter: { body: "'Inter', system-ui, sans-serif", heading: "'Inter', system-ui, sans-serif", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" },
-      poppins: { body: "'Poppins', system-ui, sans-serif", heading: "'Poppins', system-ui, sans-serif", href: "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" },
-      outfit: { body: "'Outfit', system-ui, sans-serif", heading: "'Outfit', system-ui, sans-serif", href: "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" },
-      editorial: { body: "'DM Sans', system-ui, sans-serif", heading: "'Merriweather', Georgia, serif", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Merriweather:wght@700;900&display=swap" }
+      outfit: { body: "'Outfit', system-ui, sans-serif", heading: "'Outfit', system-ui, sans-serif", href: "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" }
     }
   };
 
@@ -134,7 +130,7 @@
     ap.sections = Object.assign({}, DEFAULT_APPEARANCE.sections, (rawAppearance && rawAppearance.sections) || {});
 
     const root = document.documentElement;
-    const validThemes = ["crimson", "indigo", "emerald", "amber", "violet"];
+    const validThemes = ["crimson", "amber"];
     const theme = validThemes.includes(ap.theme) ? ap.theme : "crimson";
     if (theme === "crimson") root.removeAttribute("data-theme");
     else root.setAttribute("data-theme", theme);
