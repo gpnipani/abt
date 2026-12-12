@@ -1316,7 +1316,7 @@ service cloud.firestore {
       errBox.classList.add('hidden');
       try {
         const provider = new firebase.auth.GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account', login_hint: fb.ADMIN_EMAIL });
+        provider.setCustomParameters({ prompt: 'select_account' });
         await auth.signInWithPopup(provider);
       } catch (err) {
         errBox.textContent = 'लॉगिन त्रुटी: ' + (err.message || 'कृपया Firebase मध्ये Google Sign-In व Authorized Domain तपासा.');
