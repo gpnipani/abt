@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>अनिल भाऊराव तोरमल — पोर्टफोलिओ | Anil Tormal</title>
   <meta name="theme-color" content="#0b0b0e" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1467,6 +1468,8 @@
 
     const fmtINR = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
     let currentLang = 'mr';
+    const escHtml = (s) => (window.PORTFOLIO_FIREBASE ? window.PORTFOLIO_FIREBASE.escapeHtml(s) : String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+    const safeLink = (u) => (window.PORTFOLIO_FIREBASE ? window.PORTFOLIO_FIREBASE.safeUrl(u, '#') : (String(u || '').match(/^(https?:\/\/|\.\/|\/)/i) ? u : '#'));
     let currentType = 'gp';
     let toastTimer = null;
 
@@ -1589,7 +1592,7 @@
     function openBlogModal(postId) {
       const post = blogPosts.find(p => p.id === postId);
       if (!post) return;
-      document.getElementById('modalBlogMeta').textContent = `${post.tag[currentLang]} • ${post.date[currentLang]}`;
+      document.getElementById('modalBlogMeta').textContent = `${escHtml(post.tag[currentLang])} • ${escHtml(post.date[currentLang])}`;
       document.getElementById('modalBlogTitle').textContent = post.title[currentLang];
       const bodyEl = document.getElementById('modalBlogBody');
       bodyEl.innerHTML = post.body[currentLang].map(p => {
@@ -1661,11 +1664,11 @@
         <article class="bento-tile p-6 flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-mono-keep px-2.5 py-1 rounded-full coral-pill text-[11px] font-semibold">${post.tag[currentLang]}</span>
+              <span class="font-mono-keep px-2.5 py-1 rounded-full coral-pill text-[11px] font-semibold">${escHtml(post.tag[currentLang])}</span>
             </div>
-            <p class="font-mono-keep text-[11px] text-zinc-500">${post.date[currentLang]}</p>
-            <h3 class="text-lg sm:text-xl font-bold text-white leading-snug">${post.title[currentLang]}</h3>
-            <p class="text-[15px] text-zinc-400 leading-relaxed">${post.excerpt[currentLang]}</p>
+            <p class="font-mono-keep text-[11px] text-zinc-500">${escHtml(post.date[currentLang])}</p>
+            <h3 class="text-lg sm:text-xl font-bold text-white leading-snug">${escHtml(post.title[currentLang])}</h3>
+            <p class="text-[15px] text-zinc-400 leading-relaxed">${escHtml(post.excerpt[currentLang])}</p>
           </div>
           <div>
             <button type="button" data-blog-id="${post.id}" class="read-blog-btn inline-flex items-center gap-1.5 text-sm font-bold accent-text hover:underline cursor-pointer">
@@ -2120,12 +2123,12 @@
       grid.innerHTML = liveCustomProjects.map(p => `
         <article class="bento-tile p-6 flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
-            <span class="font-mono-keep inline-block px-3 py-1 rounded-full coral-pill text-[11px] font-semibold">${isMr ? (p.tagMr || 'प्रोजेक्ट') : (p.tagEn || p.tagMr || 'Project')}</span>
-            <h3 class="text-xl font-bold text-white leading-snug">${isMr ? p.titleMr : (p.titleEn || p.titleMr)}</h3>
-            <p class="text-[15px] text-zinc-400 leading-relaxed">${isMr ? p.descMr : (p.descEn || p.descMr)}</p>
+            <span class="font-mono-keep inline-block px-3 py-1 rounded-full coral-pill text-[11px] font-semibold">${escHtml(isMr ? (p.tagMr || 'प्रोजेक्ट') : (p.tagEn || p.tagMr || 'Project'))}</span>
+            <h3 class="text-xl font-bold text-white leading-snug">${escHtml(isMr ? p.titleMr : (p.titleEn || p.titleMr))}</h3>
+            <p class="text-[15px] text-zinc-400 leading-relaxed">${escHtml(isMr ? p.descMr : (p.descEn || p.descMr))}</p>
           </div>
           <div>
-            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full coral-pill hover:bg-[#e8453c] hover:text-white text-xs sm:text-sm font-bold transition">
+            <a href="${escHtml(safeLink(p.url))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full coral-pill hover:bg-[#e8453c] hover:text-white text-xs sm:text-sm font-bold transition">
               <span>${visitText}</span>
               <span>↗</span>
             </a>
@@ -2144,7 +2147,7 @@
         ]);
 
         if (cfg) {
-          if (cfg.profilePhotoUrl) {
+          if (cfg.profilePhotoUrl && safeLink(cfg.profilePhotoUrl) !== '#') {
             document.querySelectorAll('.profile-img-sync').forEach(img => {
               img.src = cfg.profilePhotoUrl;
               img.classList.remove('hidden');

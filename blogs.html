@@ -6,6 +6,7 @@
   <title>ब्लॉग्स व लेख | अनिल भाऊराव तोरमल</title>
   <meta name="description" content="गावातील डिजिटल प्रवास, ग्रामपंचायत वेब पोर्टल, मोबाईल अ‍ॅप्स आणि ग्रामीण तंत्रज्ञानावरील अनिल भाऊराव तोरमल यांचे सविस्तर मराठी व इंग्रजी लेख." />
   <meta name="theme-color" content="#0c0c0e" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="अनिल तोरमल" />
@@ -586,6 +587,8 @@
   <script>
     const PER_PAGE = 5;
     let currentLang = 'mr';
+    const escHtml = (s) => (window.PORTFOLIO_FIREBASE ? window.PORTFOLIO_FIREBASE.escapeHtml(s) : String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+    const safeLink = (u) => (window.PORTFOLIO_FIREBASE ? window.PORTFOLIO_FIREBASE.safeUrl(u, '#') : (String(u || '').match(/^(https?:\/\/|\.\/|\/)/i) ? u : '#'));
     let currentPage = 1;
     let searchQuery = '';
     let isBlogModalOpen = false;
@@ -795,14 +798,14 @@
     function openBlogModal(postId) {
       const post = allBlogs.find(p => p.id === postId);
       if (!post) return;
-      document.getElementById('modalBlogMeta').textContent = `${post.tag[currentLang]} • ${post.date[currentLang]}`;
+      document.getElementById('modalBlogMeta').textContent = `${escHtml(post.tag[currentLang])} • ${escHtml(post.date[currentLang])}`;
       document.getElementById('modalBlogTitle').textContent = post.title[currentLang];
       const bodyEl = document.getElementById('modalBlogBody');
       bodyEl.innerHTML = post.body[currentLang].map(p => {
         if (p.startsWith('## ')) {
-          return `<h4 class="text-lg sm:text-xl font-bold text-white pt-3 pb-1 border-b border-[#25252e]">${p.slice(3)}</h4>`;
+          return `<h4 class="text-lg sm:text-xl font-bold text-white pt-3 pb-1 border-b border-[#25252e]">${escHtml(p.slice(3))}</h4>`;
         }
-        return `<p>${p}</p>`;
+        return `<p>${escHtml(p)}</p>`;
       }).join('');
       const modal = document.getElementById('blogModal');
       const modalCard = document.getElementById('blogModalCard');
@@ -882,13 +885,13 @@
           <article class="bento-tile p-6 sm:p-7 flex flex-col gap-3.5 cursor-pointer group" data-blog-id="${post.id}">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <span class="font-mono-keep px-3 py-1 rounded-full coral-pill text-[11px] font-semibold">${post.tag[currentLang]}</span>
+                <span class="font-mono-keep px-3 py-1 rounded-full coral-pill text-[11px] font-semibold">${escHtml(post.tag[currentLang])}</span>
                 ${isTopLatest ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold">${dict.latestTag}</span>` : ''}
               </div>
-              <span class="font-mono-keep text-xs text-zinc-500">${post.date[currentLang]}</span>
+              <span class="font-mono-keep text-xs text-zinc-500">${escHtml(post.date[currentLang])}</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug group-hover:text-[#ff7b74] transition">${post.title[currentLang]}</h2>
-            <p class="text-[15px] sm:text-base text-zinc-400 leading-relaxed">${post.excerpt[currentLang]}</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug group-hover:text-[#ff7b74] transition">${escHtml(post.title[currentLang])}</h2>
+            <p class="text-[15px] sm:text-base text-zinc-400 leading-relaxed">${escHtml(post.excerpt[currentLang])}</p>
             <div class="pt-1 flex items-center justify-between">
               <span class="text-sm font-bold accent-text group-hover:underline">${dict.readMore}</span>
             </div>
@@ -1054,7 +1057,7 @@
             window.PORTFOLIO_FIREBASE.loadLiveSiteConfig(),
             window.PORTFOLIO_FIREBASE.loadLiveBlogs()
           ]);
-          if (cfg && cfg.profilePhotoUrl) {
+          if (cfg && cfg.profilePhotoUrl && safeLink(cfg.profilePhotoUrl) !== '#') {
             document.querySelectorAll('.profile-img-sync').forEach(img => {
               img.src = cfg.profilePhotoUrl;
               img.classList.remove('hidden');

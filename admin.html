@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>अ‍ॅडमिन पॅनेल | अनिल भाऊराव तोरमल</title>
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#0c0c0e" />
   <link rel="icon" type="image/jpeg" href="./profile.jpg" />
   <link rel="apple-touch-icon" href="./profile.jpg" />
@@ -233,8 +234,8 @@
           <p id="adminEmailLabel" class="font-mono-keep text-xs text-zinc-400"></p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <a href="./blogs.html" target="_blank" class="px-4 py-2 rounded-xl border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-xs sm:text-sm font-bold text-zinc-200 transition">ब्लॉग पेज पहा ↗</a>
-          <a href="./index.html" target="_blank" class="btn-coral px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">लाईव्ह वेबसाईट पहा ↗</a>
+          <a href="./blogs.html" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-zinc-700 bg-[#17171c] hover:bg-zinc-800 text-xs sm:text-sm font-bold text-zinc-200 transition">ब्लॉग पेज पहा ↗</a>
+          <a href="./index.html" target="_blank" rel="noopener noreferrer" class="btn-coral px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">लाईव्ह वेबसाईट पहा ↗</a>
         </div>
       </div>
 
@@ -505,6 +506,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
       return request.auth != null
+        &amp;&amp; request.auth.token.email_verified == true
         &amp;&amp; request.auth.token.email.lower() == 'aniltormal2@gmail.com';
     }
 
@@ -519,6 +521,9 @@ service cloud.firestore {
     match /projects/{docId} {
       allow read: if true;
       allow write: if isAdmin();
+    }
+    match /admin_private/{docId} {
+      allow read, write: if isAdmin();
     }
   }
 }</pre>
@@ -541,6 +546,8 @@ service cloud.firestore {
     fb.init();
     const auth = fb.getAuth();
     const db = fb.getDb();
+    const esc = fb.escapeHtml;
+    const safeUrl = fb.safeUrl;
     let currentSiteConfig = {};
     let currentBlogs = [];
     let currentProjects = [];
@@ -787,7 +794,13 @@ service cloud.firestore {
       document.getElementById('rateBiz').value = rates.biz || 8000;
       document.getElementById('rateApp').value = rates.app || 12000;
 
-      const cld = c.cloudinary || {};
+      let cld = {};
+      try {
+        const privSnap = await fb.withTimeout(db.collection('admin_private').doc('cloudinary').get(), 10000, 'Private Config');
+        if (privSnap.exists) cld = privSnap.data() || {};
+      } catch (e) {}
+      if (!cld.cloudName && c.cloudinary) cld = c.cloudinary;
+      currentSiteConfig.cloudinary = cld;
       document.getElementById('cloudNameInput').value = cld.cloudName || '';
       document.getElementById('cloudPresetInput').value = cld.uploadPreset || '';
       updateCloudinaryBadge();
@@ -822,8 +835,9 @@ service cloud.firestore {
         ]);
 
         statusEl.textContent = 'Firebase मध्ये सेव्ह होत आहे...';
+        const { cloudinary: _omitPrivateCld, ...publicConfig } = currentSiteConfig;
         const payload = {
-          ...currentSiteConfig,
+          ...publicConfig,
           profilePhotoUrl: document.getElementById('sitePhotoUrl').value.trim(),
           availabilityMr: availMr,
           availabilityEn: availEn,
@@ -868,7 +882,7 @@ service cloud.firestore {
       try {
         const cld = { cloudName, uploadPreset };
         await fb.withTimeout(
-          db.collection('site_config').doc('main').set({ cloudinary: cld, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }),
+          db.collection('admin_private').doc('cloudinary').set({ cloudName, uploadPreset, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }),
           15000,
           'Cloudinary Settings'
         );
@@ -980,11 +994,11 @@ service cloud.firestore {
       listEl.innerHTML = currentBlogs.map(post => `
         <div class="p-4 rounded-2xl bg-[#111116] border border-[#252530] space-y-2">
           <div class="flex items-center justify-between gap-2 text-[11px] font-mono-keep text-zinc-500">
-            <span class="px-2 py-0.5 rounded-full coral-pill">${post.tag.mr}</span>
-            <span>${(post.publishedAt || '').slice(0, 10)}</span>
+            <span class="px-2 py-0.5 rounded-full coral-pill">${esc(post.tag.mr)}</span>
+            <span>${esc((post.publishedAt || '').slice(0, 10))}</span>
           </div>
-          <h4 class="text-sm sm:text-base font-bold text-white leading-snug">${post.title.mr}</h4>
-          <p class="text-[11px] text-zinc-400 font-sans-clean truncate">EN: ${post.title.en}</p>
+          <h4 class="text-sm sm:text-base font-bold text-white leading-snug">${esc(post.title.mr)}</h4>
+          <p class="text-[11px] text-zinc-400 font-sans-clean truncate">EN: ${esc(post.title.en)}</p>
           <div class="flex items-center gap-2 pt-1">
             <button type="button" data-edit-blog="${post.id}" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-200 cursor-pointer">एडिट</button>
             <button type="button" data-del-blog="${post.id}" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs font-bold text-red-300 cursor-pointer">डिलीट</button>
@@ -1183,12 +1197,12 @@ service cloud.firestore {
       listEl.innerHTML = currentProjects.map(p => `
         <div class="p-4 rounded-2xl bg-[#111116] border border-[#252530] space-y-1.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono-keep text-[11px] px-2 py-0.5 rounded-full coral-pill">${p.tagMr || 'प्रोजेक्ट'}</span>
-            <a href="${p.url}" target="_blank" class="font-mono-keep text-[11px] text-zinc-400 hover:text-white truncate max-w-[180px]">${p.url}</a>
+            <span class="font-mono-keep text-[11px] px-2 py-0.5 rounded-full coral-pill">${esc(p.tagMr || 'प्रोजेक्ट')}</span>
+            <a href="${esc(safeUrl(p.url, '#'))}" target="_blank" rel="noopener noreferrer" class="font-mono-keep text-[11px] text-zinc-400 hover:text-white truncate max-w-[180px]">${esc(p.url)}</a>
           </div>
-          <h4 class="text-sm font-bold text-white">${p.titleMr}</h4>
-          <p class="text-[11px] text-zinc-400 font-sans-clean truncate">EN: ${p.titleEn || p.titleMr}</p>
-          <p class="text-xs text-zinc-400">${p.descMr}</p>
+          <h4 class="text-sm font-bold text-white">${esc(p.titleMr)}</h4>
+          <p class="text-[11px] text-zinc-400 font-sans-clean truncate">EN: ${esc(p.titleEn || p.titleMr)}</p>
+          <p class="text-xs text-zinc-400">${esc(p.descMr)}</p>
           <div class="pt-1 flex gap-2">
             <button type="button" data-edit-proj="${p.id}" class="px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-200 cursor-pointer">एडिट</button>
             <button type="button" data-del-proj="${p.id}" class="px-3 py-1 rounded-lg bg-red-500/15 border border-red-500/30 text-xs font-bold text-red-300 cursor-pointer">डिलीट</button>

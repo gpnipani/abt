@@ -61,6 +61,22 @@
     });
   }
 
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(url, fallback) {
+    const raw = String(url || "").trim();
+    if (!raw) return fallback || "";
+    if (/^(https?:\/\/|\.\/|\/)/i.test(raw)) return raw;
+    return fallback || "";
+  }
+
   function readCache(key) {
     try {
       const raw = localStorage.getItem(key);
@@ -176,6 +192,8 @@
     getDb: () => { initFirebase(); return db; },
     getAuth: () => { initFirebase(); return auth; },
     withTimeout,
+    escapeHtml,
+    safeUrl,
     normalizeBlog,
     loadLiveSiteConfig,
     loadLiveBlogs,
