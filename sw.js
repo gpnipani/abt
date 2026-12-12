@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anil-tormal-portfolio-v18';
+const CACHE_NAME = 'anil-tormal-portfolio-v19';
 const CORE_ASSETS = [
   './',
   './index.html',
