@@ -73,7 +73,7 @@
       background-image:
         radial-gradient(ellipse 68% 38% at 50% 0%, var(--glow-top), transparent 68%),
         radial-gradient(ellipse 55% 32% at 50% 100%, var(--glow-bottom), transparent 70%);
-      background-attachment: fixed;
+      background-repeat: no-repeat;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       /* Content protection: disable text selection & mobile callout */
       -webkit-user-select: none;
@@ -117,12 +117,13 @@
       position: fixed;
       top: 0;
       left: 0;
+      width: 100%;
       height: 3px;
-      width: 0%;
       z-index: 60;
-      background: linear-gradient(90deg, var(--progress-start) 0%, var(--progress-end) 100%);
-      box-shadow: 0 0 10px rgba(var(--accent-coral-rgb), 0.8);
-      transition: width 0.08s linear;
+      background: linear-gradient(90deg, var(--accent-coral), #ff6b63);
+      box-shadow: 0 0 10px rgba(232, 69, 60, 0.55);
+      transform-origin: left center;
+      transform: scaleX(0);
       pointer-events: none;
     }
     .bento-tile {
@@ -266,7 +267,7 @@
       opacity: 0;
       transform: translateY(28px);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
+      
     }
     .reveal-up.is-visible {
       opacity: 1;
@@ -366,7 +367,7 @@
   <!-- Full-Page Skeleton Shimmer Overlay -->
   <div id="pageSkeleton" aria-hidden="true">
     <div class="border-b border-[#222229] bg-[#0d0d10]/95">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-3">
+      <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 h-[68px] flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-full skel-box shrink-0"></div>
           <div class="w-36 sm:w-44 h-6 rounded-lg skel-box"></div>
@@ -384,7 +385,7 @@
         </div>
       </div>
     </div>
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+    <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 pt-6 space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-7 rounded-[24px] border border-[#222229] bg-[#131317] p-6 sm:p-8 space-y-5">
           <div class="flex items-center justify-between gap-3">
@@ -404,7 +405,7 @@
           </div>
         </div>
         <div class="lg:col-span-5 rounded-[24px] border border-[#222229] bg-[#131317] p-6 flex items-center justify-center">
-          <div class="w-full max-w-[290px] aspect-square rounded-[24px] skel-box"></div>
+          <div class="w-full max-w-[340px] aspect-square rounded-[24px] skel-box"></div>
         </div>
       </div>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -447,8 +448,8 @@
   <div id="scrollProgressBar" aria-hidden="true"></div>
 
   <!-- Full-Width Sticky Dark Header (Clean Brand + Equal Soft-Square EN/मराठी & Menu Buttons) -->
-  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#0d0d10]/90 border-b border-[#222229]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-3">
+  <header class="sticky top-0 z-40 bg-[#0d0d10]/96 border-b border-[#222229]">
+    <div class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 h-[68px] flex items-center justify-between gap-3">
       <!-- Left: Circular Avatar + Larger Two-Tone Brand Name -->
       <a href="#home" class="flex items-center gap-3 min-w-0">
         <span class="w-10 h-10 rounded-full accent-bg text-white font-mono-keep font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-zinc-700/80">
@@ -547,7 +548,7 @@
     </div>
   </aside>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+  <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 py-6 sm:py-10 space-y-8">
 
     <!-- SECTION 1: HERO (Dhruv Rathee Framed Portrait + Bento Cards) -->
     <section id="home" class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
@@ -924,7 +925,7 @@
 
   <!-- Full-Width Editorial Dark Footer (dhruvrathee.com Style) -->
   <footer class="mt-10 border-t border-[#222229] bg-[#0b0b0e]/95">
-    <div class="max-w-5xl mx-auto px-5 sm:px-6 pt-12 pb-10">
+    <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-6 lg:px-10 xl:px-12 pt-12 pb-10">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10">
         <!-- Col 1: Brand, Short Mission & Rounded-Square Social Icons -->
         <div class="space-y-4">
@@ -1488,12 +1489,19 @@
       showToast(successMsg);
     }
 
+    let __scrollTicking = false;
     function updateScrollProgress() {
-      const doc = document.documentElement;
-      const scrollTop = window.scrollY || doc.scrollTop || 0;
-      const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight);
-      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
-      document.getElementById('scrollProgressBar').style.width = `${pct.toFixed(2)}%`;
+      if (__scrollTicking) return;
+      __scrollTicking = true;
+      requestAnimationFrame(() => {
+        const doc = document.documentElement;
+        const scrollTop = window.scrollY || doc.scrollTop || 0;
+        const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight);
+        const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+        const bar = document.getElementById('scrollProgressBar');
+        if (bar) bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        __scrollTicking = false;
+      });
     }
 
     // Bulletproof Mobile + Desktop Background Scroll Lock
@@ -2086,7 +2094,7 @@
         setTimeout(() => openEstimatorModal(), 340);
       }
 
-      setInterval(updateClock, 1000);
+      setInterval(updateClock, 10000);
 
       // Scroll Reveal (Fade-Up on Scroll)
       const revealEls = Array.from(document.querySelectorAll('main .bento-tile, main section > div:first-child'));
